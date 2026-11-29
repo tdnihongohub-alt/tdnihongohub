@@ -42,6 +42,19 @@ describe('weekly class folders',()=>{
  it('keeps existing lesson links inside the correct enrolled batch',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?lesson=second-batch',data=>{data.lessons.push({id:'second-batch',title:'Reading practice',courseId:'al',batchId:'b',weekNumber:2,published:true,notes:'Read the passage'});});expect(html).toContain('2028 A/L Theory</h1>');expect(html).toContain('Week 2: Reading practice');expect(html).not.toContain('Week 1: Particles');expect(render(<WeeklyClass/>,false,'/student/course/al?lesson=hidden')).toContain('This class needs teacher approval');});
  it('provides teacher week tools and class-scoped scheduling',()=>{const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a&tab=schedule');expect(html).toContain('Add week');expect(html).toContain('/teacher/schedule?new=1&amp;batch=a');expect(html).not.toContain('I have completed Week');});
  it('previews recordings for the teacher without student progress controls',()=>{const lesson=fixture().lessons[0];expect(render(<LessonMedia lesson={lesson} preview/>,true)).not.toContain('Mark recording complete');expect(render(<LessonMedia lesson={lesson}/>)).toContain('Mark recording complete');});
+ it('always shows all 24 Culture topics for teachers and keeps the library out of navigation',()=>{
+  const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a',data=>{data.batches[0].cultureSyllabusEdition='2026-11-29';data.lessons[0].sectionType='topic';data.lessons[0].cultureSyllabusTopic=1;});
+  expect((html.match(/<summary><span>Topic /g)||[])).toHaveLength(24);
+  expect(html).toContain('Topic 24: Revision');expect(html).not.toContain('Culture library');
+ });
+ it('shows released quizzes and recordings as flat lists while lessons remain grouped',()=>{
+  const prepare=(data:ReturnType<typeof fixture>)=>{data.lessons[0].recordingUrl='https://youtu.be/abcdefghijk';data.assignments=[{id:'quiz',courseId:'al',batchId:'a',lessonId:'l1',title:'Published quiz',kind:'form',published:true,releaseAt:0},{id:'draft',courseId:'al',batchId:'a',lessonId:'l1',title:'Hidden draft quiz',kind:'form',published:false}];};
+  const quiz=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=quizzes',prepare);
+  expect(quiz).toContain('Published quiz');expect(quiz).not.toContain('Hidden draft quiz');expect(quiz).not.toContain('weekly-section week-tone');expect(quiz).not.toContain('Expand all');
+  const rec=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=recordings',prepare);
+  expect(rec).toContain('Watch');expect(rec).not.toContain('weekly-section week-tone');
+  expect(render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare)).toContain('weekly-section week-tone');
+ });
  it('keeps attendance accessible and limited to the current student',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=attendance',data=>{data.attendance=[{id:'own',studentId:'s',batchId:'a',date:'2026-11-18',status:'Present'},{id:'other',studentId:'someone-else',batchId:'a',date:'2026-11-18',status:'Absent'}];});expect(html).toContain('My attendance');expect(html).toContain('Present');expect(html).not.toContain('>Absent<');});
 });
 describe('persistent unread class updates',()=>{

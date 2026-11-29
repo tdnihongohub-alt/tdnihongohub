@@ -1,3 +1,4 @@
+import { cultureSyllabus } from './culture-syllabus';
 import { canOpenModule } from './course-enrollment';
 import { assignmentAppliesToBatch } from './assignment-audience';
 import { openFreeCourse } from './free-squads';
@@ -31,4 +32,8 @@ export function studentNotices(data:Data,studentId:string){const active=new Set(
 export type NoticeReceipt={id:string;uid:string;kind:NoticeKind|'theme';recordId:string;version:string;courseId:string;batchId:string};
 export function noticeReceipt(uid:string,kind:NoticeKind,row:Row,courseId=row.courseId):NoticeReceipt{
  return {id:key(uid,kind,row.id),uid,kind,recordId:row.id,version:noticeVersion(row,kind),courseId,batchId:row.batchId};
+}
+
+export function cultureTopicGroups(lessons:Row[]){
+ return cultureSyllabus.map(topic=>({key:'Topic:'+topic.number,label:'Topic',number:topic.number,title:topic.title,subtopics:topic.subtopics,lessons:lessons.filter(l=>Number(l.cultureSyllabusTopic||l.weekNumber)===topic.number)}));
 }

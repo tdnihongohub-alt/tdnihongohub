@@ -9,7 +9,7 @@ import { key,percent,readable,studentName,today,uid } from './domain';
 import type { Row } from './domain';
 import { canOpenModule } from './course-enrollment';
 import { openFreeCourse } from './free-squads';
-import { moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
+import { cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
 import type { LearningTask } from './learning-tasks';
 import { assignmentDeadline,scheduleLabel } from './assignment-scheduling';
@@ -22,12 +22,11 @@ import { DeleteLessonButton } from './DeleteLessonButton';
 import { RemoveRecordingButton } from './RemoveRecordingButton';
 import { recordingThumbnail } from './lesson-content';
 import { TransferActivity } from './TransferActivity';
-import CultureQuizLibrary from './CultureQuizLibrary';
 import './weekly-learning.css';
 
 export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const {id=''}=useParams(),[params,setParams]=useSearchParams();
- const {data,identity,studentId,batch,notify,readUpdates}=useApp();
+ const {data,identity,studentId,batch,notify,readUpdates,refresh}=useApp();
  const batchId=params.get('batch')||data.lessons.find(l=>l.id===params.get('lesson')&&l.courseId===id)?.batchId||'';
  const course=data.courses.find(c=>c.id===id),delivery=data.batches.find(b=>b.id===batchId&&b.courseId===id);
  const allowed=teacher||!!course&&(openFreeCourse(course)||data.courseAccess.some(a=>a.studentId===studentId&&a.courseId===id&&a.active))&&(!batchId||!!delivery&&canOpenModule(data,studentId,delivery));
@@ -39,11 +38,13 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const [sort,setSort]=useState('order'),[expand,setExpand]=useState(false),[busy,setBusy]=useState(false),[showPast,setShowPast]=useState(false);
  const [now,setNow]=useState(Date.now());
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),30000);return()=>clearInterval(timer);},[]);
- const lessons=sortLearning(moduleLessons(data,id,batchId,studentId,teacher),sort),groups=weekGroups(lessons);
+ const cultureModule=delivery?.cultureSyllabusEdition==='2026-11-29';
+ const lessons=sortLearning(moduleLessons(data,id,batchId,studentId,teacher),sort),groups=cultureModule?cultureTopicGroups(lessons):weekGroups(lessons);
  const tasks=learningTasks(data,id,batchId,studentId,teacher,now);
  const flat=delivery?.learningLayout==='flat'||(delivery?.learningLayout!=='grouped'&&!tasks.some(t=>t.kind==='recording')&&tasks.some(t=>t.kind==='assignment'));
  const weekly=!flat&&groups.length>0&&groups.every(g=>g.label==='Week');
- const requested=params.get('tab')||'weeks',tab=requested==='homework'?'assignments':requested;
+ const requested=params.get('tab')||'weeks',tab=requested==='homework'?'assignments':requested==='culture'?'weeks':requested;
+ const flatList=tab!=='weeks'||(!cultureModule&&flat);
  const shown=tasks.filter(task=>tab==='weeks'||tab==='recordings'&&task.kind==='recording'||tab==='assignments'&&task.kind==='assignment'&&task.row.kind!=='form'||tab==='quizzes'&&task.kind==='assignment'&&task.row.kind==='form'||tab==='tutes'&&['material','notes'].includes(task.kind));
  const sorted=shown.slice().sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,undefined,{numeric:true}):sort==='newest'?String(b.row.createdAt||b.id).localeCompare(String(a.row.createdAt||a.id)):sort==='deadline'?Number(a.row.deadlineAt||Infinity)-Number(b.row.deadlineAt||Infinity):0);
  const done=tasks.filter(t=>taskDone(data,identity?.uid||'',studentId,t)).length;
@@ -81,7 +82,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>Transfer / copy</button>}
   </div>;
  }
- const cultureModule=delivery?.cultureSyllabusEdition==='2026-11-29';
+
  const academic=['weeks','recordings','assignments','quizzes','tutes'].includes(tab);
  return <>
   <Link className="text-link" to={(teacher?'/teacher/modules/':'/student/course/')+id}>Back to {course.title}</Link>
@@ -90,19 +91,20 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {teacher&&<div className="actions"><button className="button" onClick={()=>setLessonEdit(undefined)}><Plus size={15}/>Add {weekly?'week':'lesson'}</button><button className="button primary" onClick={()=>createWork()}>Create assignment</button><button className="button" onClick={()=>createWork('','form')}>Create quiz</button>{delivery&&<Link className="button" to={'/teacher/classes?view=batches&edit='+batchId}>Module layout & colour</Link>}</div>}
   </header>
   {!teacher&&tasks.length>0&&<div className="weekly-progress"><div><strong>Your learning progress</strong><span>{done} of {tasks.length} tasks complete · {Math.round(done/tasks.length*100)}%</span></div><progress aria-label="Learning progress" value={done} max={tasks.length}/><small>Tick each recording, assignment, quiz or material as you complete it.</small></div>}
-  <nav className="weekly-tabs" aria-label="Class module sections">{[['weeks',flat?'Activities':weekly?'Weekly lessons':'Lessons & materials'],['recordings','Lesson recordings'],['assignments','Assignments & homework'],['quizzes','Quizzes'],['tutes','Tutes & notes'],['announcements','Announcements'],['schedule','Class schedule'],['attendance','Attendance'],...(teacher?[['culture','Culture library']]:[])].map(([value,label])=><button key={value} className={tab===value?'active':''} onClick={()=>{const next=new URLSearchParams(params);next.set('tab',value);setParams(next);}}>{label}{!teacher&&['announcements','schedule'].includes(value)&&(()=>{const kind=value==='announcements'?'announcement':'session';const rows=kind==='announcement'?announcements:sessions;const count=rows.filter(row=>!noticeRead(data,identity!.uid,row,kind)).length;return count?<b className="module-count">{count}</b>:null;})()}</button>)}</nav>
+  <nav className="weekly-tabs" aria-label="Class module sections">{[['weeks',flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'],['recordings','Lesson recordings'],['assignments','Assignments & homework'],['quizzes','Quizzes'],['tutes','Tutes & notes'],['announcements','Announcements'],['schedule','Class schedule'],['attendance','Attendance']].map(([value,label])=><button key={value} className={tab===value?'active':''} onClick={()=>{const next=new URLSearchParams(params);next.set('tab',value);setParams(next);}}>{label}{!teacher&&['announcements','schedule'].includes(value)&&(()=>{const kind=value==='announcements'?'announcement':'session';const rows=kind==='announcement'?announcements:sessions;const count=rows.filter(row=>!noticeRead(data,identity!.uid,row,kind)).length;return count?<b className="module-count">{count}</b>:null;})()}</button>)}</nav>
   {academic&&<>
-   {teacher&&<p className="form-note">This class is selected automatically. Choose a lesson or publish an activity directly in this module.</p>}<div className="weekly-section-heading"><h2>{tab==='weeks'?(flat?'Activities':weekly?'Weekly lessons':'Lessons & materials'):tab==='assignments'?'Assignments & homework':tab==='recordings'?'Lesson recordings':tab==='quizzes'?'Quizzes':'Tutes & notes'}</h2><div className="actions"><label>Sort <select aria-label="Sort activities" value={sort} onChange={e=>setSort(e.target.value)}><option value="order">Lesson order</option><option value="title">Title A–Z</option><option value="newest">Newest first</option><option value="deadline">Deadline</option></select></label>{!flat&&<button className="text-link" onClick={()=>setExpand(!expand)}>{expand?'Collapse all':'Expand all'}</button>}</div></div>
-   {cultureModule&&teacher&&<div className="culture-syllabus-summary"><strong>Japanese Culture · 24 topics</strong><span>11 culture categories · 12 festival months · Revision</span></div>}
-   {flat?<section className="weekly-notice-panel">{sorted.map(taskRow)}</section>:<>
+   {teacher&&<p className="form-note">This class is selected automatically. Choose a lesson or publish an activity directly in this module.</p>}<div className="weekly-section-heading"><h2>{tab==='weeks'?(flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'):tab==='assignments'?'Assignments & homework':tab==='recordings'?'Lesson recordings':tab==='quizzes'?'Quizzes':'Tutes & notes'}</h2><div className="actions"><label>Sort <select aria-label="Sort activities" value={sort} onChange={e=>setSort(e.target.value)}><option value="order">Lesson order</option><option value="title">Title A–Z</option><option value="newest">Newest first</option><option value="deadline">Deadline</option></select></label>{!flatList&&<button className="text-link" onClick={()=>setExpand(!expand)}>{expand?'Collapse all':'Expand all'}</button>}</div></div>
+   {cultureModule&&teacher&&tab==='weeks'&&<div className="culture-syllabus-summary"><strong>Japanese Culture · 24 topics</strong><span>11 culture categories · 12 festival months · Revision</span></div>}
+   {flatList?<section className="weekly-notice-panel">{sorted.map(taskRow)}</section>:<>
     {groups.map(group=>{
      const groupTasks=sorted.filter(t=>group.lessons.some(l=>l.id===t.lessonId));
      if(!teacher&&!groupTasks.length)return null;
      return <details className={'weekly-section week-tone-'+(group.number-1)%6} key={group.key+expand} open={expand}><summary><span>{group.label} {group.number}: {group.title}</span></summary><div className="weekly-section-body">
-      {teacher&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>setTopicCopy(group.lessons)}>Duplicate {group.label.toLowerCase()} with quizzes</button>{group.lessons.some(l=>!l.published||l.copiedFrom)&&<button className="button small primary" onClick={()=>setTopicPublish(group.lessons)}>Publish topic & activities</button>}{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><button className="text-link" onClick={()=>setLessonEdit(l)}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button></div>)}</div>}
-      {group.lessons.some(l=>l.subtopics?.length)&&<section className="culture-subtopics" aria-label={'Subtopics for '+group.title}><h3>Subtopics</h3><ul>{[...new Set<string>(group.lessons.flatMap(l=>l.subtopics||[]))].map(topic=><li key={topic}>{topic}</li>)}</ul></section>}
+      {teacher&&<div className="weekly-teacher-actions">{group.lessons.length>0&&<button className="button small" onClick={()=>setTopicCopy(group.lessons)}>Duplicate {group.label.toLowerCase()} with quizzes</button>}{group.lessons.some(l=>!l.published||l.copiedFrom)&&<button className="button small primary" onClick={()=>setTopicPublish(group.lessons)}>Publish topic & activities</button>}{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><button className="text-link" onClick={()=>setLessonEdit(l)}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button></div>)}</div>}
+      {(cultureModule||group.lessons.some(l=>l.subtopics?.length))&&<section className="culture-subtopics" aria-label={'Subtopics for '+group.title}><h3>Subtopics</h3><ul>{[...new Set<string>(group.lessons.flatMap(l=>l.subtopics||[]).length?group.lessons.flatMap(l=>l.subtopics||[]):cultureModule?cultureTopicGroups([]).find(t=>t.number===group.number)?.subtopics||[]:[])].map(topic=><li key={topic}>{topic}</li>)}</ul></section>}
+      {teacher&&!group.lessons.length&&<p className="form-note">Load this topic’s saved materials to add recordings, notes and quizzes. <button className="text-link" onClick={()=>void refresh()}>Refresh topics</button></p>}
       {groupTasks.map(taskRow)}
-      {teacher&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>createWork(group.lessons[0].id)}>Create assignment</button><button className="button small" onClick={()=>createWork(group.lessons[0].id,'form')}>Create quiz</button><button className="button small" onClick={()=>setLessonEdit(group.lessons[0])}>Write / edit notes</button>{!groupTasks.length&&<ComingSoon label="Add recordings, questions or materials"/>}</div>}
+      {teacher&&group.lessons.length>0&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>createWork(group.lessons[0].id)}>Create assignment</button><button className="button small" onClick={()=>createWork(group.lessons[0].id,'form')}>Create quiz</button><button className="button small" onClick={()=>setLessonEdit(group.lessons[0])}>Write / edit notes</button>{!groupTasks.length&&<ComingSoon label="Add recordings, questions or materials"/>}</div>}
       {!teacher&&groupTasks.length>0&&<label className="week-completion-check"><input type="checkbox" disabled={busy} checked={groupTasks.every(t=>taskDone(data,identity!.uid,studentId,t))} onChange={e=>void mark(groupTasks,e.target.checked)}/>Complete all tasks in {group.label} {group.number}</label>}
      </div></details>;
     })}
@@ -110,7 +112,6 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    </>}
    {!sorted.length&&!teacher&&<Empty title="No published activities yet"/>}
   </>}
-  {tab==='culture'&&teacher&&<CultureQuizLibrary initialCourseId={id} initialBatchId={batchId}/>}
   {tab==='announcements'&&<section className="weekly-notice-panel"><h2>Announcements</h2>{teacher&&batchId&&<button className="button" onClick={()=>setAnnouncementEdit(undefined)}>Add announcement</button>}{announcements.map(a=><article className="module-announcement" key={a.id}><h3>{a.title}</h3><p className="preserve-lines">{a.body}</p>{teacher&&<button className="text-link" onClick={()=>setAnnouncementEdit(a)}>Edit</button>}</article>)}</section>}
   {tab==='schedule'&&<section className="weekly-notice-panel"><h2>Class schedule</h2>{teacher&&batchId&&<Link className="button" to={'/teacher/schedule?new=1&batch='+batchId}>Schedule class</Link>}<label className="check-line"><input type="checkbox" checked={showPast} onChange={e=>setShowPast(e.target.checked)}/>Show past classes</label>{sessions.map(s=><div className="weekly-resource" key={s.id}><CalendarDays size={20}/><div><strong>{s.title||data.lessons.find(l=>l.id===s.lessonId)?.title||delivery?.name}</strong><small>{readable(s.date)} · {s.time} · {s.duration} minutes · Sri Lanka time</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink className="button" url={s.zoomUrl}>Join class</OutLink>}{teacher&&<Link to={'/teacher/schedule?edit='+s.id}>Edit</Link>}</div>)}</section>}
   {tab==='attendance'&&<section className="weekly-notice-panel"><h2>{teacher?'Class attendance':'My attendance'}</h2>{(()=>{const rows=data.attendance.filter(a=>(teacher||a.studentId===studentId)&&(batchId?a.batchId===batchId:data.batches.some(b=>b.id===a.batchId&&b.courseId===id)));return <><p>{percent(rows)}% attended. Present and Late count as attended.</p>{rows.map(a=><div className="weekly-resource" key={a.id}><strong>{readable(a.date)}</strong>{teacher&&<span>{studentName(data,a.studentId)}</span>}<Badge>{a.status}</Badge></div>)}</>;})()}</section>}
