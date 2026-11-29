@@ -1,3 +1,4 @@
+import { DuplicateTopic,PublishTopic } from './DuplicateTopic';
 import { CopyQuizLink } from './CopyQuizLink';
 import { useEffect,useState } from 'react';
 import { Link,useParams,useSearchParams } from 'react-router-dom';
@@ -33,6 +34,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const [lessonEdit,setLessonEdit]=useState<Row|undefined|null>(null),[workEdit,setWorkEdit]=useState<Row|undefined|null>(null);
  const [newLesson,setNewLesson]=useState(''),[newKind,setNewKind]=useState('assignment');
  const [watching,setWatching]=useState<Row|null>(null),[announcementEdit,setAnnouncementEdit]=useState<Row|undefined|null>(null);
+ const [topicCopy,setTopicCopy]=useState<Row[]|null>(null),[topicPublish,setTopicPublish]=useState<Row[]|null>(null);
  const [copy,setCopy]=useState<{row:Row;table:'lessons'|'assignments'}|null>(null);
  const [sort,setSort]=useState('order'),[expand,setExpand]=useState(false),[busy,setBusy]=useState(false),[showPast,setShowPast]=useState(false);
  const [now,setNow]=useState(Date.now());
@@ -97,7 +99,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
      const groupTasks=sorted.filter(t=>group.lessons.some(l=>l.id===t.lessonId));
      if(!teacher&&!groupTasks.length)return null;
      return <details className={'weekly-section week-tone-'+(group.number-1)%6} key={group.key+expand} open={expand}><summary><span>{group.label} {group.number}: {group.title}</span></summary><div className="weekly-section-body">
-      {teacher&&<div className="weekly-teacher-actions">{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><button className="text-link" onClick={()=>setLessonEdit(l)}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button></div>)}</div>}
+      {teacher&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>setTopicCopy(group.lessons)}>Duplicate {group.label.toLowerCase()} with quizzes</button>{group.lessons.some(l=>!l.published||l.copiedFrom)&&<button className="button small primary" onClick={()=>setTopicPublish(group.lessons)}>Publish topic & activities</button>}{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><button className="text-link" onClick={()=>setLessonEdit(l)}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button></div>)}</div>}
       {group.lessons.some(l=>l.subtopics?.length)&&<section className="culture-subtopics" aria-label={'Subtopics for '+group.title}><h3>Subtopics</h3><ul>{[...new Set<string>(group.lessons.flatMap(l=>l.subtopics||[]))].map(topic=><li key={topic}>{topic}</li>)}</ul></section>}
       {groupTasks.map(taskRow)}
       {teacher&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>createWork(group.lessons[0].id)}>Create assignment</button><button className="button small" onClick={()=>createWork(group.lessons[0].id,'form')}>Create quiz</button><button className="button small" onClick={()=>setLessonEdit(group.lessons[0])}>Write / edit notes</button>{!groupTasks.length&&<ComingSoon label="Add recordings, questions or materials"/>}</div>}
@@ -116,6 +118,8 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   {workEdit!==null&&<AssignmentEditor key={workEdit?.id||newLesson+newKind} row={workEdit} initialCourseId={id} initialBatchId={batchId} initialLessonId={newLesson} initialKind={newKind} onClose={()=>setWorkEdit(null)}/>}
   {watching&&<Modal title={watching.title} onClose={()=>setWatching(null)}><LessonMedia lesson={watching} preview={teacher} batchId={batchId}/></Modal>}
   {announcementEdit!==null&&<Editor table="announcements" row={announcementEdit||{id:uid('ANN-'),courseId:id,batchId,title:'',body:''}} isNew={!announcementEdit} onClose={()=>setAnnouncementEdit(null)}/>}
+  {topicCopy&&<DuplicateTopic lessons={topicCopy} sourceBatchId={batchId} onClose={()=>setTopicCopy(null)}/>}
+  {topicPublish&&<PublishTopic lessons={topicPublish} sourceBatchId={batchId} onClose={()=>setTopicPublish(null)}/>}
   {copy&&<TransferActivity {...copy} onClose={()=>setCopy(null)}/>}
  </>;
 }
