@@ -9,7 +9,7 @@ import { batchName, courseName, lkr, readable, safeLink, studentName } from './d
 import { sessionEnd, sessionStart, teacherDashboard } from './teacher-dashboard-model';
 import type { AttentionKind } from './teacher-dashboard-model';
 
-const kinds:{id:AttentionKind|'all';label:string;icon:typeof Wallet}[]=[{id:'all',label:'Everything',icon:ListTodo},{id:'payment',label:'Payments',icon:Wallet},{id:'homework',label:'Homework',icon:ClipboardCheck},{id:'recording',label:'Recordings',icon:Video},{id:'access',label:'Access',icon:Users},{id:'task',label:'Preparation',icon:BookOpen}];
+const kinds:{id:AttentionKind|'all';label:string;icon:typeof Wallet}[]=[{id:'all',label:'Everything',icon:ListTodo},{id:'payment',label:'Payments',icon:Wallet},{id:'homework',label:'Homework',icon:ClipboardCheck},{id:'quiz',label:'Quiz updates',icon:ClipboardCheck},{id:'recording',label:'Recordings',icon:Video},{id:'access',label:'Access',icon:Users},{id:'task',label:'Preparation',icon:BookOpen}];
 export function TeacherDashboard(){
  const {data,save,notify}=useApp();const now=Date.now();const m=teacherDashboard(data,now);const [filter,setFilter]=useState<AttentionKind|'all'>('all');const [busy,setBusy]=useState('');const items=m.queue.filter(i=>filter==='all'||i.kind===filter);const next=m.next;const accessAlertCount=(data.studentAlerts||[]).filter(a=>a.state!=='resolved'&&!a.teacherHidden).length;
  const tasks=data.tasks.filter(t=>!t.done).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,5);
