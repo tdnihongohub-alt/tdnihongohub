@@ -1,10 +1,11 @@
+import { cultureTopicForWeek } from './culture-syllabus';
 import type { Data,Row } from './domain';
 import { cultureQuizzes,cultureQuizTemplate } from './culture-quizzes';
 import { assignmentAudienceFields,assignmentBatchIds } from './assignment-audience';
 export function cultureModulePlan(data:Data,batchId:string,now=Date.now()){
  const batch=data.batches.find(b=>b.id===batchId);if(!batch)throw Error('Culture batch not found.');
  return cultureQuizzes.map(q=>{
-  const lessons=data.lessons.filter(l=>l.courseId===batch.courseId&&l.batchId===batchId&&Number(l.weekNumber)===q.week).sort((a,b)=>Number(b.published)-Number(a.published)||a.id.localeCompare(b.id));
+  const lessons=data.lessons.filter(l=>l.courseId===batch.courseId&&l.batchId===batchId&&Number(l.weekNumber)===(batch.cultureSyllabusEdition?cultureTopicForWeek(q.week)?.number:q.week)).sort((a,b)=>Number(b.published)-Number(a.published)||a.id.localeCompare(b.id));
   if(!lessons.length)throw Error(`Week ${q.week} is missing. No changes should be saved.`);
   const existing=data.assignments.filter(a=>a.sourceQuizId===q.id&&a.courseId===batch.courseId&&(assignmentBatchIds(a).includes(batchId)||!a.batchId&&!assignmentBatchIds(a).length));
   if(existing.length>1)throw Error(`Multiple saved copies of ${q.id} need review.`);

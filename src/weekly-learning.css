@@ -45,3 +45,11 @@
 :root .workspace .teaching-module-card[data-module-colour] .module-cover{background:var(--module-soft);color:var(--module-ink)}
 :root .workspace[data-theme=dark] .teaching-module-card[data-module-colour] .module-cover{background:var(--module-dark);color:var(--module-light)}
 @media(max-width:750px){.comprehension-work{grid-template-columns:1fr;padding-inline:12px}.reading-reference{position:sticky;top:0;max-height:35vh;z-index:3;font-size:14px}.reading-reference p{font-size:14px}.comprehension-work .form-body{padding:16px 4px}}
+.culture-subtopics{padding:18px 20px;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper,#fff)}
+.culture-subtopics h3{font-size:14px;margin:0 0 12px;color:var(--ink)}
+.culture-subtopics ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:0;padding-left:20px}
+.culture-subtopics li{font-size:14px;line-height:1.85;overflow-wrap:anywhere;color:var(--ink)}
+.culture-subtopics li::marker{color:var(--accent)}
+.culture-syllabus-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px 20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper,#fff)}
+.culture-syllabus-summary span{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.culture-subtopics ul{grid-template-columns:1fr}.culture-subtopics{padding:16px}}
