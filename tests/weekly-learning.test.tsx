@@ -13,6 +13,22 @@ function fixture(){const data=emptyData();data.courses=[{id:'al',title:'A/L Japa
 function render(page:React.ReactNode,teacher=false,path='/student/course/al?batch=a',prepare?:(data:ReturnType<typeof fixture>)=>void){const data=fixture();prepare?.(data);const context={data,identity:{uid:'u',teacher,verified:true},studentId:'s',batch:async()=>{},save:async()=>{},notify:()=>{}} as any;return renderToStaticMarkup(<AppContext.Provider value={context}><MemoryRouter initialEntries={[path]}><Routes><Route path="*" element={page}/><Route path="/student/course/:id" element={page}/><Route path="/teacher/modules/:id" element={page}/></Routes></MemoryRouter></AppContext.Provider>);}
 describe('weekly class folders',()=>{
  it('shows every teacher module and only a student’s own active class folders',()=>{const data=fixture();expect(teachingModules(data,'s','u').map(m=>m.title)).toEqual(['2027 A/L Theory','2028 A/L Theory']);expect(teachingModules(data,'s','u',true)).toHaveLength(3);const courses=render(<ModuleCards/>);expect(courses).toContain('A/L Japanese');expect(courses).not.toContain('2027 A/L Theory');const html=render(<ModuleCards courseId="al"/>);expect(html).toContain('2027 A/L Theory');expect(html).not.toContain('2028 A/L Theory');expect(html).not.toContain('Private batch');});
+ it('hides inactive teacher course cards and modules while colouring visible cards',()=>{
+  const courses=render(<ModuleCards teacher/>,true,undefined,data=>{
+   data.courses.push({id:'inactive',title:'Retired course',category:'N4',access:'paid',published:true,active:false});
+   data.courses.push({id:'second',title:'Active course',category:'N5',access:'paid',published:true,active:true});
+   data.batches.push({id:'retired-module',name:'Retired module',courseId:'inactive',active:true});
+  });
+  expect(courses).toContain('A/L Japanese');
+  expect(courses).toContain('Active course');
+  expect(courses).not.toContain('Retired course');
+  expect(courses).toContain('data-module-colour="Rose"');
+  expect(courses).toContain('data-module-colour="Plum"');
+  const modules=render(<ModuleCards teacher courseId="al"/>,true,undefined,data=>{data.batches[1].active=false;data.batches[0].colour='Teal';});
+  expect(modules).toContain('2027 A/L Theory');
+  expect(modules).toContain('data-module-colour="Teal"');
+  expect(modules).not.toContain('2028 A/L Theory');
+ });
  it('opens all active modules with a single course enrolment and closes them when paused',()=>{
   const approve=(data:ReturnType<typeof fixture>)=>{data.enrollments=[];data.courseAccess[0].allModules=true;};
   const granted=render(<WeeklyClass/>,false,'/student/course/al',approve);

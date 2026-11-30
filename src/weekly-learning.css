@@ -44,6 +44,12 @@
 .weekly-tabs button.active{border-bottom-color:var(--tab-colour,var(--accent));color:var(--tab-colour,var(--accent))}
 :root .workspace .teaching-module-card[data-module-colour] .module-cover{background:var(--module-soft);color:var(--module-ink)}
 :root .workspace[data-theme=dark] .teaching-module-card[data-module-colour] .module-cover{background:var(--module-dark);color:var(--module-light)}
+:root .workspace .teaching-module-card[data-module-colour]{border-color:var(--module-accent);box-shadow:0 5px 18px color-mix(in srgb,var(--module-accent) 12%,transparent)}
+:root .workspace .teaching-module-card[data-module-colour] .module-cover{background:var(--module-soft);color:var(--module-ink);border-bottom:4px solid var(--module-accent)}
+:root .workspace .teaching-module-card[data-module-colour] .module-cover :is(h2,span,svg){color:var(--module-ink)}
+:root .workspace .teaching-module-card[data-module-colour] .module-card-open{color:var(--module-accent)}
+:root .workspace[data-theme=dark] .teaching-module-card[data-module-colour] .module-cover{background:var(--module-dark);color:var(--module-light)}
+:root .workspace[data-theme=dark] .teaching-module-card[data-module-colour] .module-cover :is(h2,span,svg){color:var(--module-light)}
 @media(max-width:750px){.comprehension-work{grid-template-columns:1fr;padding-inline:12px}.reading-reference{position:sticky;top:0;max-height:35vh;z-index:3;font-size:14px}.reading-reference p{font-size:14px}.comprehension-work .form-body{padding:16px 4px}}
 .culture-subtopics{padding:18px 20px;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper,#fff)}
 .culture-subtopics h3{font-size:14px;margin:0 0 12px;color:var(--ink)}

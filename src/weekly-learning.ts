@@ -8,10 +8,10 @@ import { assignmentReleased } from './assignment-scheduling';
 import { key,today } from './domain';
 export type TeachingModule={id:string;courseId:string;batchId:string;title:string;category:string;active:boolean};
 export function teachingModules(data:Data,studentId:string,uid:string,teacher=false,courseId?:string):TeachingModule[]{
- const batches=teacher?data.batches:data.batches.filter(b=>canOpenModule(data,studentId,b));
+ const batches=teacher?data.batches.filter(b=>b.active!==false&&data.courses.some(c=>c.id===b.courseId&&c.active!==false)):data.batches.filter(b=>canOpenModule(data,studentId,b));
  const modules:TeachingModule[]=batches.filter(b=>!courseId||b.courseId===courseId).flatMap(b=>{const c=data.courses.find(c=>c.id===b.courseId);return c?[{id:`batch:${b.id}`,courseId:c.id,batchId:b.id,title:b.name,category:c.category,active:!!b.active}]:[];});
  if(courseId)return modules.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
- const courses=teacher?data.courses.filter(c=>!data.batches.some(b=>b.courseId===c.id)):data.courses.filter(c=>!modules.some(m=>m.courseId===c.id)&&(data.courseAccess.some(a=>a.studentId===studentId&&a.courseId===c.id&&a.active)||openFreeCourse(c)&&data.savedCourses.some(s=>s.uid===uid&&s.courseId===c.id)));
+ const courses=teacher?data.courses.filter(c=>c.active!==false&&!data.batches.some(b=>b.courseId===c.id&&b.active!==false)):data.courses.filter(c=>!modules.some(m=>m.courseId===c.id)&&(data.courseAccess.some(a=>a.studentId===studentId&&a.courseId===c.id&&a.active)||openFreeCourse(c)&&data.savedCourses.some(s=>s.uid===uid&&s.courseId===c.id)));
  modules.push(...courses.map(c=>({id:`course:${c.id}`,courseId:c.id,batchId:'',title:c.title,category:c.category,active:c.active!==false})));return modules.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
 }
 export function moduleLessons(data:Data,courseId:string,batchId:string,studentId:string,teacher=false){return data.lessons.filter(l=>l.courseId===courseId&&(!l.batchId||l.batchId===batchId)&&(teacher||l.published&&assignmentForStudent(l,data,studentId))).sort((a,b)=>(Number(a.weekNumber)||Infinity)-(Number(b.weekNumber)||Infinity)||`${a.module}|${a.title}`.localeCompare(`${b.module}|${b.title}`,undefined,{numeric:true}));}
