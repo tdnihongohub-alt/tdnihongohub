@@ -13,7 +13,7 @@ export function TransferActivity({row,table,onClose}:{row:Row;table:'lessons'|'a
  <label className="form-field">Action<select value={mode} onChange={e=>setMode(e.target.value)}><option value="copy">Create a draft copy</option>{!row.published&&!row.practiceSeriesId&&<option value="move">Move this draft</option>}</select></label><label className="form-field">Destination course<select value={course} onChange={e=>setCourse(e.target.value)}>{data.courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label></div>
  <Form key={course} fields={[{name:'batchId',label:'Destination module / batch',type:'select',options:[{value:'',label:'Shared with all modules in this course'},...data.batches.filter(b=>b.courseId===course&&b.active).map(b=>({value:b.id,label:b.name}))]}]} initial={{batchId:''}} onCancel={onClose} submit={mode==='move'?'Move draft':'Create draft copy'} onSave={async values=>{
   const id=mode==='move'?row.id:uid(table==='lessons'?'LES-':'ASN-');
-  const copy:Row={...row,id,courseId:course,...assignmentAudienceFields(values.batchId?[values.batchId]:[],!values.batchId),published:false,createdAt:new Date().toISOString()};
+  const copy:Row={...row,id,courseId:course,...assignmentAudienceFields(values.batchId?[values.batchId]:[],!values.batchId),published:false,publicShare:false,createdAt:new Date().toISOString()};
   delete copy.practiceSeriesId;delete copy.practiceDate;delete copy.expectedQuestionCount;
   if(mode==='move'){
    if(table==='assignments')copy.lessonId='';

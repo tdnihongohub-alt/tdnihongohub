@@ -138,14 +138,16 @@ service cloud.firestore {
   match /enrollments/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
   match /courseAccess/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
   match /lessons/{id} {
-   allow read: if teacher() || (resource.data.published == true && ((resource.data.visibility == 'public' && resource.data.get('batchId','') == '') || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
+   allow get: if teacher() || (resource.data.published == true && resource.data.get('publicShare',false) == true)
+    || (resource.data.published == true && ((resource.data.visibility == 'public' && resource.data.get('batchId','') == '') || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
+   allow list: if teacher() || (resource.data.published == true && ((resource.data.visibility == 'public' && resource.data.get('batchId','') == '') || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
    allow write: if teacher();
   }
   match /lessonNotes/{id} {
    function lessonVisible() {
     let lesson = get(/databases/$(database)/documents/lessons/$(id)).data;
     return lesson.published == true && lesson.get('hasManagedNotes',false) == true
-     && ((lesson.visibility == 'public' && lesson.get('batchId','') == '')
+     && (lesson.get('publicShare',false) == true || (lesson.visibility == 'public' && lesson.get('batchId','') == '')
       || (courseAllowed(lesson.courseId) && assignmentAudience(lesson)));
    }
    allow get: if teacher() || (resource.data.published == true && resource.data.releaseAt <= request.time.toMillis() && lessonVisible());
@@ -158,7 +160,11 @@ service cloud.firestore {
   }
   match /practiceSeries/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /sessions/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
-  match /assignments/{id} { allow read: if teacher() || (assignmentOpen(resource.data) && assignmentAudience(resource.data) && courseAllowed(resource.data.courseId)); allow write: if teacher(); }
+  match /assignments/{id} {
+   allow get: if teacher() || (assignmentOpen(resource.data) && ((resource.data.get('publicShare',false) == true && (resource.data.get('kind','') == 'form' || resource.data.get('responseMode','') == 'questions')) || (assignmentAudience(resource.data) && courseAllowed(resource.data.courseId))));
+   allow list: if teacher() || (assignmentOpen(resource.data) && assignmentAudience(resource.data) && courseAllowed(resource.data.courseId));
+   allow write: if teacher();
+  }
   match /questions/{id} { allow read: if teacher() || (resource.data.published == true && courseAllowed(resource.data.courseId)); allow write: if teacher(); }
   match /announcements/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /accessRequests/{id} {

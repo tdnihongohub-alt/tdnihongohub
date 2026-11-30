@@ -1,0 +1,20 @@
+.shared-learning-page{max-width:1040px;min-height:65vh}
+.shared-learning-header{padding:clamp(24px,5vw,52px);border:1px solid #eadce3;border-radius:24px;background:radial-gradient(circle at 95% 0%,#f7d7e8 0,transparent 36%),linear-gradient(135deg,#fff,#fff6fa);box-shadow:0 18px 48px #6e3d5510}
+.shared-learning-header h1{max-width:780px;margin:12px 0;font-size:clamp(29px,4.4vw,48px);line-height:1.13;color:#36283b;overflow-wrap:anywhere}
+.shared-learning-header p{font-size:16px;color:#604a60}
+.shared-brand-links,.shared-resource-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+.shared-learning-card{margin-top:24px;border:1px solid #eadce3;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 34px #6e3d550e}
+.shared-learning-card-head{display:flex;align-items:center;gap:10px;padding:17px 26px;background:#fceef5;color:#8e346b;font-weight:750}
+.shared-quiz-body,.shared-lesson-body{padding:clamp(20px,4vw,38px);color:#3f3340;font-size:15px;line-height:1.7}
+.shared-quiz-body h2,.shared-lesson-body h2{font-size:20px;color:#35283b}
+.shared-content-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.shared-content-meta span{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:100px;background:#f8eef4;color:#853b65;font-size:12px;font-weight:700}
+.shared-start,.shared-passage{margin:22px 0;padding:22px;border-radius:15px;background:#fbf4f8;border:1px solid #f0dce7}
+.shared-start p{margin-top:0}
+.shared-timer{position:sticky;top:10px;z-index:4;display:table;margin:20px 0;padding:9px 16px;border-radius:100px;background:#33233c;color:white;font-size:15px;font-weight:750;box-shadow:0 5px 16px #29182738}
+.shared-result>.button{margin-top:20px}
+.shared-video{aspect-ratio:16/9;background:#221a27;border-radius:14px;overflow:hidden;margin-bottom:24px}
+.shared-video iframe{width:100%;height:100%;border:0}
+.shared-lesson-body section{margin-top:24px;padding-top:18px;border-top:1px solid #eadce3}
+.shared-fallback{display:flex;align-items:center;gap:18px;margin-top:24px}
+@media(max-width:650px){.shared-learning-header,.shared-quiz-body,.shared-lesson-body{padding:20px}.shared-brand-links .button{flex:1 1 auto;justify-content:center}.shared-fallback{align-items:flex-start;flex-direction:column}}

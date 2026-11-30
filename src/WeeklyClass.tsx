@@ -12,7 +12,7 @@ import { openFreeCourse } from './free-squads';
 import { cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
 import type { LearningTask } from './learning-tasks';
-import { assignmentDeadline,scheduleLabel } from './assignment-scheduling';
+import { assignmentDeadline,scheduleLabel,usesQuestionResponses } from './assignment-scheduling';
 import { ModuleCards } from './TeachingModules';
 import { LessonNote } from './LessonNote';
 import { LessonMedia,ComingSoon } from './LessonMedia';
@@ -71,7 +71,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   if(unread.length)readUpdates(unread.map(row=>noticeReceipt(identity.uid,kind,row,id)));
  },[teacher,allowed,identity?.uid,tab,data.contentReads,data.sessions,data.announcements]);
  useEffect(()=>{const lesson=lessons.find(l=>l.id===params.get('lesson'));if(lesson?.recordingUrl)setWatching(lesson);},[params.get('lesson')]);
- if(!course||!allowed||batchId&&!delivery)return <Empty title="This class needs teacher approval"><Link to={teacher?'/teacher/modules':'/student/classes'}>Back to courses</Link></Empty>;
+ if(!course||!allowed||batchId&&!delivery)return <Empty title="This class needs teacher approval">{!teacher&&params.get('lesson')&&<p><Link className="text-link" to={`/share/lesson/${encodeURIComponent(params.get('lesson')!)}`}>Open the shared lesson without enrolling →</Link></p>}<Link to={teacher?'/teacher/modules':'/student/classes'}>Back to courses</Link></Empty>;
  if(!batchId&&!params.has('shared')&&data.batches.some(b=>b.courseId===id))return <><Link className="text-link" to={teacher?'/teacher/modules':'/student/classes'}>Back to courses</Link><header className="weekly-module-banner"><h1>{course.title}</h1><p>Choose a module to open its lessons and activities.</p><Link className="button primary" to={timetable}>Course timetable</Link><Link className="button" to="?shared=1">Shared course materials</Link></header><ModuleCards teacher={teacher} courseId={id}/></>;
  function createWork(lessonId='',kind='assignment'){setNewLesson(lessonId);setNewKind(kind);setWorkEdit(undefined);}
  async function mark(items:LearningTask[],complete:boolean){
@@ -90,7 +90,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {t.kind==='assignment'?(teacher?<button className="button small" onClick={()=>setWorkEdit(t.row)}>Edit</button>:<Link className="button small" to={'/student/assignments?assignment='+encodeURIComponent(t.recordId)}>Open</Link>):t.kind==='recording'?<button className="button small" onClick={()=>setWatching(t.row)}><Play size={14}/>Watch</button>:t.url?<OutLink className="button small" url={t.url}>Open tute</OutLink>:null}
    {teacher&&t.kind!=='assignment'&&<button className="text-link" onClick={()=>setLessonEdit(t.row)}>Edit</button>}
    {teacher&&t.kind==='recording'&&<RemoveRecordingButton lesson={t.row} batchId={batchId}/>}
-   {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>Transfer / copy</button>}
+   {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title} label={usesQuestionResponses(t.row)?'Copy quiz link':'Copy assignment link'}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>Transfer / copy</button>}
   </div>;
  }
 

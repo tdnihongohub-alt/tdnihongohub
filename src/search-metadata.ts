@@ -13,6 +13,8 @@ export const publicPages:Record<string,{title:string;description:string}>={
 };
 export function pageMetadata(path:string){
  const normalized=path==='/'?path:path.replace(/\/$/,'');
+ const shared=normalized.match(/^\/share\/(lesson|quiz)\/[^/]+$/);
+ if(shared)return {title:`Shared ${shared[1]} | TD Nihongo HUB`,description:'Open a published TD Nihongo HUB lesson or quiz without enrolling.',canonical:siteOrigin+normalized,index:false};
  const page=publicPages[normalized];
  const privatePage=/^\/(student|teacher|login)(\/|$)/.test(normalized);
  return {title:`${page?.title||(privatePage?'Learning workspace':'Page not found')} | TD Nihongo HUB`,description:page?.description||'Sign in to your TD Nihongo HUB learning workspace.',canonical:siteOrigin+(page?normalized:'/'),index:!!page};

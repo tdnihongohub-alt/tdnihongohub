@@ -6,8 +6,8 @@ describe('complete topic duplication',()=>{
  function fixture(){
   const data=emptyData();
   data.batches=[{id:'old',courseId:'2027',active:true},{id:'next',courseId:'2028',active:true}];
-  data.lessons=[{id:'recording',courseId:'2027',batchId:'old',title:'Recording',sectionType:'topic',weekTitle:'Japan',weekNumber:1,published:true,recordingUrl:'https://youtu.be/abcdefghijk',quizId:'quiz',notes:'',hasManagedNotes:true,tutes:[{id:'pdf',title:'Worksheet',url:'https://example.com/a.pdf'}]},{id:'second',courseId:'2027',batchId:'old',title:'More practice',weekNumber:1,sectionType:'topic',notes:'Typed text'}];
-  data.assignments=[{id:'quiz',courseId:'2027',batchId:'old',lessonId:'recording',title:'Quiz',published:true,releaseAt:10,deadlineAt:100,dueDate:'2026-01-01',formQuestions:[{id:'q',label:'Question',type:'choice',options:['A','B'],correctOption:0}]},{id:'work',courseId:'2027',batchIds:['old','other'],batchId:'__multiple__',lessonId:'second',title:'Work',published:false,passage:'Text\n\nPassage',practiceSeriesId:'repeat'},{id:'private',courseId:'2027',batchId:'private',lessonId:'recording',title:'Private'}];
+  data.lessons=[{id:'recording',courseId:'2027',batchId:'old',title:'Recording',sectionType:'topic',weekTitle:'Japan',weekNumber:1,published:true,publicShare:true,recordingUrl:'https://youtu.be/abcdefghijk',quizId:'quiz',notes:'',hasManagedNotes:true,tutes:[{id:'pdf',title:'Worksheet',url:'https://example.com/a.pdf'}]},{id:'second',courseId:'2027',batchId:'old',title:'More practice',weekNumber:1,sectionType:'topic',notes:'Typed text'}];
+  data.assignments=[{id:'quiz',courseId:'2027',batchId:'old',lessonId:'recording',title:'Quiz',published:true,publicShare:true,releaseAt:10,deadlineAt:100,dueDate:'2026-01-01',formQuestions:[{id:'q',label:'Question',type:'choice',options:['A','B'],correctOption:0}]},{id:'work',courseId:'2027',batchIds:['old','other'],batchId:'__multiple__',lessonId:'second',title:'Work',published:false,passage:'Text\n\nPassage',practiceSeriesId:'repeat'},{id:'private',courseId:'2027',batchId:'private',lessonId:'recording',title:'Private'}];
   return data;
  }
  it('copies recordings, notes and linked quizzes into one destination topic with new IDs and correct links',()=>{
@@ -19,6 +19,7 @@ describe('complete topic duplication',()=>{
   const quiz=assignments.find(a=>a.copiedFrom==='quiz')!;
   const recording=lessons.find(l=>l.copiedFrom==='recording')!;
   expect(recording.quizId).toBe(quiz.id);expect(quiz.lessonId).toBe(recording.id);
+  expect(recording.publicShare).toBe(false);expect(quiz.publicShare).toBe(false);
   expect(quiz).toMatchObject({courseId:'2028',batchIds:['next'],releaseAt:0,deadlineAt:0,published:false});
   expect(quiz.formQuestions).toEqual(data.assignments[0].formQuestions);
   expect(plan.find(c=>c.table==='lessonNotes')?.row).toMatchObject({id:recording.id,body:'日本語\n\nසිංහල',published:false});

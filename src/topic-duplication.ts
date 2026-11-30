@@ -19,7 +19,7 @@ export function duplicateTopicPlan(data:Data,lessons:Row[],notes:Row[],sourceBat
  const createdAt=new Date().toISOString();
  for(const original of lessons){
   const id=lessonIds.get(original.id)!;
-  const row:Row={...original,id,courseId:destination.courseId,batchId:destination.id,weekNumber:number,published:false,visibility:'members',createdAt,copiedFrom:original.id};
+  const row:Row={...original,id,courseId:destination.courseId,batchId:destination.id,weekNumber:number,published:false,publicShare:false,visibility:'members',createdAt,copiedFrom:original.id};
   delete row.batchIds;delete row.audience;delete row.recordingHiddenInBatches;
   if(isRecordingRemoved(original,sourceBatchId)){row.recordingUrl='';row.recordingState='removed';}
   if(row.quizId){row.quizId=assignmentIds.get(row.quizId)||'';row.quizState=row.quizId?'linked':'coming_soon';}
@@ -32,7 +32,7 @@ export function duplicateTopicPlan(data:Data,lessons:Row[],notes:Row[],sourceBat
  }
  for(const original of assignments){
   const sourceLesson=lessonIds.get(original.lessonId)||lessonIds.get(lessons.find(l=>l.quizId===original.id)?.id||'')||lessonIds.get(lessons[0].id)!;
-  const row:Row={...original,id:assignmentIds.get(original.id)!,courseId:destination.courseId,...scope,lessonId:sourceLesson,published:false,releaseAt:0,deadlineAt:0,dueDate:'',createdAt,copiedFrom:original.id};
+  const row:Row={...original,id:assignmentIds.get(original.id)!,courseId:destination.courseId,...scope,lessonId:sourceLesson,published:false,publicShare:false,releaseAt:0,deadlineAt:0,dueDate:'',createdAt,copiedFrom:original.id};
   delete row.practiceSeriesId;delete row.practiceDate;delete row.expectedQuestionCount;
   changes.push({table:'assignments',row});
  }
