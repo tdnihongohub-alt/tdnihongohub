@@ -18,6 +18,7 @@ describe('quiz share links',()=>{
    expect(quizShareUrl(target)).toBe('https://tdnihongohub.com'+path);expect(loginDestination(login.slice(login.indexOf('?')),false)).toBe(path);
   }
   expect(quizSharePath({kind:'assignment',id:'quiz / 1'})).toBe('/student/assignments?assignment=quiz%20%2F%201');
+  expect(quizSharePath({kind:'lesson',id:'lesson / 1',courseId:'al',batchId:'module 1'})).toBe('/student/course/al?batch=module%201&lesson=lesson%20%2F%201');
   expect(()=>quizSharePath({kind:'assignment',id:''})).toThrow('Save the quiz');
  });
  it('opens the selected quiz for an enrolled student and exposes its copy control',()=>{
