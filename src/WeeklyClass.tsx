@@ -23,7 +23,10 @@ import { RemoveRecordingButton } from './RemoveRecordingButton';
 import { recordingThumbnail } from './lesson-content';
 import { TransferActivity } from './TransferActivity';
 import { TransferModule } from './TransferModule';
+import { BulkLessonDialog,type BulkLessonAction } from './BulkLessonDialog';
+import { bulkLessonLimit } from './bulk-lesson-actions';
 import './weekly-learning.css';
+import './bulk-lesson-actions.css';
 
 export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const {id=''}=useParams(),[params,setParams]=useSearchParams();
@@ -38,11 +41,16 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const [topicCopy,setTopicCopy]=useState<Row[]|null>(null),[topicPublish,setTopicPublish]=useState<Row[]|null>(null);
  const [copy,setCopy]=useState<{row:Row;table:'lessons'|'assignments'}|null>(null);
  const [transferModule,setTransferModule]=useState(false);
+ const [selectedLessonIds,setSelectedLessonIds]=useState<Set<string>>(()=>new Set());
+ const [bulkAction,setBulkAction]=useState<BulkLessonAction|null>(null);
+ useEffect(()=>{setSelectedLessonIds(new Set());setBulkAction(null);},[id,batchId]);
  const [sort,setSort]=useState('order'),[expand,setExpand]=useState(false),[busy,setBusy]=useState(false),[showPast,setShowPast]=useState(false);
  const [now,setNow]=useState(Date.now());
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),30000);return()=>clearInterval(timer);},[]);
  const cultureModule=delivery?.cultureSyllabusEdition==='2026-11-29';
  const lessons=sortLearning(moduleLessons(data,id,batchId,studentId,teacher),sort),groups=cultureModule?cultureTopicGroups(lessons):weekGroups(lessons);
+ const selectedLessons=lessons.filter(l=>selectedLessonIds.has(l.id));
+ function toggleLessonSelection(lessonId:string){setSelectedLessonIds(previous=>{const visible=new Set(lessons.map(l=>l.id)),next=new Set([...previous].filter(id=>visible.has(id)));if(next.has(lessonId))next.delete(lessonId);else if(next.size<bulkLessonLimit)next.add(lessonId);return next;});}
  const tasks=learningTasks(data,id,batchId,studentId,teacher,now);
  const flat=delivery?.learningLayout==='flat'||(delivery?.learningLayout!=='grouped'&&!tasks.some(t=>t.kind==='recording')&&tasks.some(t=>t.kind==='assignment'));
  const weekly=!flat&&groups.length>0&&groups.every(g=>g.label==='Week');
@@ -98,12 +106,14 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   {academic&&<>
    {teacher&&<p className="form-note">This class is selected automatically. Choose a lesson or publish an activity directly in this module.</p>}<div className="weekly-section-heading"><h2>{tab==='weeks'?(flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'):tab==='assignments'?'Assignments & homework':tab==='recordings'?'Lesson recordings':tab==='quizzes'?'Quizzes':'Tutes & notes'}</h2><div className="actions"><label>Sort <select aria-label="Sort activities" value={sort} onChange={e=>setSort(e.target.value)}><option value="order">Lesson order</option><option value="title">Title A–Z</option><option value="newest">Newest first</option><option value="deadline">Deadline</option></select></label>{!flatList&&<button className="text-link" onClick={()=>setExpand(!expand)}>{expand?'Collapse all':'Expand all'}</button>}</div></div>
    {cultureModule&&teacher&&tab==='weeks'&&<div className="culture-syllabus-summary"><strong>Japanese Culture · 24 topics</strong><span>11 culture categories · 12 festival months · Revision</span></div>}
+   {teacher&&tab==='weeks'&&lessons.length>0&&<div className="bulk-lesson-toolbar" role="group" aria-label="Bulk lesson actions"><strong>Select lessons</strong><span>{selectedLessons.length} selected · up to {bulkLessonLimit} at a time</span><button className="button small" type="button" onClick={()=>setSelectedLessonIds(new Set(lessons.slice(0,bulkLessonLimit).map(l=>l.id)))}>Select first {Math.min(lessons.length,bulkLessonLimit)}</button><button className="button small" type="button" disabled={!selectedLessons.length} onClick={()=>setSelectedLessonIds(new Set())}>Clear</button><button className="button small" type="button" disabled={!selectedLessons.length} onClick={()=>setBulkAction('copy')}>Copy selected</button><button className="button small" type="button" disabled={!selectedLessons.length} onClick={()=>setBulkAction('move')}>Transfer drafts</button><button className="button small lesson-delete-button" type="button" disabled={!selectedLessons.length} onClick={()=>setBulkAction('delete')}>Delete selected</button></div>}
+   {teacher&&tab==='weeks'&&flatList&&lessons.length>0&&<div className="bulk-flat-lessons">{lessons.map(l=><label className="bulk-lesson-select" key={l.id}><input type="checkbox" checked={selectedLessonIds.has(l.id)} disabled={!selectedLessonIds.has(l.id)&&selectedLessons.length>=bulkLessonLimit} onChange={()=>toggleLessonSelection(l.id)}/>{l.title}</label>)}</div>}
    {flatList?<section className="weekly-notice-panel">{sorted.map(taskRow)}</section>:<>
     {groups.map(group=>{
      const groupTasks=sorted.filter(t=>group.lessons.some(l=>l.id===t.lessonId));
      if(!teacher&&!groupTasks.length)return null;
      return <details className={'weekly-section week-tone-'+(group.number-1)%6} key={group.key+expand} open={expand}><summary><span>{group.label} {group.number}: {group.title}</span></summary><div className="weekly-section-body">
-      {teacher&&<div className="weekly-teacher-actions">{group.lessons.length>0&&<button className="button small" onClick={()=>setTopicCopy(group.lessons)}>Duplicate {group.label.toLowerCase()} with quizzes</button>}{group.lessons.some(l=>!l.published||l.copiedFrom)&&<button className="button small primary" onClick={()=>setTopicPublish(group.lessons)}>Publish topic & activities</button>}{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><button className="text-link" onClick={()=>{setSectionAnchor(undefined);setLessonEdit(l);}}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button><CopyQuizLink target={{kind:'lesson',id:l.id,courseId:id,batchId}} title={l.title} label="Copy lesson link"/></div>)}</div>}
+      {teacher&&<div className="weekly-teacher-actions">{group.lessons.length>0&&<button className="button small" onClick={()=>setTopicCopy(group.lessons)}>Duplicate {group.label.toLowerCase()} with quizzes</button>}{group.lessons.some(l=>!l.published||l.copiedFrom)&&<button className="button small primary" onClick={()=>setTopicPublish(group.lessons)}>Publish topic & activities</button>}{group.lessons.map(l=><div className="lesson-management-actions" key={l.id}><label className="bulk-lesson-select"><input type="checkbox" aria-label={`Select lesson: ${l.title}`} checked={selectedLessonIds.has(l.id)} disabled={!selectedLessonIds.has(l.id)&&selectedLessons.length>=bulkLessonLimit} onChange={()=>toggleLessonSelection(l.id)}/>Select</label><button className="text-link" onClick={()=>{setSectionAnchor(undefined);setLessonEdit(l);}}>Edit {sectionLabel(l).toLowerCase()} / {l.title}{!l.published?' · Draft':''}</button><DeleteLessonButton lesson={l}/><button className="text-link" onClick={()=>setCopy({row:l,table:'lessons'})}>Transfer / copy</button><CopyQuizLink target={{kind:'lesson',id:l.id,courseId:id,batchId}} title={l.title} label="Copy lesson link"/></div>)}</div>}
       {(cultureModule||group.lessons.some(l=>l.subtopics?.length))&&<section className="culture-subtopics" aria-label={'Subtopics for '+group.title}><h3>Subtopics</h3><ul>{[...new Set<string>(group.lessons.flatMap(l=>l.subtopics||[]).length?group.lessons.flatMap(l=>l.subtopics||[]):cultureModule?cultureTopicGroups([]).find(t=>t.number===group.number)?.subtopics||[]:[])].map(topic=><li key={topic}>{topic}</li>)}</ul></section>}
       {teacher&&!group.lessons.length&&<p className="form-note">Load this topic’s saved materials to add recordings, notes and quizzes. <button className="text-link" onClick={()=>void refresh()}>Refresh topics</button></p>}
       {groupTasks.map(taskRow)}
@@ -126,5 +136,6 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   {topicPublish&&<PublishTopic lessons={topicPublish} sourceBatchId={batchId} onClose={()=>setTopicPublish(null)}/>}
   {copy&&<TransferActivity {...copy} onClose={()=>setCopy(null)}/>}
   {transferModule&&delivery&&<TransferModule module={delivery} onClose={()=>setTransferModule(false)}/>}
+  {bulkAction&&selectedLessons.length>0&&<BulkLessonDialog action={bulkAction} lessons={selectedLessons} sourceBatchId={batchId} onClose={()=>setBulkAction(null)} onFinished={()=>{setBulkAction(null);setSelectedLessonIds(new Set());}}/>}
  </>;
 }
