@@ -77,4 +77,19 @@ describe('weekly class folders',()=>{
 describe('persistent unread class updates',()=>{
  it('remembers reading on any device and reflags an edited announcement',()=>{const data=fixture(),notice=data.announcements[0];expect(noticeRead(data,'u',notice,'announcement')).toBe(false);data.contentReads=[{id:'u_announcement_notice',uid:'u',kind:'announcement',recordId:notice.id,version:noticeVersion(notice,'announcement')}];expect(noticeRead(data,'u',notice,'announcement')).toBe(true);expect(noticeRead(data,'other',notice,'announcement')).toBe(false);expect(noticeRead(data,'u',{...notice,body:'The class time has changed.'},'announcement')).toBe(false);});
  it('does not alert for another student’s class or past timetable entries',()=>{const data=fixture();data.announcements.push({id:'private',batchId:'c'});data.sessions.push({id:'old',batchId:'a',date:'2020-01-01'});expect(studentNotices(data,'s').map(n=>n.row.id)).toEqual(['notice','session']);});
+ it('notifies only enrolled students of recently released lessons and quizzes',()=>{
+  const now=Date.parse('2026-12-01T12:00:00.000Z'),at='2026-12-01T08:00:00.000Z';const data=fixture();
+  data.lessons.push({id:'new-recording',courseId:'al',batchId:'a',published:true,recordingUrl:'https://youtu.be/abcdefghijk',publishedAt:at},{id:'other-recording',courseId:'al',batchId:'c',published:true,recordingUrl:'https://youtu.be/abcdefghijk',publishedAt:at},{id:'empty',courseId:'al',batchId:'a',published:true,publishedAt:at});
+  data.assignments=[{id:'quiz',courseId:'al',batchId:'a',kind:'form',published:true,releaseAt:0,publishedAt:at},{id:'scheduled',courseId:'al',batchId:'a',kind:'form',published:true,releaseAt:now+86400000,publishedAt:at},{id:'private',courseId:'al',batchId:'c',kind:'form',published:true,releaseAt:0,publishedAt:at}];
+  expect(studentNotices(data,'s',now).map(n=>n.row.id)).toEqual(['notice','session','new-recording','quiz']);
+  const row=data.assignments[0];data.contentReads=[{id:'u_assignment_quiz',uid:'u',kind:'assignment',recordId:'quiz',version:noticeVersion(row,'assignment')}];
+  expect(noticeRead(data,'u',row,'assignment')).toBe(true);
+  expect(noticeRead(data,'u',{...row,contentUpdatedAt:'2026-12-01T09:00:00.000Z'},'assignment')).toBe(false);
+ });
+ it('includes the latest common announcement as one unread community update',()=>{
+  const data=fixture();data.settings=[{id:'communityNotices',updatedAt:'2026-12-01T10:00:00.000Z',notices:[{id:'n1',title:'New notes'}]}];
+  const notice=studentNotices(data,'s').find(n=>n.kind==='community');expect(notice?.row.id).toBe('communityNotices');
+  data.contentReads=[{id:'u_community_communityNotices',uid:'u',kind:'community',recordId:'communityNotices',version:noticeVersion(notice!.row,'community')}];
+  expect(noticeRead(data,'u',notice!.row,'community')).toBe(true);
+ });
 });

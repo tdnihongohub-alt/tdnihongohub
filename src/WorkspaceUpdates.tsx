@@ -17,12 +17,16 @@ export function WorkspaceUpdates(){
  const uid=identity.uid;
  const notices=studentNotices(data,studentId)
   .filter(n=>!noticeRead(data,uid,n.row,n.kind))
-  .map(({kind,row})=>({
-   ...noticeReceipt(uid,kind,row,row.courseId||data.batches.find(b=>b.id===row.batchId)?.courseId),
-   title:row.title||(kind==='session'?'Class schedule updated':'New announcement'),
-   detail:kind==='session'?`${readable(row.date)} · ${row.time||''}${row.status==='cancelled'?' · Cancelled':''}`:batchName(data,row.batchId),
-   url:`/student/course/${encodeURIComponent(row.courseId)}?batch=${encodeURIComponent(row.batchId)}&tab=${kind==='session'?'schedule':'announcements'}`
-  }));
+  .map(({kind,row})=>{
+   const courseId=row.courseId||data.batches.find(b=>b.id===row.batchId)?.courseId||'';
+   const communityTitle=Array.isArray(row.notices)?row.notices[0]?.title:'';
+   return {
+    ...noticeReceipt(uid,kind,row,courseId),
+    title:kind==='community'?communityTitle||'Community news':row.title||(kind==='session'?'Class schedule updated':'New announcement'),
+    detail:kind==='community'?'From TD Nihongo HUB':kind==='session'?`${readable(row.date)} · ${row.time||''}${row.status==='cancelled'?' · Cancelled':''}`:kind==='lesson'?row.visibility==='public'?'New free lesson':'New lesson, recording or material':kind==='assignment'?row.kind==='form'?'New quiz':'New assignment':batchName(data,row.batchId),
+    url:kind==='community'?'/student/community':kind==='assignment'?`/student/assignments?assignment=${encodeURIComponent(row.id)}`:kind==='lesson'&&row.visibility==='public'?'/free-lessons':`/student/course/${encodeURIComponent(courseId)}?batch=${encodeURIComponent(row.batchId||'')}&tab=${kind==='session'?'schedule':kind==='announcement'?'announcements':'weeks'}${kind==='lesson'?'&lesson='+encodeURIComponent(row.id):''}`
+   };
+  });
  const themeVersion=appearance?.updatedAt?season+':'+appearance.updatedAt:'';
  const themeUnread=themeVersion&&!data.contentReads.some(r=>r.uid===uid&&r.kind==='theme'&&r.recordId==='appearance'&&r.version===themeVersion);
  const themeName=seasons.find(s=>s.id===season)?.name||season;
@@ -37,7 +41,7 @@ export function WorkspaceUpdates(){
   {open&&<Modal title="Your updates" onClose={()=>setOpen(false)}><div className="pad workspace-updates">
    {entries.length===0?<p>You’re up to date.</p>:<>
     <button className="button small" onClick={()=>markRead(entries)}>Mark all as read</button>
-    {groups.map(id=><section key={id}><h3>{id?courseName(data,id):'Website theme'}</h3>{entries.filter(entry=>entry.courseId===id).map(entry=><div className="list-row compact" key={entry.kind+entry.recordId}><Link to={entry.url} onClick={()=>{markRead([entry]);setOpen(false);}}><strong>{entry.title}</strong><small>{entry.detail}</small></Link><button className="button small" onClick={()=>markRead([entry])}>Mark read</button></div>)}</section>)}
+    {groups.map(id=><section key={id}><h3>{id?courseName(data,id):'Community & website'}</h3>{entries.filter(entry=>entry.courseId===id).map(entry=><div className="list-row compact" key={entry.kind+entry.recordId}><Link to={entry.url} onClick={()=>{markRead([entry]);setOpen(false);}}><strong>{entry.title}</strong><small>{entry.detail}</small></Link><button className="button small" onClick={()=>markRead([entry])}>Mark read</button></div>)}</section>)}
    </>}
   </div></Modal>}
  </>;

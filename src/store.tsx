@@ -11,6 +11,7 @@ import type { TimetableChange } from './timetable-management';
 import type { RegistrationDetails } from './student-registration';
 import { validateRegistration } from './student-registration';
 import { assignmentForStudent, validateAssignmentBatch } from './assignment-audience';
+import { stampPublishedContent } from './content-publication';
 import { assignmentReleased, assignmentClosed, usesQuestionResponses, validateFormAnswers, validateSchedule } from './assignment-scheduling';
 import { brandDefaults, publicLessons } from './brand';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -84,12 +85,19 @@ export function Provider({children}:{children:ReactNode}){
  useEffect(()=>{
   if(demo||!configured||!authReady||!identity?.verified)return;
   let timer:ReturnType<typeof setTimeout>|undefined;
-  const unsubscribe=repo.subscribeLearningUpdates(()=>{
+  let pending=false;
+  const update=()=>{
+   if(document.visibilityState!=='visible'){pending=true;return;}
    clearTimeout(timer);
-   timer=setTimeout(()=>{if(document.visibilityState==='visible')void refresh();},1200);
-  },()=>{});
-  return()=>{clearTimeout(timer);unsubscribe();};
- },[demo,authReady,identity?.verified,refresh]);
+   timer=setTimeout(()=>{if(document.visibilityState==='visible')void refresh();else pending=true;},1200);
+  };
+  const unsubscribe=repo.subscribeLearningUpdates(update,()=>{});
+  let firstNotice=true;
+  const unsubscribeNotices=identity.teacher?()=>{}:repo.subscribeCommunityNotices(()=>{if(firstNotice){firstNotice=false;return;}update();},()=>{});
+  const onVisible=()=>{if(document.visibilityState==='visible'&&pending){pending=false;update();}};
+  document.addEventListener('visibilitychange',onVisible);
+  return()=>{clearTimeout(timer);unsubscribe();unsubscribeNotices();document.removeEventListener('visibilitychange',onVisible);};
+ },[demo,authReady,identity?.verified,identity?.teacher,refresh]);
  useEffect(()=>{
   if(demo||!configured||!authReady||!identity?.verified||identity.teacher)return;
   const refreshWhileVisible=()=>{if(document.visibilityState==='visible')void refresh();};
@@ -133,7 +141,7 @@ export function Provider({children}:{children:ReactNode}){
   return()=>{cancelled=true;};
  },[demo,demo?data:null,identity?.uid,identity?.teacher,policy.enabled,policy.paymentEnabled,policy.attendanceEnabled,revision?.revision,loading,policyTick,refresh,notify]);
  const studentId=data.studentLinks.find(r=>r.id===identity?.uid)?.studentId||'';
- const save=async(table:Table,row:Row)=>{if(table==='lessons'){row={...row,batchId:row.batchId||''};validateAssignmentBatch(row,data);if(row.batchId&&row.visibility==='public')throw Error('Batch-specific materials must use the Enrolled students audience.');}if(table==='assignments'){row={...row,batchId:row.batchId||''};validateAssignmentBatch(row,data);validateSchedule({...row,releaseAt:row.releaseAt??0,deadlineAt:row.deadlineAt??0});}if(table==='submissions'&&!identity?.teacher){if(!['draft','submitted'].includes(row.status))throw Error('Only the teacher can review or return student work.');const a=data.assignments.find(a=>a.id===row.assignmentId);if(!a||!assignmentForStudent(a,data,studentId)||!assignmentReleased(a)||(assignmentClosed(a)&&!row.timedOut))throw Error('This work is not open for submission.');if(row.status==='submitted'&&usesQuestionResponses(a))validateFormAnswers(row.timedOut?(a.formQuestions||[]).map((q:any)=>({...q,required:false})):a.formQuestions||[],row.formAnswers||{});}const valid=validate(table,row) as Row;if(demo){setData(previous=>({...previous,[table]:[...previous[table].filter(r=>r.id!==row.id),valid]}));}else{await repo.save(table,valid);await refresh();}};
+ const save=async(table:Table,row:Row)=>{if(table==='lessons'){row={...row,batchId:row.batchId||''};validateAssignmentBatch(row,data);if(row.batchId&&row.visibility==='public')throw Error('Batch-specific materials must use the Enrolled students audience.');}if(table==='assignments'){row={...row,batchId:row.batchId||''};validateAssignmentBatch(row,data);validateSchedule({...row,releaseAt:row.releaseAt??0,deadlineAt:row.deadlineAt??0});}if(table==='submissions'&&!identity?.teacher){if(!['draft','submitted'].includes(row.status))throw Error('Only the teacher can review or return student work.');const a=data.assignments.find(a=>a.id===row.assignmentId);if(!a||!assignmentForStudent(a,data,studentId)||!assignmentReleased(a)||(assignmentClosed(a)&&!row.timedOut))throw Error('This work is not open for submission.');if(row.status==='submitted'&&usesQuestionResponses(a))validateFormAnswers(row.timedOut?(a.formQuestions||[]).map((q:any)=>({...q,required:false})):a.formQuestions||[],row.formAnswers||{});}const valid=stampPublishedContent(data,[{table,row:validate(table,row) as Row}])[0].row;if(demo){setData(previous=>({...previous,[table]:[...previous[table].filter(r=>r.id!==row.id),valid]}));}else{await repo.save(table,valid);await refresh();}};
  const remove=async(table:Table,id:string)=>{if(demo)setData(previous=>({...previous,[table]:previous[table].filter(r=>r.id!==id)}));else{await repo.remove(table,id);await refresh();}};
  const moveActivity=async(table:'lessons'|'assignments',original:Row,destination:Row)=>{
   if(!identity?.teacher)throw Error('Teacher access required.');
@@ -159,7 +167,7 @@ export function Provider({children}:{children:ReactNode}){
   const note=data.lessonNotes.find(row=>row.id===id);
   return note&&(identity?.teacher||noteVisible(note))?note:null;
  };
- const batch=async(changes:{table:Table;row:Row}[])=>{if(demo){setData(previous=>{const next=structuredClone(previous);for(const {table,row} of changes)next[table]=[...next[table].filter(r=>r.id!==row.id),row];return next;});}else{await repo.batchSave(changes);await refresh();}};
+ const batch=async(changes:{table:Table;row:Row}[])=>{changes=stampPublishedContent(data,changes);if(demo){setData(previous=>{const next=structuredClone(previous);for(const {table,row} of changes)next[table]=[...next[table].filter(r=>r.id!==row.id),row];return next;});}else{await repo.batchSave(changes);await refresh();}};
  const convertHomework=async(source:Row,series:Row,assignment:Row)=>{
   if(!identity?.teacher)throw Error('Teacher access required.');
   if(demo){

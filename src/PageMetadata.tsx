@@ -10,8 +10,8 @@ function meta(attribute:'name'|'property',key:string,content:string){
 }
 export function PageMetadata(){
  const {pathname}=useLocation();const {data}=useApp();
+ useEffect(()=>{window.scrollTo(0,0);},[pathname]);
  useEffect(()=>{
-  window.scrollTo(0,0);
   const page=pageMetadata(pathname);
   const course=pathname.startsWith('/courses/')?data.courses.find(c=>c.id===pathname.split('/')[2]&&c.published):null;
   if(course){page.title=`${course.title} | TD Nihongo HUB`;page.description=course.description;page.canonical=siteOrigin+pathname;page.index=true;}
