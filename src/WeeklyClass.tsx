@@ -135,7 +135,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   {announcementEdit!==null&&<Editor table="announcements" row={announcementEdit||{id:uid('ANN-'),courseId:id,batchId,title:'',body:''}} isNew={!announcementEdit} onClose={()=>setAnnouncementEdit(null)}/>}
   {topicCopy&&<DuplicateTopic lessons={topicCopy} sourceBatchId={batchId} onClose={()=>setTopicCopy(null)}/>}
   {topicPublish&&<PublishTopic lessons={topicPublish} sourceBatchId={batchId} onClose={()=>setTopicPublish(null)}/>}
-  {copy&&<TransferActivity {...copy} onClose={()=>setCopy(null)}/>}
+  {copy&&<TransferActivity {...copy} sourceBatchId={batchId} onClose={()=>setCopy(null)}/>}
   {transferModule&&delivery&&<TransferModule module={delivery} onClose={()=>setTransferModule(false)}/>}
   {bulkAction&&selectedLessons.length>0&&<BulkLessonDialog action={bulkAction} lessons={selectedLessons} sourceBatchId={batchId} onClose={()=>setBulkAction(null)} onFinished={()=>{setBulkAction(null);setSelectedLessonIds(new Set());}}/>}
  </>;

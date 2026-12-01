@@ -18,6 +18,6 @@ describe('copying a quiz to several destinations',()=>{
   expect(()=>quizCopyPlan({id:'q'},data,[],()=>'' )).toThrow('Choose at least one');
   expect(()=>quizCopyPlan({id:'q'},data,[{courseId:'a',batchId:'missing'}],()=>'' )).toThrow('module');
   expect(()=>quizCopyPlan({id:'q'},data,[{courseId:'b',batchId:''}],()=>'' )).toThrow('course');
-  expect(()=>quizCopyPlan({id:'q'},data,[{courseId:'a',batchId:''},{courseId:'a',batchId:'a1'}],()=>'' )).toThrow('showing the quiz twice');
+  expect(()=>quizCopyPlan({id:'q'},data,[{courseId:'a',batchId:''},{courseId:'a',batchId:'a1'}],()=>'' )).toThrow('showing the activity twice');
  });
 });

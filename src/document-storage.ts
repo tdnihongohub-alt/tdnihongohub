@@ -1,6 +1,6 @@
 import { firebaseApp,auth,db,storageBucket } from './firebase';
 import { doc,setDoc,serverTimestamp } from '@firebase/firestore';
-import { documentPath,maxDocumentBytes,storageFilePath,storageFileUrl,validateDocument } from './document-files';
+import { documentPath,documentTypes,maxDocumentBytes,storageFilePath,storageFileUrl,validateDocument } from './document-files';
 import type { UploadScope } from './document-files';
 export { storageBucket };
 async function grantDocumentAccess(path:string,operation:'read'|'write'){
@@ -18,6 +18,20 @@ export async function uploadDocument(file:File,scope:UploadScope,onProgress:(n:n
  onCancel(()=>task.cancel());
  await new Promise<void>((resolve,reject)=>task.on('state_changed',snapshot=>onProgress(Math.round(snapshot.bytesTransferred/snapshot.totalBytes*100)),reject,()=>resolve()));
  return storageFileUrl(storageBucket,path);
+}
+export async function copyStoredDocument(url:string,scope:UploadScope,cache=new Map<string,Blob>()){
+ const source=storageFilePath(url,storageBucket);
+ if(!source)return url;
+ if(!firebaseApp||!auth?.currentUser)throw Error('Sign in before copying an uploaded document.');
+ let blob=cache.get(url);
+ const {getStorage,ref,getBlob,uploadBytes}=await import('@firebase/storage');
+ const storage=getStorage(firebaseApp,`gs://${storageBucket}`);
+ if(!blob){await grantDocumentAccess(source,'read');blob=await getBlob(ref(storage,source),maxDocumentBytes);cache.set(url,blob);}
+ const destination=documentPath(scope,auth.currentUser.uid,source.split('/').pop()||'document.pdf',crypto.randomUUID());
+ await grantDocumentAccess(destination,'write');
+ const extension=destination.split('.').pop()?.toLowerCase()||'';
+ await uploadBytes(ref(storage,destination),blob,{contentType:documentTypes[extension]||blob.type,cacheControl:'private,max-age=0'});
+ return storageFileUrl(storageBucket,destination);
 }
 export async function openStoredDocument(url:string){
  const path=storageFilePath(url,storageBucket);if(!path||!firebaseApp)throw Error('The document could not be opened.');

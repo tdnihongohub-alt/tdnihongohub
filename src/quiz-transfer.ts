@@ -14,7 +14,7 @@ export function quizDestinations(data: Data, selected: QuizDestination[]): QuizD
    throw Error('One selected module is no longer active in its course.');
  }
  if (unique.some(item => !item.batchId && unique.some(other => other.courseId === item.courseId && !!other.batchId)))
-  throw Error('Choose either all course students or individual modules for each course to avoid showing the quiz twice.');
+  throw Error('Choose either all course students or individual modules for each course to avoid showing the activity twice.');
  return unique;
 }
 
