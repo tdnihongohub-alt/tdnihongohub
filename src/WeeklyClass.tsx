@@ -19,6 +19,7 @@ import { LessonMedia,ComingSoon } from './LessonMedia';
 import { LessonEditor } from './LessonEditor';
 import { AssignmentEditor } from './AssignmentEditor';
 import { DeleteLessonButton } from './DeleteLessonButton';
+import { DeleteAssignmentButton } from './DeleteAssignmentButton';
 import { RemoveRecordingButton } from './RemoveRecordingButton';
 import { recordingThumbnail } from './lesson-content';
 import { TransferActivity } from './TransferActivity';
@@ -83,14 +84,14 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  }
  function taskRow(t:LearningTask,index:number){
   const checked=taskDone(data,identity?.uid||'',studentId,t);
-  return <div className={'weekly-resource activity-tone-'+index%6} key={t.id}>
+  return <div className={'weekly-resource activity-tone-'+index%6+(teacher?' teacher-activity-row':'')} key={t.id}>
    {!teacher&&<input type="checkbox" aria-label={'Complete '+t.title} checked={checked} disabled={busy} onChange={e=>void mark([t],e.target.checked)}/>}
    {t.kind==='recording'&&recordingThumbnail(t.row)?<img className="weekly-recording-thumb" src={recordingThumbnail(t.row)} alt=""/>:t.kind==='assignment'?<ClipboardCheck size={20}/>:t.kind==='recording'?<Video size={20}/>:<FileText size={20}/>}
    <div><strong>{t.title}</strong><small>{t.kind==='assignment'?(t.row.kind==='form'?'Quiz':'Assignment / homework')+' · '+scheduleLabel(assignmentDeadline(t.row)):t.kind==='recording'?'Lesson recording':t.kind==='notes'?'Typed notes':'Lesson material'}{teacher&&!t.row.published?' · Draft':''}</small>{t.kind==='notes'&&<LessonNote lesson={t.row}/>}</div>
    {t.kind==='assignment'?(teacher?<button className="button small" onClick={()=>setWorkEdit(t.row)}>Edit</button>:<Link className="button small" to={'/student/assignments?assignment='+encodeURIComponent(t.recordId)}>Open</Link>):t.kind==='recording'?<button className="button small" onClick={()=>setWatching(t.row)}><Play size={14}/>Watch</button>:t.url?<OutLink className="button small" url={t.url}>Open tute</OutLink>:null}
    {teacher&&t.kind!=='assignment'&&<button className="text-link" onClick={()=>setLessonEdit(t.row)}>Edit</button>}
    {teacher&&t.kind==='recording'&&<RemoveRecordingButton lesson={t.row} batchId={batchId}/>}
-   {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title} label={usesQuestionResponses(t.row)?'Copy quiz link':'Copy assignment link'}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>Transfer / copy</button>}
+   {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title} label={usesQuestionResponses(t.row)?'Copy quiz link':'Copy assignment link'}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>Transfer / copy</button>}{teacher&&t.kind==='assignment'&&<DeleteAssignmentButton assignment={t.row}/>}
   </div>;
  }
 

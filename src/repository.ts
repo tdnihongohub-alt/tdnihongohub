@@ -4,7 +4,7 @@ import { limitedPolicyPlan,policyPatch,policySourceTables,studentPolicyPlan } fr
 import { affectsBatchAccess,withBatchAccess } from './batch-access';
 import type { RecordChange } from './batch-access';
 import { openFreeCourse } from './free-squads';
-import { collection, doc, getDoc, getDocFromServer, getDocs, query, where, setDoc, deleteDoc, runTransaction, writeBatch, onSnapshot } from '@firebase/firestore';
+import { collection, doc, getDoc, getDocFromServer, getDocs, limit, query, where, setDoc, deleteDoc, runTransaction, writeBatch, onSnapshot } from '@firebase/firestore';
 import type { QueryConstraint } from '@firebase/firestore';
 import { db, publicDb } from './firebase';
 import { collection as publicCollection, query as publicQuery, where as publicWhere, getDocs as publicGetDocs } from '@firebase/firestore/lite';
@@ -14,6 +14,7 @@ import { registrationApproval, studentDeletion } from './registration-approval';
 import { sameSession, validateTimetableChanges } from './timetable-management';
 import type { TimetableChange } from './timetable-management';
 import { lessonDeletionPlan, sameLessonRecord } from './lesson-deletion';
+import { assignmentDeletionBlocker } from './assignment-deletion';
 import { recordingRemovalUpdates, sameRecordingSource } from './recording-removal';
 export type Identity={uid:string;email:string;displayName:string;verified:boolean;teacher:boolean};
 export async function readRows(table:Table,...filters:QueryConstraint[]):Promise<Row[]> { if(!db)return [];const result=await getDocs(query(collection(db,table),...filters));return result.docs.map(d=>({...d.data(),id:d.id})); }
@@ -168,6 +169,32 @@ export async function deleteLesson(original:Row,actor:string){
   for(const change of plan.sessions)tx.update(doc(db!,'sessions',change.before.id),{lessonId:'',title:change.after.title});
   tx.set(doc(db!,'audit',uid()),clean({action:'lesson_deleted',recordId:original.id,before:current,detachedAssignments:plan.assignments.map(c=>c.before.id),retainedSessions:plan.sessions.map(c=>c.before.id),actor,at:new Date().toISOString()}));
   tx.delete(doc(db!,'lessons',original.id));
+  tx.set(doc(db!,'settings','learningRevision'),learningRevision());
+ });
+}
+export async function deleteAssignment(original:Row,actor:string){
+ if(!db)throw Error('Firebase is not configured.');
+ await runTransaction(db,async tx=>{
+  await tx.get(doc(db!,'settings','learningRevision'));
+  const ref=doc(db!,'assignments',original.id),snapshot=await tx.get(ref);
+  if(!snapshot.exists())throw Error('This activity has already been removed.');
+  const current={...snapshot.data(),id:snapshot.id} as Row;
+  if(!sameSession(current,original))throw Error('This activity changed. Close this window, refresh, and check it before deleting.');
+  const data=emptyData();
+  data.submissions=await readRows('submissions',where('assignmentId','==',original.id),limit(1));
+  data.submissionVersions=await readRows('submissionVersions',where('assignmentId','==',original.id),limit(1));
+  data.taskProgress=await readRows('taskProgress',where('recordId','==',original.id),limit(1));
+  data.practiceSeries=await readRows('practiceSeries',where('assignmentId','==',original.id),limit(1));
+  const blocker=assignmentDeletionBlocker(data,current);
+  if(blocker)throw Error(blocker);
+  const timers=await getDocs(query(collection(db!,'quizTimers'),where('assignmentId','==',original.id),limit(1)));
+  if(!timers.empty)throw Error('A student has started this timed quiz. Keep it as a draft to preserve the attempt.');
+  const linked=await readRows('lessons',where('quizId','==',original.id));
+  const lessons=await Promise.all(linked.map(row=>tx.get(doc(db!,'lessons',row.id))));
+  const detached=lessons.filter(row=>row.exists()&&row.data()!.quizId===original.id);
+  for(const lesson of detached)tx.update(lesson.ref,{quizId:'',quizState:'coming_soon'});
+  tx.set(doc(db!,'audit',uid()),clean({action:'assignment_deleted',recordId:original.id,before:current,detachedLessons:detached.map(row=>row.id),actor,at:new Date().toISOString()}));
+  tx.delete(ref);
   tx.set(doc(db!,'settings','learningRevision'),learningRevision());
  });
 }

@@ -37,6 +37,7 @@
 .comprehension-work form{min-width:0}.comprehension-work .form-grid{grid-template-columns:1fr}
 .comprehension-work .interactive-work{grid-column:1/-1}
 .weekly-resource>input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--accent,#ae3d77)}
+.teacher-activity-row{flex-wrap:wrap}.teacher-activity-row>div:first-of-type{min-width:min(230px,100%)}
 .activity-tone-0{--activity-colour:#b44579}.activity-tone-1{--activity-colour:#7955b1}.activity-tone-2{--activity-colour:#427cba}.activity-tone-3{--activity-colour:#338879}.activity-tone-4{--activity-colour:#a67824}.activity-tone-5{--activity-colour:#ba5c4c}
 .weekly-resource[class*=activity-tone]{border-inline-start:3px solid var(--activity-colour);padding-inline:14px;margin-block:9px;border-radius:8px}
 .weekly-resource[class*=activity-tone]>svg{color:var(--activity-colour)}
