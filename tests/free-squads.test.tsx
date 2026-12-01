@@ -35,4 +35,9 @@ describe('free squad onboarding',()=>{
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:true} as any}><MemoryRouter><FreeSquads/></MemoryRouter></AppContext.Provider>);
   expect(html).toContain('115 community members');expect(html).toContain('O/L squad');expect(html).toContain('/courses/squad-n3');expect((html.match(/Request to join</g)||[])).toHaveLength(6);
  });
+ it('also shows newly published free courses without a squad key',()=>{
+  const data=emptyData();data.courses=[{id:'free-kanji',title:'Free Kanji Practice',category:'N4',access:'free',published:true,active:true,approvalRequired:false},{id:'hidden',title:'Hidden',category:'N4',access:'free',published:false,active:true}];
+  const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:true} as any}><MemoryRouter><FreeSquads compact/></MemoryRouter></AppContext.Provider>);
+  expect(html).toContain('Free Kanji Practice');expect(html).toContain('Save free course');expect(html).not.toContain('Hidden');
+ });
 });

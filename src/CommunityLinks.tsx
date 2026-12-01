@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState, useId } from 'react';
 import { ArrowUpRight, Youtube, Users } from 'lucide-react';
 import { useApp } from './store';
+import { CommunityNotices } from './CommunityNotices';
 import { brandDefaults } from './brand';
 import { safeLink } from './domain';
 
@@ -26,4 +27,4 @@ export function PublicCommunity(){const {data}=useApp();const brand=data.setting
 
 export function StudentCommunity(){const {data}=useApp();const groups=(data.communityLinks||[]).filter(g=>g.active&&groupInviteLink(g.url));return <section className="student-community" aria-label="Your class communities"><div className="desk-section-heading"><div><span className="desk-section-number">一緒に学ぼう / LEARN TOGETHER</span><h2>Your class communities.</h2></div></div>{groups.length?<div className="student-community-grid">{groups.map(g=><a key={g.id} className="community-card whatsapp" href={groupInviteLink(g.url)} target="_blank" rel="noopener noreferrer"><span className="community-icon"><WhatsAppIcon/></span><span><strong>{g.name}</strong><small>{g.batchId?data.batches.find(b=>b.id===g.batchId)?.name||'Class group':'Student community'} · Join on WhatsApp</small></span><ArrowUpRight size={18}/></a>)}</div>:<div className="community-awaiting"><Users size={19}/><p>Your teacher will share group links here after confirming your enrolment.</p></div>}</section>;}
 
-export function StudentCommunityPage(){return <><header className="page-head"><div><div className="eyebrow">YOUR LEARNING CIRCLE</div><h1>Learn together.</h1><p>Join the WhatsApp groups shared with your classes.</p></div></header><StudentCommunity/><Link className="text-link" to="/student">Back to my learning →</Link></>;}
+export function StudentCommunityPage(){return <><header className="page-head"><div><div className="eyebrow">YOUR LEARNING CIRCLE</div><h1>Learn together.</h1><p>Join the WhatsApp groups shared with your classes.</p></div></header><CommunityNotices compact/><StudentCommunity/><Link className="text-link" to="/student">Back to my learning →</Link></>;}

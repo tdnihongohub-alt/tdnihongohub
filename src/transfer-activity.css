@@ -1,0 +1,7 @@
+.transfer-destinations{max-height:min(58vh,570px);overflow:auto}
+.transfer-course{border:1px solid var(--line,#e7d7e0);border-radius:12px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:var(--surface,#fff)}
+.transfer-course legend{font-size:15px;font-weight:700;padding:0 7px;color:var(--ink,#302633)}
+.transfer-course label{display:flex;align-items:start;gap:8px;font-size:13px;line-height:1.4;cursor:pointer;color:var(--ink,#302633)}
+.transfer-course input{margin:2px 0 0;accent-color:#ad477f}
+@media(max-width:520px){.transfer-course{grid-template-columns:1fr}}
+.workspace[data-theme='dark'] .transfer-course{background:#251e2c;border-color:#604258}.workspace[data-theme='dark'] .transfer-course :is(legend,label){color:#f5e9f1}
