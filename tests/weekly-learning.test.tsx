@@ -58,6 +58,14 @@ describe('weekly class folders',()=>{
  it('keeps existing lesson links inside the correct enrolled batch',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?lesson=second-batch',data=>{data.lessons.push({id:'second-batch',title:'Reading practice',courseId:'al',batchId:'b',weekNumber:2,published:true,notes:'Read the passage'});});expect(html).toContain('2028 A/L Theory</h1>');expect(html).toContain('Week 2: Reading practice');expect(html).not.toContain('Week 1: Particles');expect(render(<WeeklyClass/>,false,'/student/course/al?lesson=hidden')).toContain('This class needs teacher approval');});
  it('provides teacher week tools and class-scoped scheduling',()=>{const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a&tab=schedule');expect(html).toContain('Add week');expect(html).toContain('/teacher/schedule?new=1&amp;batch=a');expect(html).not.toContain('I have completed Week');});
  it('shows bulk lesson selection only to teachers',()=>{const teacher=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a');expect(teacher).toContain('Select lesson: Particles');expect(teacher).toContain('Copy selected');expect(teacher).toContain('Transfer drafts');expect(teacher).toContain('Delete selected');expect(render(<WeeklyClass/>)).not.toContain('Delete selected');});
+ it('marks published categories and lets students see a published category awaiting materials',()=>{
+  const teacher=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a');
+  expect(teacher).toContain('>Published</span>');
+  expect(teacher).not.toContain('Publish topic &amp; activities');
+  const student=render(<WeeklyClass/>,false,'/student/course/al?batch=a',data=>{data.lessons[0].notes='';data.lessons[0].tutes=[];});
+  expect(student).toContain('Week 1: Particles');
+  expect(student).toContain('Materials will appear here when added.');
+ });
  it('previews recordings for the teacher without student progress controls',()=>{const lesson=fixture().lessons[0];expect(render(<LessonMedia lesson={lesson} preview/>,true)).not.toContain('Mark recording complete');expect(render(<LessonMedia lesson={lesson}/>)).toContain('Mark recording complete');});
  it('always shows all 24 Culture topics for teachers and keeps the library out of navigation',()=>{
   const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a',data=>{data.batches[0].cultureSyllabusEdition='2026-11-29';data.lessons[0].sectionType='topic';data.lessons[0].cultureSyllabusTopic=1;});

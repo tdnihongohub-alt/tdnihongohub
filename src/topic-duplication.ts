@@ -6,11 +6,31 @@ export function topicAssignments(data:Data,lessons:Row[],sourceBatchId:string){
  const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.map(l=>l.quizId).filter(Boolean));
  return data.assignments.filter(a=>a.courseId===lessons[0]?.courseId&&assignmentAppliesToBatch(a,sourceBatchId)&&(ids.has(a.lessonId)||quizzes.has(a.id)));
 }
-export function duplicateTopicPlan(data:Data,lessons:Row[],notes:Row[],sourceBatchId:string,destinationId:string,number:number){
+export function topicDuplicateConflict(data:Data,lessons:Row[],destinationId:string,number:number){
+ const destination=data.batches.find(b=>b.id===destinationId);
+ if(!destination||!lessons.length)return {same:[] as Row[],occupied:[] as Row[]};
+ const sourceIds=new Set(lessons.map(l=>l.id));
+ const normalise=(value:unknown)=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+ const section=normalise(lessons[0].sectionType||'week');
+ const title=normalise(lessons[0].weekTitle||lessons[0].title);
+ const existing=data.lessons.filter(l=>l.courseId===destination.courseId&&l.batchId===destinationId&&normalise(l.sectionType||'week')===section);
+ const same=existing.filter(l=>sourceIds.has(l.copiedFrom)||!!title&&normalise(l.weekTitle||l.title)===title);
+ const occupied=existing.filter(l=>Number(l.weekNumber)===number&&!same.some(match=>match.id===l.id));
+ return {same,occupied};
+}
+export function topicPublicationStatus(data:Data,lessons:Row[],sourceBatchId:string){
+ if(!lessons.length)return 'empty';
+ const rows=[...lessons,...topicAssignments(data,lessons,sourceBatchId)];
+ return rows.every(row=>row.published)?'published':rows.some(row=>row.published)?'partial':'draft';
+}
+export function duplicateTopicPlan(data:Data,lessons:Row[],notes:Row[],sourceBatchId:string,destinationId:string,number:number,allowOccupied=false){
  const destination=data.batches.find(b=>b.id===destinationId&&b.active);
  if(!destination)throw Error('Choose an active destination module.');
  if(!lessons.length)throw Error('Choose a topic to duplicate.');
  if(!Number.isInteger(number)||number<1||number>520)throw Error('Choose a section number from 1 to 520.');
+ const conflict=topicDuplicateConflict(data,lessons,destinationId,number);
+ if(conflict.same.length)throw Error('This category is already in the destination module. Open the existing category instead of duplicating it.');
+ if(conflict.occupied.length&&!allowOccupied)throw Error('This category number already has different content in the destination module. Confirm that you want to add this copy there.');
  const assignments=topicAssignments(data,lessons,sourceBatchId);
  const lessonIds=new Map(lessons.map(l=>[l.id,uid('LES-')]));
  const assignmentIds=new Map(assignments.map(a=>[a.id,uid('ASN-')]));

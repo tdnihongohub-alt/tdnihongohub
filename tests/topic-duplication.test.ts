@@ -1,6 +1,6 @@
 import { describe,it,expect } from 'vitest';
 import { emptyData } from '../src/domain';
-import { duplicateTopicPlan } from '../src/topic-duplication';
+import { duplicateTopicPlan,topicDuplicateConflict,topicPublicationStatus } from '../src/topic-duplication';
 import { learningTasks } from '../src/learning-tasks';
 describe('complete topic duplication',()=>{
  function fixture(){
@@ -31,6 +31,23 @@ describe('complete topic duplication',()=>{
  });
  it('requires every managed note before allowing a copy',()=>{
   const data=fixture();expect(()=>duplicateTopicPlan(data,data.lessons,[],'old','next',1)).toThrow('note');
+ });
+ it('blocks an exact repeat and requires confirmation for a different category with the same number',()=>{
+  const data=fixture(),notes=[{id:'recording',body:'Notes'}];
+  const copy=duplicateTopicPlan(data,data.lessons,notes,'old','next',2);
+  data.lessons.push(...copy.filter(change=>change.table==='lessons').map(change=>change.row));
+  expect(topicDuplicateConflict(data,data.lessons.filter(l=>l.batchId==='old'),'next',2).same).toHaveLength(2);
+  expect(()=>duplicateTopicPlan(data,data.lessons.filter(l=>l.batchId==='old'),notes,'old','next',2,true)).toThrow('already in');
+  const other=fixture();other.lessons.push({id:'occupied',courseId:'2028',batchId:'next',title:'Other subject',sectionType:'topic',weekNumber:2});
+  expect(topicDuplicateConflict(other,other.lessons.filter(l=>l.batchId==='old'),'next',2).occupied).toHaveLength(1);
+  expect(()=>duplicateTopicPlan(other,other.lessons.filter(l=>l.batchId==='old'),notes,'old','next',2)).toThrow('Confirm');
+  expect(duplicateTopicPlan(other,other.lessons.filter(l=>l.batchId==='old'),notes,'old','next',2,true).some(change=>change.table==='lessons')).toBe(true);
+ });
+ it('reports when a category and all its linked work are published',()=>{
+  const data=fixture();
+  expect(topicPublicationStatus(data,data.lessons,'old')).toBe('partial');
+  data.lessons[1].published=true;data.assignments.find(a=>a.id==='work')!.published=true;
+  expect(topicPublicationStatus(data,data.lessons,'old')).toBe('published');
  });
 });
 
