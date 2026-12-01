@@ -28,6 +28,9 @@ export function quizCopyPlan(source: Row, data: Data, selected: QuizDestination[
    lessonId: '',
    published: false,
    publicShare: false,
+   releaseAt: 0,
+   deadlineAt: 0,
+   dueDate: '',
    createdAt: at,
   };
   delete row.practiceSeriesId;

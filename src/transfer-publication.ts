@@ -1,0 +1,31 @@
+import { validateSchedule } from './assignment-scheduling';
+import { validate } from './domain';
+import type { Data, Row, Table } from './domain';
+
+export type TransferRelease = 'publish' | 'schedule' | 'draft';
+type Change = { table: Table; row: Row };
+
+export function transferPublicationPlan(changes: Change[], data: Data, primary: 'lessons' | 'assignments', release: TransferRelease, releaseAt = 0, sourceNote: Row | null = null, now = Date.now()): Change[] {
+ if (release === 'schedule' && primary === 'lessons') throw Error('Lessons can be published now or kept as drafts. Schedule individual quizzes and assignments from their transfer dialog.');
+ if (release === 'schedule' && (!Number.isFinite(releaseAt) || releaseAt <= now)) throw Error('Choose a future release date and time in Sri Lanka time.');
+ return changes.map(change => {
+  const row: Row = { ...change.row };
+  if (change.table === 'lessons') {
+   row.published = release === 'publish';
+   if (row.published) validate('lessons', row);
+  }
+  if (change.table === 'assignments') {
+   const sourcePublished = data.assignments.find(a => a.id === row.copiedFrom)?.published === true;
+   row.published = release !== 'draft' && (primary === 'assignments' || sourcePublished);
+   row.releaseAt = row.published && release === 'schedule' ? releaseAt : 0;
+   row.deadlineAt = 0;
+   row.dueDate = '';
+   if (row.published) { validate('assignments', { ...row, worksheetUrl: row.worksheetUrl || '' }); validateSchedule(row); }
+  }
+  if (change.table === 'lessonNotes') {
+   row.published = release === 'publish' && sourceNote?.published === true;
+   row.releaseAt = row.published && Number(sourceNote?.releaseAt) > now ? Number(sourceNote?.releaseAt) : 0;
+  }
+  return { ...change, row };
+ });
+}
