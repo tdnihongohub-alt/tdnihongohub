@@ -3,6 +3,7 @@ import { emptyData } from '../src/domain';
 import { learningTasks,taskDone } from '../src/learning-tasks';
 import { redoDraft } from '../src/redo-submission';
 import { validateSchedule } from '../src/assignment-scheduling';
+import { assignmentTimeLeft,nextAssignment } from '../src/assignment-reminder';
 describe('published learning activities',()=>{
  function fixture(){
   const data=emptyData();
@@ -25,6 +26,22 @@ describe('published learning activities',()=>{
   const data=fixture();Object.assign(data.lessons[0],{hasManagedNotes:true,notesPublished:false});
   expect(learningTasks(data,'c','m','s',false,100).some(t=>t.kind==='notes')).toBe(false);
   expect(()=>validateSchedule({id:'a',releaseAt:0,deadlineAt:0,kind:'assignment'})).not.toThrow();
+ });
+ it('keeps course-wide assignments out of every module while retaining them in the shared course view',()=>{
+  const data=fixture();
+  data.assignments.push({id:'shared',courseId:'c',title:'For the whole course',published:true,releaseAt:0});
+  expect(learningTasks(data,'c','m','s',false,100).filter(t=>t.kind==='assignment').map(t=>t.recordId)).toEqual(['a']);
+  expect(learningTasks(data,'c','','s',false,100).filter(t=>t.kind==='assignment').map(t=>t.recordId)).toEqual(['shared']);
+ });
+ it('reminds students of the nearest upcoming deadline and updates the time left',()=>{
+  const now=Date.parse('2026-12-01T10:00:00+05:30');
+  const soon={id:'soon',title:'Kanji',deadlineAt:now+90*60000};
+  const later={id:'later',title:'Reading',deadlineAt:now+86400000};
+  const anytime={id:'anytime',title:'Grammar',deadlineAt:0};
+  expect(nextAssignment([anytime,later,soon],now)?.id).toBe('soon');
+  expect(assignmentTimeLeft(soon,now)).toBe('1h 30m left');
+  expect(assignmentTimeLeft(soon,now+91*60000)).toBe('Deadline passed');
+  expect(assignmentTimeLeft(anytime,now)).toBe('Available anytime');
  });
  it('creates a clean redo attempt without mutating the reviewed answer or its feedback',()=>{
   const original={id:'s_a',status:'reviewed',answer:'Original',fileUrl:'',feedback:'Keep practising',mark:8,history:[],formAnswers:{q:'Old'}};

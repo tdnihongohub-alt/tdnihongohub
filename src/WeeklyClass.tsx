@@ -2,7 +2,7 @@ import { DuplicateTopic,PublishTopic } from './DuplicateTopic';
 import { CopyQuizLink } from './CopyQuizLink';
 import { useEffect,useState } from 'react';
 import { Link,useParams,useSearchParams } from 'react-router-dom';
-import { BookOpen,CalendarDays,ClipboardCheck,FileText,Play,Plus,Video } from 'lucide-react';
+import { BookOpen,CalendarDays,ClipboardCheck,Clock3,FileText,Play,Plus,Video } from 'lucide-react';
 import { useApp } from './store';
 import { Badge,Editor,Empty,Modal,OutLink } from './ui';
 import { key,percent,readable,studentName,today,uid } from './domain';
@@ -13,6 +13,7 @@ import { cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceip
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
 import type { LearningTask } from './learning-tasks';
 import { assignmentDeadline,scheduleLabel,usesQuestionResponses } from './assignment-scheduling';
+import { assignmentTimeLeft,nextAssignment } from './assignment-reminder';
 import { ModuleCards } from './TeachingModules';
 import { LessonNote } from './LessonNote';
 import { LessonMedia,ComingSoon } from './LessonMedia';
@@ -53,12 +54,13 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const selectedLessons=lessons.filter(l=>selectedLessonIds.has(l.id));
  function toggleLessonSelection(lessonId:string){setSelectedLessonIds(previous=>{const visible=new Set(lessons.map(l=>l.id)),next=new Set([...previous].filter(id=>visible.has(id)));if(next.has(lessonId))next.delete(lessonId);else if(next.size<bulkLessonLimit)next.add(lessonId);return next;});}
  const tasks=learningTasks(data,id,batchId,studentId,teacher,now);
- const flat=delivery?.learningLayout==='flat'||(delivery?.learningLayout!=='grouped'&&!tasks.some(t=>t.kind==='recording')&&tasks.some(t=>t.kind==='assignment'));
+ const flat=delivery?.learningLayout==='flat';
  const weekly=!flat&&groups.length>0&&groups.every(g=>g.label==='Week');
  const requested=params.get('tab')||'weeks',tab=requested==='homework'?'assignments':requested==='culture'?'weeks':requested;
  const flatList=tab!=='weeks'||(!cultureModule&&flat);
- const shown=tasks.filter(task=>tab==='weeks'||tab==='recordings'&&task.kind==='recording'||tab==='assignments'&&task.kind==='assignment'&&task.row.kind!=='form'||tab==='quizzes'&&task.kind==='assignment'&&task.row.kind==='form'||tab==='tutes'&&['material','notes'].includes(task.kind));
+ const shown=tasks.filter(task=>tab==='weeks'&&task.kind!=='assignment'||tab==='recordings'&&task.kind==='recording'||tab==='assignments'&&task.kind==='assignment'&&task.row.kind!=='form'||tab==='quizzes'&&task.kind==='assignment'&&task.row.kind==='form'||tab==='tutes'&&['material','notes'].includes(task.kind));
  const sorted=shown.slice().sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,undefined,{numeric:true}):sort==='newest'?String(b.row.createdAt||b.id).localeCompare(String(a.row.createdAt||a.id)):sort==='deadline'?Number(a.row.deadlineAt||Infinity)-Number(b.row.deadlineAt||Infinity):0);
+ const nextWork=nextAssignment(tasks.filter(t=>t.kind==='assignment'&&!taskDone(data,identity?.uid||'',studentId,t)).map(t=>t.row),now);
  const done=tasks.filter(t=>taskDone(data,identity?.uid||'',studentId,t)).length;
  const timetable=(teacher?'/teacher/schedule':'/student/schedule')+'?course='+encodeURIComponent(id);
  const announcements=data.announcements.filter(a=>batchId&&a.batchId===batchId).slice().reverse();
@@ -104,6 +106,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   </header>
   {!teacher&&tasks.length>0&&<div className="weekly-progress"><div><strong>Your learning progress</strong><span>{done} of {tasks.length} tasks complete · {Math.round(done/tasks.length*100)}%</span></div><progress aria-label="Learning progress" value={done} max={tasks.length}/><small>Tick each recording, assignment, quiz or material as you complete it.</small></div>}
   <nav className="weekly-tabs" aria-label="Class module sections">{[['weeks',flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'],['recordings','Lesson recordings'],['assignments','Assignments & homework'],['quizzes','Quizzes'],['tutes','Tutes & notes'],['announcements','Announcements'],['schedule','Class schedule'],['attendance','Attendance']].map(([value,label])=><button key={value} className={tab===value?'active':''} onClick={()=>{const next=new URLSearchParams(params);next.set('tab',value);setParams(next);}}>{label}{!teacher&&['announcements','schedule'].includes(value)&&(()=>{const kind=value==='announcements'?'announcement':'session';const rows=kind==='announcement'?announcements:sessions;const count=rows.filter(row=>!noticeRead(data,identity!.uid,row,kind)).length;return count?<b className="module-count">{count}</b>:null;})()}</button>)}</nav>
+  {!teacher&&tab==='weeks'&&nextWork&&<div className="module-update-alert" role="status"><Clock3 size={18}/><span><strong>Next {nextWork.kind==='form'?'quiz':'assignment'}:</strong> {nextWork.title} · {assignmentTimeLeft(nextWork,now)}{assignmentDeadline(nextWork)?` · Due ${scheduleLabel(assignmentDeadline(nextWork))}`:''}</span><button className="text-link" onClick={()=>{const next=new URLSearchParams(params);next.set('tab',nextWork.kind==='form'?'quizzes':'assignments');setParams(next);}}>View {nextWork.kind==='form'?'quizzes':'assignments'} →</button></div>}
   {academic&&<>
    {teacher&&<p className="form-note">This class is selected automatically. Choose a lesson or publish an activity directly in this module.</p>}<div className="weekly-section-heading"><h2>{tab==='weeks'?(flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'):tab==='assignments'?'Assignments & homework':tab==='recordings'?'Lesson recordings':tab==='quizzes'?'Quizzes':'Tutes & notes'}</h2><div className="actions"><label>Sort <select aria-label="Sort activities" value={sort} onChange={e=>setSort(e.target.value)}><option value="order">Lesson order</option><option value="title">Title A–Z</option><option value="newest">Newest first</option><option value="deadline">Deadline</option></select></label>{!flatList&&<button className="text-link" onClick={()=>setExpand(!expand)}>{expand?'Collapse all':'Expand all'}</button>}</div></div>
    {cultureModule&&teacher&&tab==='weeks'&&<div className="culture-syllabus-summary"><strong>Japanese Culture · 24 topics</strong><span>11 culture categories · 12 festival months · Revision</span></div>}
@@ -122,7 +125,6 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
       {!teacher&&groupTasks.length>0&&<label className="week-completion-check"><input type="checkbox" disabled={busy} checked={groupTasks.every(t=>taskDone(data,identity!.uid,studentId,t))} onChange={e=>void mark(groupTasks,e.target.checked)}/>Complete all tasks in {group.label} {group.number}</label>}
      </div></details>;
     })}
-    {sorted.some(t=>!lessons.some(l=>l.id===t.lessonId))&&<section className="weekly-notice-panel"><h2>Assignments & activities</h2>{sorted.filter(t=>!lessons.some(l=>l.id===t.lessonId)).map(taskRow)}</section>}
    </>}
    {!sorted.length&&!teacher&&<Empty title="No published activities yet"/>}
   </>}

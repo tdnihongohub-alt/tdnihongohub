@@ -21,7 +21,7 @@ describe('removing an accidental recording copy from a week',()=>{
  });
  it.each([true,false])('removes just one recording row for teacher=%s and retains other weekly content',teacher=>{
   const html=render(<WeeklyClass teacher={teacher}/>,teacher,data=>{data.lessons[0]={...first,...recordingRemovalUpdates(first,'a')};});
-  expect((html.match(/>Watch<\/button>/g)||[])).toHaveLength(1);expect(html).toContain('Other copy');expect(html).not.toContain('https://example.com/first.jpg');expect(html).toContain('https://example.com/second.jpg');expect(html).toContain('Keep this homework');expect(html).toContain('https://example.com/tute.pdf');
+  expect((html.match(/>Watch<\/button>/g)||[])).toHaveLength(1);expect(html).toContain('Other copy');expect(html).not.toContain('https://example.com/first.jpg');expect(html).toContain('https://example.com/second.jpg');expect(html).not.toContain('aria-label="Complete Keep this homework"');expect(html).toContain('https://example.com/tute.pdf');
  });
  it('removes the video card completely instead of leaving a Coming soon placeholder',()=>{
   const html=render(<WeeklyClass/>,false,data=>{data.lessons=data.lessons.map(l=>({...l,...recordingRemovalUpdates(l,'a')}));});

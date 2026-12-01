@@ -52,7 +52,7 @@ describe('individual lesson deletion',()=>{
   expect(render(<DeleteLessonDialog lesson={{...lesson,batchId:''}} onClose={()=>{}} onDeleted={()=>{}}/>)).toContain('every batch that uses it');
  });
  it('keeps retained homework discoverable when its old lesson no longer exists',()=>{
-  const html=render(<WeeklyClass/>,false,'/student/course/al?batch=a',data=>{data.lessons=data.lessons.filter(l=>l.id!=='one');});
-  expect(html).toContain('Assignments &amp; activities');expect(html).toContain('Paper homework');expect(html).toContain('/student/assignments?assignment=homework');
+  const html=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=assignments',data=>{data.lessons=data.lessons.filter(l=>l.id!=='one');});
+  expect(html).toContain('Assignments &amp; homework');expect(html).toContain('Paper homework');expect(html).toContain('/student/assignments?assignment=homework');
  });
 });

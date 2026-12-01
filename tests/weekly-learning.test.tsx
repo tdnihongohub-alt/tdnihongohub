@@ -72,6 +72,16 @@ describe('weekly class folders',()=>{
   expect(rec).toContain('Watch');expect(rec).not.toContain('weekly-section week-tone');
   expect(render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare)).toContain('weekly-section week-tone');
  });
+ it('keeps assignment rows in their own tabs and shows only a countdown on the lesson view',()=>{
+  const prepare=(data:ReturnType<typeof fixture>)=>{data.assignments=[{id:'quiz',courseId:'al',batchId:'a',title:'Kanji check',kind:'form',published:true,releaseAt:0,deadlineAt:Date.now()+3600000}];};
+  const lessons=render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare);
+  expect(lessons).toContain('Next quiz:');
+  expect(lessons).toContain('left');
+  expect(lessons).not.toContain('Assignments &amp; activities');
+  expect(lessons).not.toContain('aria-label="Complete Kanji check"');
+  const quizzes=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=quizzes',prepare);
+  expect(quizzes).toContain('aria-label="Complete Kanji check"');
+ });
  it('keeps attendance accessible and limited to the current student',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=attendance',data=>{data.attendance=[{id:'own',studentId:'s',batchId:'a',date:'2026-11-18',status:'Present'},{id:'other',studentId:'someone-else',batchId:'a',date:'2026-11-18',status:'Absent'}];});expect(html).toContain('My attendance');expect(html).toContain('Present');expect(html).not.toContain('>Absent<');});
 });
 describe('persistent unread class updates',()=>{
