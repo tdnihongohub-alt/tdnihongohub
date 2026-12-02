@@ -11,6 +11,16 @@ describe('student registration', () => {
     expect(registrationCourses(courses,modules,true).map(c=>c.id)).toEqual(['al27','al28']);
     expect(registrationCourses(courses.filter(c=>['al','n4','n5','free'].includes(c.id)),[],true)).toEqual([]);
   });
+  it('keeps renamed published teaching courses even when their IDs were once starter IDs',()=>{
+    const courses=[
+      {id:'al',title:'📚 AL Free Zone 🎓',active:true,published:true},
+      {id:'n4',title:'N4 (2026 - Dec)',active:true,published:true},
+      {id:'n5',title:'Japanese N5',active:true,published:true},
+      {id:'closed',title:'Closed N5',active:false,published:true},
+      {id:'draft',title:'Draft A/L',active:true,published:false},
+    ];
+    expect(registrationCourses(courses).map(c=>c.id)).toEqual(['al','n4']);
+  });
   it('accepts each offered batch and normalizes contact details', () => {
     const batches=[{id:'current',name:'Teacher-created 2027 batch',active:true},{id:'closed',name:'Old batch',active:false}];
     expect(registrationBatches(batches).map(b=>b.id)).toEqual(['current']);

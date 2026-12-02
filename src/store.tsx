@@ -23,6 +23,7 @@ import { auth, db, configured } from './firebase';
 import * as repo from './repository';
 import type { Identity } from './repository';
 import { initialData } from './seed';
+import { cachedPublicRows } from './public-catalog-cache';
 import { key, uid, validate } from './domain';
 import type { Data, Row, Table } from './domain';
 
@@ -31,7 +32,7 @@ export const AppContext=createContext<Context>(null!);
 export const useApp=()=>useContext(AppContext);
 const cacheKey='td-nihongo-preview-v2';
 export function Provider({children}:{children:ReactNode}){
- const pendingRegistration=useRef<{email:string;ready:Promise<void>}|null>(null);const loadVersion=useRef(0);const initialAccessLoaded=useRef(false);const [records,setData]=useState<Data>(()=>configured?{...initialData(),courses:[]}:initialData());const [identity,setIdentity]=useState<Identity|null>(null);const [demo,setDemo]=useState(false);const [authReady,setAuthReady]=useState(!configured);const [loading,setLoading]=useState(configured);const [error,setError]=useState('');const [toast,setToast]=useState('');
+ const pendingRegistration=useRef<{email:string;ready:Promise<void>}|null>(null);const loadVersion=useRef(0);const initialAccessLoaded=useRef(false);const [records,setData]=useState<Data>(()=>configured?{...initialData(),courses:cachedPublicRows('courses'),batches:cachedPublicRows('batches')}:initialData());const [identity,setIdentity]=useState<Identity|null>(null);const [demo,setDemo]=useState(false);const [authReady,setAuthReady]=useState(!configured);const [loading,setLoading]=useState(configured);const [error,setError]=useState('');const [toast,setToast]=useState('');
  const readOverlayRef=useRef<{uid:string;rows:NoticeReceipt[]}|null>(null);
  const [readOverlay,setReadOverlay]=useState<{uid:string;rows:NoticeReceipt[]}|null>(null);
  const reader=identity&&!identity.teacher?identity.uid:'';
@@ -111,7 +112,7 @@ export function Provider({children}:{children:ReactNode}){
   const unsubscribe=onAuthStateChanged(auth,async user=>{
    const authVersion=++current;
    ++loadVersion.current;initialAccessLoaded.current=false;
-   setAuthReady(false);setLoading(true);setData(configured?{...initialData(),courses:[]}:initialData());setError('');
+   setAuthReady(false);setLoading(true);setData(configured?{...initialData(),courses:cachedPublicRows('courses'),batches:cachedPublicRows('batches')}:initialData());setError('');
    let nextIdentity:Identity|null=null;
    try{
     if(user){

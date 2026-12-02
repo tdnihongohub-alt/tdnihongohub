@@ -52,6 +52,9 @@ describe('weekly timetable management',()=>{
  it('shows weekly and individual teacher actions and uses the selected date for new classes',()=>{
   const html=render(<Schedule/>);expect(html).toContain('Reschedule week');expect(html).toContain('Manage / delete');expect(html).toContain('Delete session on 2026-11-23');
   const create=render(<Schedule/>,false,'/teacher/schedule?date=2026-12-01&batch=a&new=1');expect(create).toContain('value="2026-12-01"');expect(create).toContain('value="a" selected=""');expect(create).toContain('Repeat weekly until');
+  expect(create).toContain('Choose course');
+  expect(create).toContain('Choose module');
+  expect(create).toContain('<option value="al" selected="">A/L Japanese</option>');
   const edit=render(<Schedule/>,false,'/teacher/schedule?edit=one');expect(edit).toContain('Delete scheduled class');expect(edit).toContain('Apply date shift');
  });
  it('isolates classes and practice by course and denies an unapproved student course URL',()=>{

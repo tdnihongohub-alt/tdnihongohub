@@ -45,11 +45,10 @@ export function registrationComplete(profile?: Row) {
   } catch { return false; }
 }
 
-const starterCourseIds=new Set(['al','n4','n5','free']);
 const starterCourseTitles=new Set(['a/l japanese','japanese n4','japanese n5','start your japanese journey']);
 export function registrationCourses(courses:Row[],_modules:Row[]=[],_demo=false){
  const available=courses.filter(c=>c.active===true&&c.published===true&&!c.deleted&&c.title);
- const teaching=available.filter(c=>!starterCourseIds.has(c.id)&&!starterCourseTitles.has(String(c.title).trim().toLowerCase()));
+ const teaching=available.filter(c=>!starterCourseTitles.has(String(c.title).trim().toLowerCase()));
  return teaching.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
 }
 export function requestedCourse(profile:Row,data:Data){const id=profile.preferredCourseId||requestedBatch(profile,data.batches)?.courseId;return data.courses.find(c=>c.id===id);}

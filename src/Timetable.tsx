@@ -109,15 +109,19 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
 
 function SessionForm({row,date,batchId,courseId,onClose,onDelete,onConvert}:{row?:Row;date:string;batchId:string;courseId:string;onClose:()=>void;onDelete?:()=>void;onConvert?:()=>void}){
  const {data,batch,changeTimetable,notify}=useApp();const [future,setFuture]=useState(false);
- const fields=[{name:'batchId',label:'Module',type:'select',required:true,options:[{value:'',label:'Choose module'},...data.batches.filter(b=>(!courseId||b.courseId===courseId)&&(b.active||b.id===row?.batchId)).map(b=>({value:b.id,label:b.name+(b.active?'':' (inactive)')}))]},
-  {name:'lessonId',label:'Reusable lesson',type:'select',options:[{value:'',label:'No linked lesson'},...data.lessons.filter(l=>!courseId||l.courseId===courseId).map(l=>({value:l.id,label:l.title}))]},
+ const selectedModule=data.batches.find(b=>b.id===(row?.batchId||batchId));
+ const initialCourseId=selectedModule?.courseId||row?.courseId||courseId||'';
+ const fields=[{name:'courseId',label:'Course',type:'select',required:true,options:[{value:'',label:'Choose course'},...data.courses.filter(c=>!c.deleted&&(c.active!==false||c.id===initialCourseId)).sort((a,b)=>String(a.title).localeCompare(String(b.title),undefined,{numeric:true})).map(c=>({value:c.id,label:c.title+(c.active===false?' (inactive)':'')}))],reset:['batchId','lessonId']},
+  {name:'batchId',label:'Module',type:'select',required:true,disabled:(values:Record<string,any>)=>!values.courseId,choices:(values:Record<string,any>)=>[{value:'',label:values.courseId?'Choose module':'Choose a course first'},...data.batches.filter(b=>b.courseId===values.courseId&&(b.active||b.id===row?.batchId)).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true})).map(b=>({value:b.id,label:b.name+(b.active?'':' (inactive)')}))],reset:['lessonId']},
+  {name:'lessonId',label:'Reusable lesson',type:'select',disabled:(values:Record<string,any>)=>!values.courseId,choices:(values:Record<string,any>)=>[{value:'',label:'No linked lesson'},...data.lessons.filter(l=>l.courseId===values.courseId&&(!l.batchId||l.batchId===values.batchId||l.id===row?.lessonId)).map(l=>({value:l.id,label:l.title}))]},
   {name:'title',label:'Session title (optional)'},{name:'date',label:'Date',type:'date',required:true},{name:'time',label:'Start time (Sri Lanka)',type:'time',required:true},
   {name:'duration',label:'Duration (minutes)',type:'number',required:true,min:15,max:600},{name:'zoomUrl',label:'Zoom meeting link',type:'url'},
   {name:'status',label:'Status',type:'select',options:[{value:'scheduled',label:'Scheduled'},{value:'cancelled',label:'Cancelled'}]},
   ...(!row?[{name:'repeatUntil',label:'Repeat weekly until (optional)',type:'date',help:'Choose an end date to schedule this class on the same weekday each week.'}]:[])];
- return <Form fields={fields} initial={{batchId,date,time:'18:00',duration:90,status:'scheduled',zoomUrl:'',lessonId:'',...row}} onCancel={onClose}
+ return <Form fields={fields} initial={{courseId:initialCourseId,batchId:row?.batchId||batchId,date,time:'18:00',duration:90,status:'scheduled',zoomUrl:'',lessonId:'',...row}} onCancel={onClose}
   extra={<>{row?.seriesId&&<label className="check-line"><input type="checkbox" checked={future} onChange={e=>setFuture(e.target.checked)}/>Apply date shift, time, duration, Zoom link and status to this and future classes in this series</label>}{future&&<p className="form-note">Changing the date moves each remaining class by the same number of days. Earlier classes keep their dates.</p>}{onConvert&&<div className="timetable-form-delete"><button className="button" type="button" onClick={onConvert}>Convert to homework</button><small>Set a question and let students type their answers.</small></div>}{onDelete&&<div className="timetable-form-delete"><button className="button timetable-delete" type="button" onClick={onDelete}><Trash2 size={15}/>Delete scheduled class</button><small>You can choose this class only or the remaining repeating classes.</small></div>}</>}
   submit={row?'Save session changes':'Schedule class'} onSave={async values=>{
+   if(!data.batches.some(module=>module.id===values.batchId&&module.courseId===values.courseId))throw Error('Choose a module in the selected course.');
    const changes=sessionChanges(data,values,row,future);
    if(row)await changeTimetable(changes.map(c=>({before:c.row.id===row.id?row:data.sessions.find(s=>s.id===c.row.id)!,after:c.row})));
    else await batch(changes);

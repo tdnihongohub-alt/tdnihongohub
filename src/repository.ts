@@ -13,16 +13,24 @@ import type { Data, Row, Table } from './domain';
 import { registrationApproval, studentDeletion } from './registration-approval';
 import { sameSession, validateTimetableChanges } from './timetable-management';
 import type { TimetableChange } from './timetable-management';
+import { cachedPublicRows,rememberPublicRows } from './public-catalog-cache';
 import { lessonDeletionPlan, sameLessonRecord } from './lesson-deletion';
 import { assignmentDeletionBlocker } from './assignment-deletion';
 import { recordingRemovalUpdates, sameRecordingSource } from './recording-removal';
 export type Identity={uid:string;email:string;displayName:string;verified:boolean;teacher:boolean};
 export async function readRows(table:Table,...filters:QueryConstraint[]):Promise<Row[]> { if(!db)return [];const result=await getDocs(query(collection(db,table),...filters));return result.docs.map(d=>({...d.data(),id:d.id})); }
-async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'communityLinks'):Promise<Row[]>{
- if(!publicDb)return [];
- const filters:[string,string|boolean][]=table==='courses'?[['published',true]]:table==='lessons'?[['published',true],['visibility','public'],['batchId','']]:table==='batches'?[['active',true]]:table==='communityLinks'?[['active',true],['visibility','public']]:[];
- const result=await publicGetDocs(publicQuery(publicCollection(publicDb,table),...filters.map(([field,value])=>publicWhere(field,'==',value))));
- return result.docs.map(d=>({...d.data(),id:d.id}));
+async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'communityLinks',onFallback?:()=>void):Promise<Row[]>{
+ try{
+  if(!publicDb)throw Error('Public database is unavailable.');
+  const filters:[string,string|boolean][]=table==='courses'?[['published',true]]:table==='lessons'?[['published',true],['visibility','public'],['batchId','']]:table==='batches'?[['active',true]]:table==='communityLinks'?[['active',true],['visibility','public']]:[];
+  const result=await publicGetDocs(publicQuery(publicCollection(publicDb,table),...filters.map(([field,value])=>publicWhere(field,'==',value))));
+  const rows=result.docs.map(d=>({...d.data(),id:d.id}));
+  if(table==='courses'||table==='batches'||table==='lessons')rememberPublicRows(table,rows);
+  return rows;
+ }catch{
+  onFallback?.();
+  return table==='courses'||table==='batches'||table==='lessons'?cachedPublicRows(table):[];
+ }
 }
 export async function readLessonNote(id:string):Promise<Row|null>{
  if(!db)return null;
@@ -32,6 +40,7 @@ export async function readLessonNote(id:string):Promise<Row|null>{
 export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>void,onIncomplete?:()=>void):Promise<Data> {
  const data=emptyData();if(!db)return data;
  if(identity?.teacher){await Promise.all(tables.filter(t=>t!=='lessonNotes').map(async t=>{data[t]=await readRows(t);}));return data;}
+ let incomplete=false;
 
  // Resolve access before fetching class materials and other workspace records.
  if(identity){
@@ -44,7 +53,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
  }
  const studentId=data.studentLinks[0]?.studentId;
  await Promise.all([
-  ...(['courses','batches'] as const).map(async table=>{data[table]=await readPublicRows(table);}),
+  ...(['courses','batches'] as const).map(async table=>{data[table]=await readPublicRows(table,()=>{incomplete=true;});}),
   ...(studentId?[
    getDoc(doc(db,'students',studentId)).then(student=>{if(student.exists())data.students=[{...student.data(),id:student.id}];}),
    ...(['enrollments','courseAccess'] as const).map(async table=>{data[table]=await readRows(table,where('studentId','==',studentId));}),
@@ -57,14 +66,14 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
   const course=result.value;data.courses.push({...course.data(),id:course.id});
  }
  onAccess?.({...data});
- let incomplete=privateCourses.some(result=>result.status==='rejected');
+ incomplete ||= privateCourses.some(result=>result.status==='rejected');
  async function load(table:Table,read:()=>Promise<Row[]>){
   try{
    const rows=await read();
    data[table]=[...new Map([...data[table],...rows].map(row=>[row.id,row])).values()];
   }catch{incomplete=true;}
  }
- const tasks=(['lessons','communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table)));
+ const tasks=(['lessons','communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table,()=>{incomplete=true;})));
  if(identity?.verified){
   for(const table of ['taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
   if(studentId){
