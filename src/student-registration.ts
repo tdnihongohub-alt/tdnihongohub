@@ -48,7 +48,7 @@ export function registrationComplete(profile?: Row) {
 const starterCourseIds=new Set(['al','n4','n5','free']);
 const starterCourseTitles=new Set(['a/l japanese','japanese n4','japanese n5','start your japanese journey']);
 export function registrationCourses(courses:Row[],_modules:Row[]=[],_demo=false){
- const available=courses.filter(c=>c.active===true&&!c.deleted&&c.title);
+ const available=courses.filter(c=>c.active===true&&c.published===true&&!c.deleted&&c.title);
  const teaching=available.filter(c=>!starterCourseIds.has(c.id)&&!starterCourseTitles.has(String(c.title).trim().toLowerCase()));
  return teaching.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
 }

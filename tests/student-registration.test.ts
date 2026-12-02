@@ -3,8 +3,8 @@ import { registrationBatches, registrationComplete,registrationCourses, validate
 
 const details = {displayName:' Student Name ',phone:'077 123 4567',age:18,preferredBatch:'27/A/L'};
 describe('student registration', () => {
-  it('offers active teaching courses, including courses awaiting their first module, excluding starter records',()=>{
-    const courses=[{id:'al',title:'A/L Japanese',active:true,published:true},{id:'al27',title:'2027 A/L Squad',active:true,published:false},{id:'al28',title:'2028 A/L Squad',active:true,published:false},{id:'retired',title:'Old squad',active:false,published:true}];
+  it('offers published active teaching courses, including courses awaiting their first module, excluding starter records',()=>{
+    const courses=[{id:'al',title:'A/L Japanese',active:true,published:true},{id:'al27',title:'2027 A/L Squad',active:true,published:true},{id:'al28',title:'2028 A/L Squad',active:true,published:true},{id:'draft',title:'Future course',active:true,published:false},{id:'retired',title:'Old squad',active:false,published:true}];
     const modules=[{courseId:'al',active:true},{courseId:'al27',active:true},{courseId:'al28',active:true},{courseId:'retired',active:true}];
     expect(registrationCourses(courses,modules).map(c=>c.id)).toEqual(['al27','al28']);
     expect(registrationCourses(courses,[{courseId:'al27',active:false}]).map(c=>c.id)).toEqual(['al27','al28']);

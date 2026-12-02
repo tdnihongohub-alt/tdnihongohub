@@ -20,7 +20,7 @@ export type Identity={uid:string;email:string;displayName:string;verified:boolea
 export async function readRows(table:Table,...filters:QueryConstraint[]):Promise<Row[]> { if(!db)return [];const result=await getDocs(query(collection(db,table),...filters));return result.docs.map(d=>({...d.data(),id:d.id})); }
 async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'communityLinks'):Promise<Row[]>{
  if(!publicDb)return [];
- const filters:[string,string|boolean][]=table==='courses'?[['active',true]]:table==='lessons'?[['published',true],['visibility','public'],['batchId','']]:table==='batches'?[['active',true]]:table==='communityLinks'?[['active',true],['visibility','public']]:[];
+ const filters:[string,string|boolean][]=table==='courses'?[['published',true]]:table==='lessons'?[['published',true],['visibility','public'],['batchId','']]:table==='batches'?[['active',true]]:table==='communityLinks'?[['active',true],['visibility','public']]:[];
  const result=await publicGetDocs(publicQuery(publicCollection(publicDb,table),...filters.map(([field,value])=>publicWhere(field,'==',value))));
  return result.docs.map(d=>({...d.data(),id:d.id}));
 }
