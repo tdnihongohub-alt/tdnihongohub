@@ -63,6 +63,14 @@
       ]
     },
     {
+      "collectionGroup": "announcements",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "courseId", "order": "ASCENDING" },
+        { "fieldPath": "batchId", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "studentAlerts",
       "queryScope": "COLLECTION",
       "fields": [

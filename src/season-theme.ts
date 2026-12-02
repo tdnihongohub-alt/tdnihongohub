@@ -8,8 +8,39 @@ export const seasons=[
 ] as const;
 export type Season=typeof seasons[number]['id'];
 export function validSeason(value:unknown):value is Season{return seasons.some(s=>s.id===value);}
-export function appearanceSeason(row?:Row|null):Season{return validSeason(row?.season)?row.season:'general';}
+export type MonthlyTheme={season:Season;title:string;jp:string;motivation:string};
+export const monthlyThemes:Record<number,MonthlyTheme>={
+ 1:{season:'winter',title:'Japanese New Year',jp:'お正月',motivation:'A new year is a new page. Write one Japanese word on it today.'},
+ 2:{season:'winter',title:'Setsubun',jp:'節分',motivation:'Leave one old worry behind and make space for a new skill.'},
+ 3:{season:'spring',title:'Hinamatsuri',jp:'ひな祭り',motivation:'Small moments of practice grow into lasting confidence.'},
+ 4:{season:'spring',title:'Hanami',jp:'花見',motivation:'Notice how far you have come, then take one more step.'},
+ 5:{season:'spring',title:'Sakura',jp:'桜',motivation:'Like blossoms, progress arrives through patient care.'},
+ 6:{season:'summer',title:'Rainy season',jp:'梅雨',motivation:'A rainy day is a good day to learn one more phrase.'},
+ 7:{season:'summer',title:'Tanabata',jp:'七夕',motivation:'Make a wish, then give it a little practice today.'},
+ 8:{season:'summer',title:'Summer festival',jp:'夏祭り',motivation:'Bring curiosity to every new word you meet.'},
+ 9:{season:'autumn',title:'Moon viewing',jp:'月見',motivation:'Pause, reflect, and see the progress you have made.'},
+ 10:{season:'autumn',title:'Autumn colours',jp:'紅葉',motivation:'Every page you read adds colour to your journey.'},
+ 11:{season:'autumn',title:'Shichi-Go-San',jp:'七五三',motivation:'Celebrate the small milestones that brought you here.'},
+ 12:{season:'winter',title:'Christmas',jp:'クリスマス',motivation:'Give yourself the gift of one new Japanese sentence today.'},
+};
+export const monthNames=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('en-US',{month:'long'}).format(new Date(Date.UTC(2026,i,1))));
+export function colomboMonth(date=new Date()){return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Colombo',month:'numeric'}).format(date));}
+export function monthlyThemeFor(row?:Row|null,date=new Date()):MonthlyTheme{
+ const month=colomboMonth(date),fallback=monthlyThemes[month],saved=row?.monthlyThemes?.[String(month)];
+ return {season:validSeason(saved?.season)?saved.season:fallback.season,title:typeof saved?.title==='string'&&saved.title.trim()?saved.title:fallback.title,jp:typeof saved?.jp==='string'&&saved.jp.trim()?saved.jp:fallback.jp,motivation:typeof saved?.motivation==='string'&&saved.motivation.trim()?saved.motivation:fallback.motivation};
+}
+export function appearanceSeason(row?:Row|null,date=new Date()):Season{return row?.mode==='monthly'?monthlyThemeFor(row,date).season:validSeason(row?.season)?row.season:'general';}
 export function appearanceRecord(season:unknown,previous?:Row):Row{
  if(!validSeason(season))throw Error('Choose General, Spring, Summer, Autumn or Winter.');
- return {...previous,id:'appearance',season,generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
+ return {...previous,id:'appearance',mode:'manual',season,generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
+}
+export function monthlyAppearanceRecord(values:Record<number,MonthlyTheme>,previous?:Row):Row{
+ const all:Record<string,MonthlyTheme>={};
+ for(let month=1;month<=12;month++){
+  const item=values[month];
+  if(!item||!validSeason(item.season)||!item.title.trim()||!item.jp.trim()||!item.motivation.trim())throw Error(`Complete the theme and motivation for ${monthNames[month-1]}.`);
+  if(item.title.length>80||item.jp.length>80||item.motivation.length>240)throw Error(`Shorten the text for ${monthNames[month-1]}.`);
+  all[String(month)]={season:item.season,title:item.title.trim(),jp:item.jp.trim(),motivation:item.motivation.trim()};
+ }
+ return {...previous,id:'appearance',mode:'monthly',monthlyThemes:all,generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
 }

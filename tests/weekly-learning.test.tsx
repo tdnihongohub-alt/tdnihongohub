@@ -9,6 +9,7 @@ import { WeeklyClass } from '../src/WeeklyClass';
 import { LessonMedia } from '../src/LessonMedia';
 import { ModuleCards } from '../src/TeachingModules';
 import { moduleLessons, noticeRead, noticeVersion, studentNotices, teachingModules, weekGroups } from '../src/weekly-learning';
+import { fieldsFor } from '../src/ui';
 function fixture(){const data=emptyData();data.courses=[{id:'al',title:'A/L Japanese',category:'A/L',access:'paid',published:true,active:true}];data.students=[{id:'s',active:true}];data.batches=[{id:'a',name:'2027 A/L Theory',courseId:'al',active:true},{id:'b',name:'2028 A/L Theory',courseId:'al',active:true},{id:'c',name:'Private batch',courseId:'al',active:true}];data.enrollments=[{id:'s_a',studentId:'s',batchId:'a',courseId:'al',status:'active'},{id:'s_b',studentId:'s',batchId:'b',courseId:'al',status:'active'}];data.courseAccess=[{id:'s_al',studentId:'s',courseId:'al',active:true}];data.lessons=[{id:'l1',title:'Particles',module:'Grammar',courseId:'al',batchId:'a',weekNumber:1,notes:'Your lesson notes',recordingUrl:'',published:true,tutes:[{id:'t',title:'Grammar tute',url:'https://example.com/tute.pdf'}]},{id:'hidden',title:'Other batch secret',courseId:'al',batchId:'c',weekNumber:1,published:true}];data.announcements=[{id:'notice',courseId:'al',batchId:'a',title:'Class notice',body:'Please bring your worksheet.'}];data.sessions=[{id:'session',batchId:'a',courseId:'al',date:'2099-01-01',time:'18:00',duration:90,status:'scheduled'}];return data;}
 function render(page:React.ReactNode,teacher=false,path='/student/course/al?batch=a',prepare?:(data:ReturnType<typeof fixture>)=>void){const data=fixture();prepare?.(data);const context={data,identity:{uid:'u',teacher,verified:true},studentId:'s',batch:async()=>{},save:async()=>{},notify:()=>{}} as any;return renderToStaticMarkup(<AppContext.Provider value={context}><MemoryRouter initialEntries={[path]}><Routes><Route path="*" element={page}/><Route path="/student/course/:id" element={page}/><Route path="/teacher/modules/:id" element={page}/></Routes></MemoryRouter></AppContext.Provider>);}
 describe('weekly class folders',()=>{
@@ -103,6 +104,14 @@ describe('weekly class folders',()=>{
 describe('persistent unread class updates',()=>{
  it('remembers reading on any device and reflags an edited announcement',()=>{const data=fixture(),notice=data.announcements[0];expect(noticeRead(data,'u',notice,'announcement')).toBe(false);data.contentReads=[{id:'u_announcement_notice',uid:'u',kind:'announcement',recordId:notice.id,version:noticeVersion(notice,'announcement')}];expect(noticeRead(data,'u',notice,'announcement')).toBe(true);expect(noticeRead(data,'other',notice,'announcement')).toBe(false);expect(noticeRead(data,'u',{...notice,body:'The class time has changed.'},'announcement')).toBe(false);});
  it('does not alert for another student’s class or past timetable entries',()=>{const data=fixture();data.announcements.push({id:'private',batchId:'c'});data.sessions.push({id:'old',batchId:'a',date:'2020-01-01'});expect(studentNotices(data,'s').map(n=>n.row.id)).toEqual(['notice','session']);});
+ it('offers a whole-course audience and shows its notice across modules',()=>{
+  const data=fixture();data.announcements.push({id:'course-notice',courseId:'al',batchId:'',title:'Course update',body:'All students can see this.'});
+  const audience=fieldsFor('announcements',data).find(field=>field.name==='batchId');
+  expect(audience?.choices?.({courseId:'al'})?.[0]).toEqual({value:'',label:'Entire course'});
+  expect(studentNotices(data,'s').map(n=>n.row.id)).toContain('course-notice');
+  const html=render(<WeeklyClass/>,false,'/student/course/al?batch=b&tab=announcements',d=>{d.announcements=data.announcements;});
+  expect(html).toContain('Course update');expect(html).not.toContain('Class notice');
+ });
  it('notifies only enrolled students of recently released lessons and quizzes',()=>{
   const now=Date.parse('2026-12-01T12:00:00.000Z'),at='2026-12-01T08:00:00.000Z';const data=fixture();
   data.lessons.push({id:'new-recording',courseId:'al',batchId:'a',published:true,recordingUrl:'https://youtu.be/abcdefghijk',publishedAt:at},{id:'other-recording',courseId:'al',batchId:'c',published:true,recordingUrl:'https://youtu.be/abcdefghijk',publishedAt:at},{id:'empty',courseId:'al',batchId:'a',published:true,publishedAt:at});

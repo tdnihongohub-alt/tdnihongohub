@@ -7,6 +7,7 @@ import { subscribeCommunityStats } from './repository';
 import { brandDefaults } from './brand';
 import { publicChannelLink, WhatsAppIcon } from './CommunityLinks';
 import { CommunityNotices } from './CommunityNotices';
+import { MonthlyMotivation } from './MonthlyMotivation';
 import { communityCountFields, communityCountRecord, communityCounts } from './community-stats';
 import type { Row } from './domain';
 import { Form, Panel } from './ui';
@@ -27,6 +28,7 @@ export function HomeCommunity(){
  const channels=[{key:'youtube' as const,label:'YouTube subscribers',action:'Watch & subscribe',href:youtube,icon:<Youtube size={23}/>},{key:'channel' as const,label:'WhatsApp channel followers',action:'Follow our channel',href:whatsapp,icon:<WhatsAppIcon size={23}/>}];
  return <section className="home-community-counts section container" aria-labelledby="community-counts-title">
   <div className="community-counts-heading"><div><span className="eyebrow">一緒に / OUR COMMUNITY</span><h2 id="community-counts-title">Learn with the squad.</h2></div><span className="community-counts-caption">A little Japanese. A growing community.</span></div>
+  <MonthlyMotivation/>
   <div className="community-channel-counts">{channels.map(item=><article key={item.key} className={`community-count-card ${item.key}`}><div className="community-count-icon">{item.icon}</div><div><strong className="community-count-number">{counts[item.key].toLocaleString('en-US')}</strong><span className="community-count-label">{item.label}</span></div>{item.href&&<a href={item.href} target="_blank" rel="noopener noreferrer">{item.action}<ArrowUpRight size={16}/></a>}</article>)}</div>
   <div className="community-squad-counts" aria-label="Our learning squads">{communityCountFields.slice(2).map(({key,label},index)=><div key={key} className={`community-squad tone-${index}`}><Users size={17} aria-hidden="true"/><span>{label}</span><strong>{counts[key].toLocaleString('en-US')}</strong><small>members</small></div>)}</div>
   <div className="community-counts-footer"><span>Community snapshot{updated&&!Number.isNaN(updated.getTime())?` · Updated ${updated.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Colombo'})}`:''}</span><Link to="/free-lessons">Find your learning group<ArrowUpRight size={14}/></Link></div>

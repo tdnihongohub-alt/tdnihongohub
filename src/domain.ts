@@ -39,7 +39,7 @@ const schemas:Partial<Record<Table,z.ZodTypeAny>>={
  quizAttempts:z.object({uid:text,courseId:text,topic:z.string().max(200),score:z.number().int().min(0),total:z.number().int().min(1).max(500),completedAt:z.string().datetime()}).refine(r=>r.score<=r.total,'Score cannot exceed total questions.'),
  communityLinks:z.object({name:text,url:link,batchId:z.string(),active:z.boolean(),visibility:z.enum(['public','students']).default('students')}),
  tasks:z.object({title:text,dueDate:date,batchId:z.string(),lessonId:z.string(),done:z.boolean()}),
- announcements:z.object({title:text,body:text,batchId:text,courseId:text}),
+ announcements:z.object({title:text,body:text,batchId:z.string(),courseId:text}),
  paymentClaims:z.object({amount:z.coerce.number().positive(),month:z.string().regex(/^\d{4}-\d{2}$/),paidOn:date,reference:text,receiptUrl:link,batchId:text}),
  submissions:z.object({answer:z.string().max(20000),fileUrl:link,status:z.enum(['draft','submitted','returned','reviewed'])}),
 };

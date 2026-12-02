@@ -66,7 +66,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const nextWork=nextAssignment(tasks.filter(t=>t.kind==='assignment'&&!taskDone(data,identity?.uid||'',studentId,t)).map(t=>t.row),now);
  const done=tasks.filter(t=>taskDone(data,identity?.uid||'',studentId,t)).length;
  const timetable=(teacher?'/teacher/schedule':'/student/schedule')+'?course='+encodeURIComponent(id);
- const announcements=data.announcements.filter(a=>batchId&&a.batchId===batchId).slice().reverse();
+ const announcements=data.announcements.filter(a=>a.courseId===id&&(!a.batchId||a.batchId===batchId)).slice().reverse();
  const sessions=data.sessions.filter(s=>batchId&&s.batchId===batchId&&(showPast||s.date>=today())).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  useEffect(()=>{
   if(teacher||!allowed||!identity?.verified)return;
@@ -135,7 +135,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    </>}
    {!sorted.length&&!teacher&&<Empty title="No published activities yet"/>}
   </>}
-  {tab==='announcements'&&<section className="weekly-notice-panel"><h2>Announcements</h2>{teacher&&batchId&&<button className="button" onClick={()=>setAnnouncementEdit(undefined)}>Add announcement</button>}{announcements.map(a=><article className="module-announcement" key={a.id}><h3>{a.title}</h3><p className="preserve-lines">{a.body}</p>{teacher&&<button className="text-link" onClick={()=>setAnnouncementEdit(a)}>Edit</button>}</article>)}</section>}
+  {tab==='announcements'&&<section className="weekly-notice-panel"><h2>Announcements</h2>{teacher&&<button className="button" onClick={()=>setAnnouncementEdit(undefined)}>Add announcement</button>}{announcements.map(a=><article className="module-announcement" key={a.id}><h3>{a.title}</h3><p className="preserve-lines">{a.body}</p>{teacher&&<button className="text-link" onClick={()=>setAnnouncementEdit(a)}>Edit</button>}</article>)}</section>}
   {tab==='schedule'&&<section className="weekly-notice-panel"><h2>Class schedule</h2>{teacher&&batchId&&<Link className="button" to={'/teacher/schedule?new=1&batch='+batchId}>Schedule class</Link>}<label className="check-line"><input type="checkbox" checked={showPast} onChange={e=>setShowPast(e.target.checked)}/>Show past classes</label>{sessions.map(s=><div className="weekly-resource" key={s.id}><CalendarDays size={20}/><div><strong>{s.title||data.lessons.find(l=>l.id===s.lessonId)?.title||delivery?.name}</strong><small>{readable(s.date)} · {s.time} · {s.duration} minutes · Sri Lanka time</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink className="button" url={s.zoomUrl}>Join class</OutLink>}{teacher&&<Link to={'/teacher/schedule?edit='+s.id}>Edit</Link>}</div>)}</section>}
   {tab==='attendance'&&<section className="weekly-notice-panel"><h2>{teacher?'Class attendance':'My attendance'}</h2>{(()=>{const rows=data.attendance.filter(a=>(teacher||a.studentId===studentId)&&(batchId?a.batchId===batchId:data.batches.some(b=>b.id===a.batchId&&b.courseId===id)));return <><p>{percent(rows)}% attended. Present and Late count as attended.</p>{rows.map(a=><div className="weekly-resource" key={a.id}><strong>{readable(a.date)}</strong>{teacher&&<span>{studentName(data,a.studentId)}</span>}<Badge>{a.status}</Badge></div>)}</>;})()}</section>}
   {lessonEdit!==null&&<LessonEditor row={lessonEdit} sectionAnchor={sectionAnchor} initialCourseId={id} initialBatchId={batchId} initialWeekNumber={sectionAnchor?.weekNumber||nextWeekNumber(data,id,batchId)} onClose={()=>{setLessonEdit(null);setSectionAnchor(undefined);}}/>}

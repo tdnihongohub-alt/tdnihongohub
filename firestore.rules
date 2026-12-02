@@ -166,7 +166,7 @@ service cloud.firestore {
    allow write: if teacher();
   }
   match /questions/{id} { allow read: if teacher() || (resource.data.published == true && courseAllowed(resource.data.courseId)); allow write: if teacher(); }
-  match /announcements/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
+  match /announcements/{id} { allow read: if teacher() || (resource.data.get('batchId','') == '' ? courseAllowed(resource.data.courseId) : batchAllowed(resource.data.batchId)); allow write: if teacher(); }
   match /accessRequests/{id} {
    allow read: if teacher() || (verified() && resource.data.uid == request.auth.uid);
    allow create: if verified() && id == request.auth.uid + '_' + request.resource.data.courseId
@@ -242,7 +242,7 @@ service cloud.firestore {
      && (d.kind == 'theme' ? d.recordId == 'appearance' && d.courseId == '' && d.batchId == ''
       : d.kind == 'community' ? d.recordId == 'communityNotices' && d.courseId == '' && d.batchId == '' && exists(/databases/$(database)/documents/settings/communityNotices) && get(/databases/$(database)/documents/settings/communityNotices).data.updatedAt == d.version
       : d.kind in ['lesson','assignment'] ? learningRead(d,source)
-      : source.courseId == d.courseId && source.batchId == d.batchId && batchAllowed(d.batchId));
+      : source.courseId == d.courseId && source.batchId == d.batchId && (d.kind == 'announcement' && d.batchId == '' ? courseAllowed(d.courseId) : batchAllowed(d.batchId)));
    }
    allow create: if validRead();
    allow update: if validRead() && resource.data.uid == request.auth.uid;

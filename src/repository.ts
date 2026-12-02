@@ -78,6 +78,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
    tasks.push(load('lessons',()=>readRows('lessons',course,shared,visible)));
    tasks.push(load('assignments',()=>readRows('assignments',course,shared,visible,released)));
    tasks.push(load('questions',()=>readRows('questions',course,visible)));
+   tasks.push(load('announcements',()=>readRows('announcements',course,shared)));
   }
   if(activeStudent)tasks.push(load('communityLinks',()=>readRows('communityLinks',where('active','==',true),where('visibility','==','students'),where('batchId','==',''))));
   for(const module of data.batches.filter(b=>canOpenModule(data,studentId,b))){
@@ -114,6 +115,7 @@ export function subscribeLearningUpdates(onChange:()=>void,onError:(error:Error)
 export function subscribeAppearance(onChange:(row:Row|null)=>void,onError:(error:Error)=>void){if(!db)return ()=>{};return onSnapshot(doc(db,'settings','appearance'),snapshot=>onChange(snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null),onError);}
 export function subscribeCommunityStats(onChange:(row:Row|null)=>void,onError:(error:Error)=>void){if(!db)return ()=>{};return onSnapshot(doc(db,'settings','communityStats'),snapshot=>onChange(snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null),onError);}
 export function subscribeCommunityNotices(onChange:(row:Row|null)=>void,onError:(error:Error)=>void){if(!db)return ()=>{};return onSnapshot(doc(db,'settings','communityNotices'),snapshot=>onChange(snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null),onError);}
+export function subscribeStudentFeedback(onChange:(row:Row|null)=>void,onError:(error:Error)=>void){if(!db)return ()=>{};return onSnapshot(doc(db,'settings','studentFeedback'),snapshot=>onChange(snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null),onError);}
 const clean=(value:any):any=>Array.isArray(value)?value.map(clean):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).map(([k,v])=>[k,clean(v)])):value;
 async function accessBatchSave(changes:RecordChange[]){
  if(!db)throw Error('Firebase is not configured.');

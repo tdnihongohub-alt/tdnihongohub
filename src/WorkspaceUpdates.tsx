@@ -23,8 +23,8 @@ export function WorkspaceUpdates(){
    return {
     ...noticeReceipt(uid,kind,row,courseId),
     title:kind==='community'?communityTitle||'Community news':row.title||(kind==='session'?'Class schedule updated':'New announcement'),
-    detail:kind==='community'?'From TD Nihongo HUB':kind==='session'?`${readable(row.date)} · ${row.time||''}${row.status==='cancelled'?' · Cancelled':''}`:kind==='lesson'?row.visibility==='public'?'New free lesson':'New lesson, recording or material':kind==='assignment'?row.kind==='form'?'New quiz':'New assignment':batchName(data,row.batchId),
-    url:kind==='community'?'/student/community':kind==='assignment'?`/student/assignments?assignment=${encodeURIComponent(row.id)}`:kind==='lesson'&&row.visibility==='public'?'/free-lessons':`/student/course/${encodeURIComponent(courseId)}?batch=${encodeURIComponent(row.batchId||'')}&tab=${kind==='session'?'schedule':kind==='announcement'?'announcements':'weeks'}${kind==='lesson'?'&lesson='+encodeURIComponent(row.id):''}`
+    detail:kind==='community'?'From TD Nihongo HUB':kind==='session'?`${readable(row.date)} · ${row.time||''}${row.status==='cancelled'?' · Cancelled':''}`:kind==='lesson'?row.visibility==='public'?'New free lesson':'New lesson, recording or material':kind==='assignment'?row.kind==='form'?'New quiz':'New assignment':row.batchId?batchName(data,row.batchId):'Entire course',
+    url:kind==='community'?'/student/community':kind==='assignment'?`/student/assignments?assignment=${encodeURIComponent(row.id)}`:kind==='lesson'&&row.visibility==='public'?'/free-lessons':`/student/course/${encodeURIComponent(courseId)}?${row.batchId?`batch=${encodeURIComponent(row.batchId)}`:'shared=1'}&tab=${kind==='session'?'schedule':kind==='announcement'?'announcements':'weeks'}${kind==='lesson'?'&lesson='+encodeURIComponent(row.id):''}`
    };
   });
  const themeVersion=appearance?.updatedAt?season+':'+appearance.updatedAt:'';
