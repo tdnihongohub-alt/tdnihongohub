@@ -22,6 +22,11 @@ export function weekGroups(lessons:Row[]){
  lessons.forEach(lesson=>{while(reserved.has(next))next++;const number=Number(lesson.weekNumber)>0?Number(lesson.weekNumber):next++;const label=sectionLabel(lesson),key=label+':'+number;const group=groups.get(key)||{key,label,number,title:lesson.weekTitle||lesson.title,lessons:[] as Row[]};group.lessons.push(lesson);groups.set(key,group);});
  return [...groups.values()].sort((a,b)=>a.number-b.number);
 }
+export function assignmentSection(data:Data,assignment:Row){
+ const lesson=data.lessons.find(l=>l.id===assignment.lessonId||l.quizId===assignment.id);
+ if(!lesson)return '';
+ return `${sectionLabel(lesson)}${Number(lesson.weekNumber)>0?' '+lesson.weekNumber:''}: ${lesson.weekTitle||lesson.title}`;
+}
 export function nextWeekNumber(data:Data,courseId:string,batchId:string){const groups=weekGroups(moduleLessons(data,courseId,batchId,'',true));return Math.max(0,...groups.map(w=>w.number))+1;}
 export function weeklyWork(data:Data,lessons:Row[],courseId:string,batchId:string,studentId:string,teacher=false){const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.map(l=>l.quizId).filter(Boolean));return data.assignments.filter(a=>a.courseId===courseId&&assignmentAppliesToBatch(a,batchId)&&(ids.has(a.lessonId)||quizzes.has(a.id))&&(teacher||assignmentReleased(a)&&assignmentForStudent(a,data,studentId)));}
 export type NoticeKind='announcement'|'session'|'lesson'|'assignment'|'community';

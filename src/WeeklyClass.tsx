@@ -9,11 +9,13 @@ import { key,percent,readable,studentName,today,uid } from './domain';
 import type { Row } from './domain';
 import { canOpenModule } from './course-enrollment';
 import { openFreeCourse } from './free-squads';
-import { cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
+import { assignmentSection,cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
 import { topicPublicationStatus } from './topic-duplication';
+import { topicAssignments } from './topic-duplication';
 import type { LearningTask } from './learning-tasks';
-import { assignmentDeadline,scheduleLabel,usesQuestionResponses } from './assignment-scheduling';
+import { assignmentDeadline,assignmentReleased,scheduleLabel,usesQuestionResponses } from './assignment-scheduling';
+import { assignmentForStudent } from './assignment-audience';
 import { assignmentTimeLeft,nextAssignment } from './assignment-reminder';
 import { ModuleCards } from './TeachingModules';
 import { LessonNote } from './LessonNote';
@@ -90,7 +92,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   return <div className={'weekly-resource activity-tone-'+index%6+(teacher?' teacher-activity-row':'')} key={t.id}>
    {!teacher&&<input type="checkbox" aria-label={'Complete '+t.title} checked={checked} disabled={busy} onChange={e=>void mark([t],e.target.checked)}/>}
    {t.kind==='recording'&&recordingThumbnail(t.row)?<img className="weekly-recording-thumb" src={recordingThumbnail(t.row)} alt=""/>:t.kind==='assignment'?<ClipboardCheck size={20}/>:t.kind==='recording'?<Video size={20}/>:<FileText size={20}/>}
-   <div><strong>{t.title}</strong><small>{t.kind==='assignment'?(t.row.kind==='form'?'Quiz':'Assignment / homework')+' · '+scheduleLabel(assignmentDeadline(t.row)):t.kind==='recording'?'Lesson recording':t.kind==='notes'?'Typed notes':'Lesson material'}{teacher&&!t.row.published?' · Draft':''}</small>{t.kind==='notes'&&<LessonNote lesson={t.row}/>}</div>
+   <div><strong>{t.title}</strong><small>{t.kind==='assignment'?(t.row.kind==='form'?'Quiz':'Assignment / homework')+(assignmentSection(data,t.row)?' · '+assignmentSection(data,t.row):'')+' · '+scheduleLabel(assignmentDeadline(t.row)):t.kind==='recording'?'Lesson recording':t.kind==='notes'?'Typed notes':'Lesson material'}{teacher&&!t.row.published?' · Draft':''}</small>{t.kind==='notes'&&<LessonNote lesson={t.row}/>}</div>
    {t.kind==='assignment'?(teacher?<button className="button small" onClick={()=>setWorkEdit(t.row)}>Edit</button>:<Link className="button small" to={'/student/assignments?assignment='+encodeURIComponent(t.recordId)}>Open</Link>):t.kind==='recording'?<button className="button small" onClick={()=>setWatching(t.row)}><Play size={14}/>Watch</button>:t.url?<OutLink className="button small" url={t.url}>Open tute</OutLink>:null}
    {teacher&&t.kind!=='assignment'&&<button className="text-link" onClick={()=>setLessonEdit(t.row)}>Edit</button>}
    {teacher&&t.kind==='recording'&&<RemoveRecordingButton lesson={t.row} batchId={batchId}/>}
@@ -116,6 +118,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {flatList?<section className="weekly-notice-panel">{sorted.map(taskRow)}</section>:<>
     {groups.map(group=>{
      const groupTasks=sorted.filter(t=>group.lessons.some(l=>l.id===t.lessonId));
+     const relatedQuizzes=topicAssignments(data,group.lessons,batchId).filter(a=>a.kind==='form'&&(teacher||assignmentReleased(a,now)&&assignmentForStudent(a,data,studentId)));
      const status=topicPublicationStatus(data,group.lessons,batchId);
      if(!teacher&&!groupTasks.length&&!group.lessons.length)return null;
      return <details className={'weekly-section week-tone-'+(group.number-1)%6} key={group.key+expand} open={expand}><summary><span>{group.label} {group.number}: {group.title}</span>{teacher&&status!=='empty'&&<Badge tone={status==='published'?'green':status==='partial'?'amber':'neutral'}>{status==='published'?'Published':status==='partial'?'Partly published':'Draft'}</Badge>}</summary><div className="weekly-section-body">
@@ -123,7 +126,8 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
       {(cultureModule||group.lessons.some(l=>l.subtopics?.length))&&<section className="culture-subtopics" aria-label={'Subtopics for '+group.title}><h3>Subtopics</h3><ul>{[...new Set<string>(group.lessons.flatMap(l=>l.subtopics||[]).length?group.lessons.flatMap(l=>l.subtopics||[]):cultureModule?cultureTopicGroups([]).find(t=>t.number===group.number)?.subtopics||[]:[])].map(topic=><li key={topic}>{topic}</li>)}</ul></section>}
       {teacher&&!group.lessons.length&&<p className="form-note">Load this topic’s saved materials to add recordings, notes and quizzes. <button className="text-link" onClick={()=>void refresh()}>Refresh topics</button></p>}
       {groupTasks.map(taskRow)}
-      {!teacher&&!groupTasks.length&&<p className="form-note">This {group.label.toLowerCase()} is published. Materials will appear here when added.</p>}
+      {relatedQuizzes.length>0&&<section className="weekly-linked-quizzes" aria-label={`Related quizzes for ${group.label} ${group.number}`}><h3>Related quizzes</h3>{relatedQuizzes.map(quiz=><div className="weekly-linked-quiz" key={quiz.id}><ClipboardCheck size={18}/><div><strong>{quiz.title}</strong><small>{group.label} {group.number}: {group.title}{teacher?` · ${quiz.published?Number(quiz.releaseAt||0)>now?'Scheduled':'Published':'Draft'}`:''}</small></div>{teacher?<button className="button small" onClick={()=>setWorkEdit(quiz)}>Edit quiz</button>:<Link className="button small" to={'/student/assignments?assignment='+encodeURIComponent(quiz.id)}>Open quiz</Link>}</div>)}</section>}
+      {!teacher&&!groupTasks.length&&!relatedQuizzes.length&&<p className="form-note">This {group.label.toLowerCase()} is published. Materials will appear here when added.</p>}
       {teacher&&group.lessons.length>0&&<div className="weekly-teacher-actions"><button className="button small" onClick={()=>{setSectionAnchor({...group.lessons[0],weekNumber:group.number,weekTitle:group.title,sectionType:group.label.toLowerCase()});setLessonEdit(undefined);}}>Add recording or material here</button><button className="button small" onClick={()=>createWork(group.lessons[0].id)}>Create assignment</button><button className="button small" onClick={()=>createWork(group.lessons[0].id,'form')}>Create quiz</button><button className="button small" onClick={()=>{setSectionAnchor(undefined);setLessonEdit(group.lessons[0]);}}>Write / edit notes</button>{!groupTasks.length&&<ComingSoon label="Add recordings, questions or materials"/>}</div>}
       {!teacher&&groupTasks.length>0&&<label className="week-completion-check"><input type="checkbox" disabled={busy} checked={groupTasks.every(t=>taskDone(data,identity!.uid,studentId,t))} onChange={e=>void mark(groupTasks,e.target.checked)}/>Complete all tasks in {group.label} {group.number}</label>}
      </div></details>;

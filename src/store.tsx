@@ -10,7 +10,7 @@ import { recordingRemovalUpdates, sameRecordingSource } from './recording-remova
 import { sameSession, validateTimetableChanges } from './timetable-management';
 import type { TimetableChange } from './timetable-management';
 import type { RegistrationDetails } from './student-registration';
-import { validateRegistration } from './student-registration';
+import { registrationCourses,validateRegistration } from './student-registration';
 import { assignmentForStudent, validateAssignmentBatch } from './assignment-audience';
 import { stampPublishedContent } from './content-publication';
 import { assignmentReleased, assignmentClosed, usesQuestionResponses, validateFormAnswers, validateSchedule } from './assignment-scheduling';
@@ -31,7 +31,7 @@ export const AppContext=createContext<Context>(null!);
 export const useApp=()=>useContext(AppContext);
 const cacheKey='td-nihongo-preview-v2';
 export function Provider({children}:{children:ReactNode}){
- const pendingRegistration=useRef<{email:string;ready:Promise<void>}|null>(null);const loadVersion=useRef(0);const initialAccessLoaded=useRef(false);const [records,setData]=useState<Data>(initialData());const [identity,setIdentity]=useState<Identity|null>(null);const [demo,setDemo]=useState(false);const [authReady,setAuthReady]=useState(!configured);const [loading,setLoading]=useState(configured);const [error,setError]=useState('');const [toast,setToast]=useState('');
+ const pendingRegistration=useRef<{email:string;ready:Promise<void>}|null>(null);const loadVersion=useRef(0);const initialAccessLoaded=useRef(false);const [records,setData]=useState<Data>(()=>configured?{...initialData(),courses:[]}:initialData());const [identity,setIdentity]=useState<Identity|null>(null);const [demo,setDemo]=useState(false);const [authReady,setAuthReady]=useState(!configured);const [loading,setLoading]=useState(configured);const [error,setError]=useState('');const [toast,setToast]=useState('');
  const readOverlayRef=useRef<{uid:string;rows:NoticeReceipt[]}|null>(null);
  const [readOverlay,setReadOverlay]=useState<{uid:string;rows:NoticeReceipt[]}|null>(null);
  const reader=identity&&!identity.teacher?identity.uid:'';
@@ -111,7 +111,7 @@ export function Provider({children}:{children:ReactNode}){
   const unsubscribe=onAuthStateChanged(auth,async user=>{
    const authVersion=++current;
    ++loadVersion.current;initialAccessLoaded.current=false;
-   setAuthReady(false);setLoading(true);setData(initialData());setError('');
+   setAuthReady(false);setLoading(true);setData(configured?{...initialData(),courses:[]}:initialData());setError('');
    let nextIdentity:Identity|null=null;
    try{
     if(user){
@@ -222,7 +222,7 @@ export function Provider({children}:{children:ReactNode}){
  const enroll=async(row:Row)=>{row=manualEnrollmentChange(row);const b=data.batches.find(b=>b.id===row.batchId);if(!b)throw Error('Choose a batch.');if(row.status==='active'&&data.enrollments.filter(e=>e.batchId===b.id&&e.id!==row.id&&(e.status==='active'||e.autoPaymentSuspended)).length>=Number(b.capacity))throw Error('This batch is full.');if(demo){const active=row.status==='active'||data.enrollments.some(e=>e.id!==row.id&&e.courseId===row.courseId&&e.studentId===row.studentId&&e.status==='active');await batch([{table:'enrollments',row},{table:'courseAccess',row:{id:key(row.studentId,row.courseId),studentId:row.studentId,courseId:row.courseId,active}}]);}else{await repo.setEnrollment(row,data.enrollments);await refresh();}};
  const acceptRegistration=async(accountId:string,studentId:string,batchId:string)=>{if(!identity?.teacher)throw Error('Teacher access required.');if(demo)await batch(registrationApproval(data,accountId,studentId,batchId,true));else{await repo.acceptRegistration(accountId,studentId,batchId,true);await refresh();}};
  const deleteStudent=async(studentId:string)=>{if(!identity?.teacher)throw Error('Teacher access required.');if(demo)await batch(studentDeletion(data,studentId));else{await repo.deleteStudent(studentId);await refresh();}};
- const login=async(email:string,password:string,register=false,name='',details?:RegistrationDetails)=>{if(!auth)throw Error('Firebase setup is required before creating real accounts. Use the preview to explore.');if(register){const registration=validateRegistration(details!);if(!data.courses.some(c=>c.id===details?.preferredCourseId&&c.active!==false&&c.published))throw Error('Choose a current course.');let resolveSave!:()=>void;
+ const login=async(email:string,password:string,register=false,name='',details?:RegistrationDetails)=>{if(!auth)throw Error('Firebase setup is required before creating real accounts. Use the preview to explore.');if(register){const registration=validateRegistration(details!);if(!registrationCourses(data.courses,data.batches,demo).some(c=>c.id===details?.preferredCourseId))throw Error('Choose a current teaching course.');let resolveSave!:()=>void;
   const ready=new Promise<void>(resolve=>{resolveSave=resolve;});
   pendingRegistration.current={email:email.trim().toLowerCase(),ready};
   try{

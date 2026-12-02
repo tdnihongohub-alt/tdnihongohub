@@ -80,6 +80,14 @@ describe('weekly class folders',()=>{
   expect(rec).toContain('Watch');expect(rec).not.toContain('weekly-section week-tone');
   expect(render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare)).toContain('weekly-section week-tone');
  });
+ it('places only released linked quizzes under their week and labels their section in the quiz tab',()=>{
+  const prepare=(data:ReturnType<typeof fixture>)=>{data.assignments=[{id:'ready',courseId:'al',batchId:'a',lessonId:'l1',title:'Particles quiz',kind:'form',published:true,releaseAt:0},{id:'draft',courseId:'al',batchId:'a',lessonId:'l1',title:'Draft quiz',kind:'form',published:false},{id:'unlinked',courseId:'al',batchId:'a',title:'Standalone quiz',kind:'form',published:true,releaseAt:0}];};
+  const lessons=render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare);
+  expect(lessons).toContain('Related quizzes');expect(lessons).toContain('Particles quiz');expect(lessons).toContain('Week 1: Particles');
+  expect(lessons).not.toContain('Draft quiz');expect(lessons).not.toContain('aria-label="Complete Particles quiz"');
+  const quizzes=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=quizzes',prepare);
+  expect(quizzes).toContain('Quiz · Week 1: Particles');expect(quizzes).toContain('Standalone quiz');
+ });
  it('keeps assignment rows in their own tabs and shows only a countdown on the lesson view',()=>{
   const prepare=(data:ReturnType<typeof fixture>)=>{data.assignments=[{id:'quiz',courseId:'al',batchId:'a',title:'Kanji check',kind:'form',published:true,releaseAt:0,deadlineAt:Date.now()+3600000}];};
   const lessons=render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare);

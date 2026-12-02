@@ -59,4 +59,12 @@
 .culture-subtopics li::marker{color:var(--accent)}
 .culture-syllabus-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px 20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper,#fff)}
 .culture-syllabus-summary span{font-size:12px;color:var(--muted)}
+.weekly-linked-quizzes{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:11px;background:var(--paper,#fff)}
+.weekly-linked-quizzes h3{font-size:13px;margin:0 0 9px;color:var(--ink)}
+.weekly-linked-quiz{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.weekly-linked-quiz>svg{flex:none;color:var(--accent)}
+.weekly-linked-quiz>div{flex:1;min-width:0}
+.weekly-linked-quiz strong{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.weekly-linked-quiz small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:3px}
+@media(max-width:650px){.weekly-linked-quiz{flex-wrap:wrap}.weekly-linked-quiz .button{margin-left:30px}}
 @media(max-width:650px){.culture-subtopics ul{grid-template-columns:1fr}.culture-subtopics{padding:16px}}

@@ -40,13 +40,18 @@ export function requestedBatch(profile: Row, batches: Row[]) {
 export function registrationComplete(profile?: Row) {
   if (!profile?.registrationCompleted) return false;
   try {
-    if(!profile.city||!profile.candidateType)return false;
-    validateRegistration({displayName: profile.displayName, phone: profile.phone, age: profile.age, preferredBatch: profile.preferredBatch,preferredCourseId:profile.preferredCourseId,city:profile.city,school:profile.school,candidateType:profile.candidateType});
+    validateRegistration({displayName: profile.displayName, phone: profile.phone, age: profile.age, preferredBatch: profile.preferredBatch,preferredCourseId:profile.preferredCourseId});
     return true;
   } catch { return false; }
 }
 
-export function registrationCourses(courses:Row[]){return courses.filter(c=>c.active!==false&&c.published&&c.title).sort((a,b)=>a.title.localeCompare(b.title));}
+const starterCourseIds=new Set(['al','n4','n5','free']);
+const starterCourseTitles=new Set(['a/l japanese','japanese n4','japanese n5','start your japanese journey']);
+export function registrationCourses(courses:Row[],_modules:Row[]=[],_demo=false){
+ const available=courses.filter(c=>c.active===true&&!c.deleted&&c.title);
+ const teaching=available.filter(c=>!starterCourseIds.has(c.id)&&!starterCourseTitles.has(String(c.title).trim().toLowerCase()));
+ return teaching.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
+}
 export function requestedCourse(profile:Row,data:Data){const id=profile.preferredCourseId||requestedBatch(profile,data.batches)?.courseId;return data.courses.find(c=>c.id===id);}
 
 export function studentOnboarded(data:Data,accountId:string){

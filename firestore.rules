@@ -122,7 +122,7 @@ service cloud.firestore {
      && (d.get('registrationCompleted',false) == false || (d.displayName.size() > 0
       && d.phone.matches('[+]?[0-9]{9,15}') && d.age is int && d.age >= 5 && d.age <= 120
       && (d.get('preferredCourseId','') != ''
-       ? shortString(d.preferredCourseId,1500) && get(/databases/$(database)/documents/courses/$(d.preferredCourseId)).data.published == true && get(/databases/$(database)/documents/courses/$(d.preferredCourseId)).data.get('active',true) == true
+       ? shortString(d.preferredCourseId,1500) && get(/databases/$(database)/documents/courses/$(d.preferredCourseId)).data.get('active',false) == true
        : shortString(d.preferredBatch,200) && d.preferredBatch.size() > 0 && validBatch(d))
       && shortString(d.registeredAt,40) && d.registeredAt.size() > 0));
    }
@@ -133,7 +133,7 @@ service cloud.firestore {
   match /studentLinks/{id} { allow get: if teacher() || (verified() && request.auth.uid == id); allow list, write: if teacher(); }
   match /students/{id} { allow read: if teacher() || ownStudent(id); allow write: if teacher(); }
   match /teacherNotes/{id} { allow read, write: if teacher(); }
-  match /courses/{id} { allow read: if teacher() || resource.data.published == true; allow get: if activeStudent() && exists(courseGrant(id)) && get(courseGrant(id)).data.active == true; allow write: if teacher(); }
+  match /courses/{id} { allow read: if teacher() || resource.data.get('active',false) == true; allow get: if activeStudent() && exists(courseGrant(id)) && get(courseGrant(id)).data.active == true; allow write: if teacher(); }
   match /batches/{id} { allow read: if teacher() || resource.data.active == true; allow write: if teacher(); }
   match /enrollments/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
   match /courseAccess/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
