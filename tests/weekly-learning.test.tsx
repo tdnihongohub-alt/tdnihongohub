@@ -8,11 +8,26 @@ import { AppContext } from '../src/store';
 import { WeeklyClass } from '../src/WeeklyClass';
 import { LessonMedia } from '../src/LessonMedia';
 import { ModuleCards } from '../src/TeachingModules';
+import { canOpenModule, courseEnrollmentRow } from '../src/course-enrollment';
 import { moduleLessons, noticeRead, noticeVersion, studentNotices, teachingModules, weekGroups } from '../src/weekly-learning';
 import { fieldsFor } from '../src/ui';
 function fixture(){const data=emptyData();data.courses=[{id:'al',title:'A/L Japanese',category:'A/L',access:'paid',published:true,active:true}];data.students=[{id:'s',active:true}];data.batches=[{id:'a',name:'2027 A/L Theory',courseId:'al',active:true},{id:'b',name:'2028 A/L Theory',courseId:'al',active:true},{id:'c',name:'Private batch',courseId:'al',active:true}];data.enrollments=[{id:'s_a',studentId:'s',batchId:'a',courseId:'al',status:'active'},{id:'s_b',studentId:'s',batchId:'b',courseId:'al',status:'active'}];data.courseAccess=[{id:'s_al',studentId:'s',courseId:'al',active:true}];data.lessons=[{id:'l1',title:'Particles',module:'Grammar',courseId:'al',batchId:'a',weekNumber:1,notes:'Your lesson notes',recordingUrl:'',published:true,tutes:[{id:'t',title:'Grammar tute',url:'https://example.com/tute.pdf'}]},{id:'hidden',title:'Other batch secret',courseId:'al',batchId:'c',weekNumber:1,published:true}];data.announcements=[{id:'notice',courseId:'al',batchId:'a',title:'Class notice',body:'Please bring your worksheet.'}];data.sessions=[{id:'session',batchId:'a',courseId:'al',date:'2099-01-01',time:'18:00',duration:90,status:'scheduled'}];return data;}
 function render(page:React.ReactNode,teacher=false,path='/student/course/al?batch=a',prepare?:(data:ReturnType<typeof fixture>)=>void){const data=fixture();prepare?.(data);const context={data,identity:{uid:'u',teacher,verified:true},studentId:'s',batch:async()=>{},save:async()=>{},notify:()=>{}} as any;return renderToStaticMarkup(<AppContext.Provider value={context}><MemoryRouter initialEntries={[path]}><Routes><Route path="*" element={page}/><Route path="/student/course/:id" element={page}/><Route path="/teacher/modules/:id" element={page}/></Routes></MemoryRouter></AppContext.Provider>);}
 describe('weekly class folders',()=>{
+ it('marks paid modules and lets a teacher grant the course without student acceptance',()=>{
+  const teacherCards=render(<ModuleCards teacher courseId="al"/>,true);
+  expect(teacherCards).toContain('Paid module · teacher assigned');
+  expect(teacherCards).toContain('Assign student to course');
+  const studentCards=render(<ModuleCards courseId="al"/>);
+  expect(studentCards).toContain('Paid module · teacher assigned');
+  expect(studentCards).not.toContain('Assign student to course');
+  const data=fixture();
+  data.courseAccess=[];
+  data.enrollments=[];
+  expect(canOpenModule(data,'s',data.batches[0])).toBe(false);
+  data.courseAccess=[courseEnrollmentRow(data,'s','al')];
+  expect(data.batches.every(module=>canOpenModule(data,'s',module))).toBe(true);
+ });
  it('shows every teacher module and only a student’s own active class folders',()=>{const data=fixture();expect(teachingModules(data,'s','u').map(m=>m.title)).toEqual(['2027 A/L Theory','2028 A/L Theory']);expect(teachingModules(data,'s','u',true)).toHaveLength(3);const courses=render(<ModuleCards/>);expect(courses).toContain('A/L Japanese');expect(courses).not.toContain('2027 A/L Theory');const html=render(<ModuleCards courseId="al"/>);expect(html).toContain('2027 A/L Theory');expect(html).not.toContain('2028 A/L Theory');expect(html).not.toContain('Private batch');});
  it('hides inactive teacher course cards and modules while colouring visible cards',()=>{
   const courses=render(<ModuleCards teacher/>,true,undefined,data=>{
