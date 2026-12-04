@@ -1,0 +1,6 @@
+.teacher-workspace .teacher-sidebar-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;white-space:nowrap}
+@media(min-width:721px){
+ .teacher-workspace.sidebar-collapsed .sidebar{display:none}
+ .teacher-workspace.sidebar-collapsed .workspace-main{margin-left:0}
+}
+@media(max-width:720px){.teacher-workspace .teacher-sidebar-toggle{display:none}}
