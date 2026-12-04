@@ -39,7 +39,7 @@ export function studentPolicyPlan(data:Data,now=Date.now()):RecordChange[]{
  const eligible=(e:Row)=>data.students.some(s=>s.id===e.studentId&&s.active&&!s.deleted)&&data.batches.some(b=>b.id===e.batchId&&b.active!==false)&&data.courses.some(c=>c.id===e.courseId&&c.active!==false);
  if(policy.paymentEnabled)for(const enrollment of nextEnrollments){
   if(!eligible(enrollment)||!['active','suspended'].includes(enrollment.status)||enrollment.status==='suspended'&&!enrollment.autoPaymentSuspended)continue;
-  if(!data.courses.some(c=>c.id===enrollment.courseId&&c.access==='paid'))continue;
+  if(!data.batches.some(b=>b.id===enrollment.batchId&&(b.access==='paid'||Number(b.monthlyFee||0)>0)))continue;
   const exempt=validPolicyDate(enrollment.paymentExemptUntil)&&enrollment.paymentExemptUntil>=date;
   let shouldSuspend=false;
   for(const fee of data.feeMonths.filter(f=>f.studentId===enrollment.studentId&&f.batchId===enrollment.batchId)){
@@ -86,7 +86,7 @@ export function studentPolicyPlan(data:Data,now=Date.now()):RecordChange[]{
   if(existing?.allModules){
    if(paymentHold&&existing.active)upsert('courseAccess',{...existing,active:false,autoPaymentBlocked:true});
    else if(!paymentHold&&existing.autoPaymentBlocked)upsert('courseAccess',{...existing,active:true,autoPaymentBlocked:false});
-  }else if(!active)upsert('courseAccess',{...existing,id,studentId:changed.studentId,courseId:changed.courseId,active:false,autoPaymentBlocked:!!existing?.active||!!existing?.autoPaymentBlocked});
+  }else if(!active&&existing?.membership!==true)upsert('courseAccess',{...existing,id,studentId:changed.studentId,courseId:changed.courseId,active:false,autoPaymentBlocked:!!existing?.active||!!existing?.autoPaymentBlocked});
   else if(existing?.autoPaymentBlocked)upsert('courseAccess',{...existing,active:true,autoPaymentBlocked:false});
  }
  return withBatchAccess(data,changes);

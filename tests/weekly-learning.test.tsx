@@ -11,24 +11,24 @@ import { ModuleCards } from '../src/TeachingModules';
 import { canOpenModule, courseEnrollmentRow } from '../src/course-enrollment';
 import { moduleLessons, noticeRead, noticeVersion, studentNotices, teachingModules, weekGroups } from '../src/weekly-learning';
 import { fieldsFor } from '../src/ui';
-function fixture(){const data=emptyData();data.courses=[{id:'al',title:'A/L Japanese',category:'A/L',access:'paid',published:true,active:true}];data.students=[{id:'s',active:true}];data.batches=[{id:'a',name:'2027 A/L Theory',courseId:'al',active:true},{id:'b',name:'2028 A/L Theory',courseId:'al',active:true},{id:'c',name:'Private batch',courseId:'al',active:true}];data.enrollments=[{id:'s_a',studentId:'s',batchId:'a',courseId:'al',status:'active'},{id:'s_b',studentId:'s',batchId:'b',courseId:'al',status:'active'}];data.courseAccess=[{id:'s_al',studentId:'s',courseId:'al',active:true}];data.lessons=[{id:'l1',title:'Particles',module:'Grammar',courseId:'al',batchId:'a',weekNumber:1,notes:'Your lesson notes',recordingUrl:'',published:true,tutes:[{id:'t',title:'Grammar tute',url:'https://example.com/tute.pdf'}]},{id:'hidden',title:'Other batch secret',courseId:'al',batchId:'c',weekNumber:1,published:true}];data.announcements=[{id:'notice',courseId:'al',batchId:'a',title:'Class notice',body:'Please bring your worksheet.'}];data.sessions=[{id:'session',batchId:'a',courseId:'al',date:'2099-01-01',time:'18:00',duration:90,status:'scheduled'}];return data;}
+function fixture(){const data=emptyData();data.courses=[{id:'al',title:'A/L Japanese',category:'A/L',access:'paid',published:true,active:true}];data.students=[{id:'s',active:true}];data.batches=[{id:'a',name:'2027 A/L Theory',courseId:'al',access:'paid',active:true},{id:'b',name:'2028 A/L Theory',courseId:'al',access:'paid',active:true},{id:'c',name:'Private batch',courseId:'al',access:'paid',active:true}];data.enrollments=[{id:'s_a',studentId:'s',batchId:'a',courseId:'al',status:'active'},{id:'s_b',studentId:'s',batchId:'b',courseId:'al',status:'active'}];data.courseAccess=[{id:'s_al',studentId:'s',courseId:'al',active:true}];data.lessons=[{id:'l1',title:'Particles',module:'Grammar',courseId:'al',batchId:'a',weekNumber:1,notes:'Your lesson notes',recordingUrl:'',published:true,tutes:[{id:'t',title:'Grammar tute',url:'https://example.com/tute.pdf'}]},{id:'hidden',title:'Other batch secret',courseId:'al',batchId:'c',weekNumber:1,published:true}];data.announcements=[{id:'notice',courseId:'al',batchId:'a',title:'Class notice',body:'Please bring your worksheet.'}];data.sessions=[{id:'session',batchId:'a',courseId:'al',date:'2099-01-01',time:'18:00',duration:90,status:'scheduled'}];return data;}
 function render(page:React.ReactNode,teacher=false,path='/student/course/al?batch=a',prepare?:(data:ReturnType<typeof fixture>)=>void){const data=fixture();prepare?.(data);const context={data,identity:{uid:'u',teacher,verified:true},studentId:'s',batch:async()=>{},save:async()=>{},notify:()=>{}} as any;return renderToStaticMarkup(<AppContext.Provider value={context}><MemoryRouter initialEntries={[path]}><Routes><Route path="*" element={page}/><Route path="/student/course/:id" element={page}/><Route path="/teacher/modules/:id" element={page}/></Routes></MemoryRouter></AppContext.Provider>);}
 describe('weekly class folders',()=>{
- it('marks paid modules and lets a teacher grant the course without student acceptance',()=>{
+ it('marks paid modules and keeps them locked after a free course membership',()=>{
   const teacherCards=render(<ModuleCards teacher courseId="al"/>,true);
   expect(teacherCards).toContain('Paid module · teacher assigned');
-  expect(teacherCards).toContain('Assign student to course');
+  expect(teacherCards).toContain('Assign student to module');
   const studentCards=render(<ModuleCards courseId="al"/>);
   expect(studentCards).toContain('Paid module · teacher assigned');
-  expect(studentCards).not.toContain('Assign student to course');
+  expect(studentCards).not.toContain('Assign student to module');
   const data=fixture();
   data.courseAccess=[];
   data.enrollments=[];
   expect(canOpenModule(data,'s',data.batches[0])).toBe(false);
   data.courseAccess=[courseEnrollmentRow(data,'s','al')];
-  expect(data.batches.every(module=>canOpenModule(data,'s',module))).toBe(true);
+  expect(data.batches.every(module=>canOpenModule(data,'s',module))).toBe(false);
  });
- it('shows every teacher module and only a student’s own active class folders',()=>{const data=fixture();expect(teachingModules(data,'s','u').map(m=>m.title)).toEqual(['2027 A/L Theory','2028 A/L Theory']);expect(teachingModules(data,'s','u',true)).toHaveLength(3);const courses=render(<ModuleCards/>);expect(courses).toContain('A/L Japanese');expect(courses).not.toContain('2027 A/L Theory');const html=render(<ModuleCards courseId="al"/>);expect(html).toContain('2027 A/L Theory');expect(html).not.toContain('2028 A/L Theory');expect(html).not.toContain('Private batch');});
+ it('shows owned modules and previews other paid options without lesson content',()=>{const data=fixture();expect(teachingModules(data,'s','u').map(m=>m.title)).toEqual(['2027 A/L Theory','2028 A/L Theory']);expect(teachingModules(data,'s','u',true)).toHaveLength(3);const courses=render(<ModuleCards/>);expect(courses).toContain('A/L Japanese');expect(courses).not.toContain('2027 A/L Theory');const html=render(<ModuleCards courseId="al"/>);expect(html).toContain('2027 A/L Theory');expect(html).toContain('2028 A/L Theory');expect(html).toContain('Private batch');expect(html).toContain('View paid option');expect(html).not.toContain('Other batch secret');});
  it('hides inactive teacher course cards and modules while colouring visible cards',()=>{
   const courses=render(<ModuleCards teacher/>,true,undefined,data=>{
    data.courses.push({id:'inactive',title:'Retired course',category:'N4',access:'paid',published:true,active:false});
@@ -48,15 +48,15 @@ describe('weekly class folders',()=>{
  it('opens all active modules with a single course enrolment and closes them when paused',()=>{
   const approve=(data:ReturnType<typeof fixture>)=>{data.enrollments=[];data.courseAccess[0].allModules=true;};
   const granted=render(<WeeklyClass/>,false,'/student/course/al',approve);
-  expect(granted).not.toContain('Private batch');
+  expect(granted).toContain('Private batch');
   const paused=render(<WeeklyClass/>,false,'/student/course/al?batch=c',data=>{approve(data);data.courseAccess[0].active=false;});
-  expect(paused).toContain('needs teacher approval');
+  expect(paused).toContain('PAID MODULE · TEACHER ASSIGNED');
  });
- it('approves one course grant without creating module enrollments or monthly fee records',()=>{
+ it('approves free course membership without creating paid module enrollments or fees',()=>{
   const data=fixture();
   data.users=[{id:'new',displayName:'New Student',phone:'0771234567',registrationCompleted:true,preferredCourseId:'al'}];
   const plan=registrationApproval(data,'new','__new__','al',true);
-  expect(plan.find(c=>c.table==='courseAccess')?.row).toMatchObject({studentId:'STU-new',courseId:'al',active:true,allModules:true});
+  expect(plan.find(c=>c.table==='courseAccess')?.row).toMatchObject({studentId:'STU-new',courseId:'al',active:true,allModules:false,membership:true});
   expect(plan.some(c=>['enrollments','feeMonths','payments'].includes(c.table))).toBe(false);
  });
  it('keeps legacy lessons separate from explicitly numbered weeks without changing records',()=>{const lessons=[{id:'new',title:'Third',weekNumber:3},{id:'old-a',title:'First'},{id:'old-b',title:'Second'}];const before=structuredClone(lessons);const groups=weekGroups(lessons);expect(groups.map(g=>[g.number,g.lessons[0].id])).toEqual([[1,'old-a'],[2,'old-b'],[3,'new']]);expect(lessons).toEqual(before);});
@@ -70,8 +70,8 @@ describe('weekly class folders',()=>{
  });
  it('groups multiple recordings into a week and includes shared materials without another batch',()=>{const data=fixture();data.lessons.push({...data.lessons[0],id:'l2'},{id:'shared',courseId:'al',batchId:'',title:'Shared',published:true});const lessons=moduleLessons(data,'al','a','s');expect(lessons.map(l=>l.id)).not.toContain('hidden');expect(lessons.map(l=>l.id)).toContain('shared');expect(weekGroups(lessons)[0].lessons).toHaveLength(2);});
  it('renders weekly resources, notifications and a personal progress tick',()=>{const html=render(<WeeklyClass/>);for(const label of ['2027 A/L Theory','Weekly lessons','Assignments &amp; homework','Quizzes','Tutes','Lesson recordings','Announcements','Class schedule','Grammar tute','Complete all tasks in Week'])expect(html).toContain(label);expect(html).toContain('aria-label="Learning progress"');expect(html).not.toContain('Other batch secret');expect(html).not.toContain('One lesson at a time');});
- it('protects a guessed batch URL and preserves previously saved completion',()=>{expect(render(<WeeklyClass/>,false,'/student/course/al?batch=c')).toContain('This class needs teacher approval');const html=render(<WeeklyClass/>,false,undefined,data=>{data.progress=[{id:'u_l1',uid:'u',lessonId:'l1',courseId:'al',complete:true}];});expect(html).toContain('value="2" max="2"');expect(html).toContain('checked=""');});
- it('keeps existing lesson links inside the correct enrolled batch',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?lesson=second-batch',data=>{data.lessons.push({id:'second-batch',title:'Reading practice',courseId:'al',batchId:'b',weekNumber:2,published:true,notes:'Read the passage'});});expect(html).toContain('2028 A/L Theory</h1>');expect(html).toContain('Week 2: Reading practice');expect(html).not.toContain('Week 1: Particles');expect(render(<WeeklyClass/>,false,'/student/course/al?lesson=hidden')).toContain('This class needs teacher approval');});
+ it('protects a guessed batch URL and preserves previously saved completion',()=>{const locked=render(<WeeklyClass/>,false,'/student/course/al?batch=c');expect(locked).toContain('PAID MODULE · TEACHER ASSIGNED');expect(locked).not.toContain('Other batch secret');const html=render(<WeeklyClass/>,false,undefined,data=>{data.progress=[{id:'u_l1',uid:'u',lessonId:'l1',courseId:'al',complete:true}];});expect(html).toContain('value="2" max="2"');expect(html).toContain('checked=""');});
+ it('keeps existing lesson links inside the correct enrolled batch',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?lesson=second-batch',data=>{data.lessons.push({id:'second-batch',title:'Reading practice',courseId:'al',batchId:'b',weekNumber:2,published:true,notes:'Read the passage'});});expect(html).toContain('2028 A/L Theory</h1>');expect(html).toContain('Week 2: Reading practice');expect(html).not.toContain('Week 1: Particles');const locked=render(<WeeklyClass/>,false,'/student/course/al?lesson=hidden');expect(locked).toContain('PAID MODULE · TEACHER ASSIGNED');expect(locked).not.toContain('Other batch secret');});
  it('provides teacher week tools and class-scoped scheduling',()=>{const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a&tab=schedule');expect(html).toContain('Add week');expect(html).toContain('/teacher/schedule?new=1&amp;batch=a');expect(html).not.toContain('I have completed Week');});
  it('shows bulk lesson selection only to teachers',()=>{const teacher=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a');expect(teacher).toContain('Select lesson: Particles');expect(teacher).toContain('Copy selected');expect(teacher).toContain('Transfer drafts');expect(teacher).toContain('Delete selected');expect(render(<WeeklyClass/>)).not.toContain('Delete selected');});
  it('marks published categories and lets students see a published category awaiting materials',()=>{

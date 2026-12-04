@@ -1,5 +1,5 @@
 import { redoDraft } from './redo-submission';
-import { canOpenModule } from './course-enrollment';
+import { accessAfterModuleEnrollment, canOpenModule } from './course-enrollment';
 import { limitedPolicyPlan,policyPatch,policySourceTables,studentPolicyPlan } from './student-access-policy';
 import { affectsBatchAccess,withBatchAccess } from './batch-access';
 import type { RecordChange } from './batch-access';
@@ -281,9 +281,8 @@ export async function approveClaim(id:string,teacherUid:string){if(!db)throw Err
  const at=new Date().toISOString();tx.update(ref,{status:'confirmed',reviewedAt:at,reviewedBy:teacherUid});
  tx.set(doc(db!,'audit',uid()),{action:'payment_confirmed',recordId:id,actor:teacherUid,at});tx.set(doc(db!,'settings','learningRevision'),learningRevision());
  });}
-export async function setEnrollment(row:Row,allEnrollments:Row[]){
- const otherActive=allEnrollments.some(e=>e.id!==row.id&&e.studentId===row.studentId&&e.courseId===row.courseId&&e.status==='active');
- await batchSave([{table:'enrollments',row},{table:'courseAccess',row:{id:key(row.studentId,row.courseId),studentId:row.studentId,courseId:row.courseId,active:row.status==='active'||otherActive}}]);
+export async function setEnrollment(row:Row,allEnrollments:Row[],previousAccess?:Row){
+ await batchSave([{table:'enrollments',row},{table:'courseAccess',row:accessAfterModuleEnrollment(previousAccess,row,allEnrollments)}]);
 }
 
 export async function acceptRegistration(accountId:string,studentId:string,batchId:string,wholeCourse=false) {

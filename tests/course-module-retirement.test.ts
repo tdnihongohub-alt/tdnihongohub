@@ -12,6 +12,7 @@ describe('course and module removal',()=>{
   data.payments=[{id:'payment',studentId:'s',batchId:'old-module',courseId:'old',amount:5000}];
   const plan=courseModuleRetirement(data,'courses',data.courses[0],'new');
   expect(plan.find(c=>c.table==='courseAccess'&&c.row.id==='s_new')?.row.active).toBe(true);
+  expect(plan.find(c=>c.table==='courseAccess'&&c.row.id==='s_new')?.row.allModules).toBe(false);
   expect(plan.find(c=>c.table==='courseAccess'&&c.row.id==='s_old')?.row.active).toBe(false);
   expect(plan.find(c=>c.table==='batches')?.row.deleted).toBe(true);
   expect(plan.at(-1)?.row.deleted).toBe(true);
@@ -39,6 +40,7 @@ describe('course and module removal',()=>{
   data.attendance=[{id:'attended',studentId:'s',batchId:'old-module',date:'2026-11-01',status:'Present'}];
   const plan=courseModuleRetirement(data,'batches',data.batches[0],'new-module');
   expect(plan.find(c=>c.table==='courseAccess'&&c.row.courseId==='new-course')?.row.active).toBe(true);
+  expect(plan.find(c=>c.table==='courseAccess'&&c.row.courseId==='new-course')?.row.allModules).toBe(false);
   expect(plan.find(c=>c.table==='enrollments'&&c.row.batchId==='new-module')?.row.status).toBe('active');
   expect(plan.find(c=>c.table==='courseAccess'&&c.row.courseId==='old-course')?.row.active).toBe(false);
   expect(plan.some(c=>c.table==='payments'||c.table==='attendance')).toBe(false);

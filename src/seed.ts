@@ -6,16 +6,15 @@ export function initialData(demo=false):Data {
  d.settings=[structuredClone(brandDefaults)];
  d.lessons=structuredClone(publicLessons);
  d.courses=[
- {id:'n5',title:'Japanese N5',category:'N5',description:'Build your foundation in Japanese, from hiragana and katakana to everyday vocabulary and grammar.',outcomes:'Read hiragana and katakana\nUnderstand everyday expressions\nBuild core grammar and vocabulary',access:'paid',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
- {id:'n4',title:'Japanese N4',category:'N4',description:'Take the next step with Japanese grammar, reading and listening practice.',outcomes:'Extend your grammar knowledge\nPractise reading longer passages\nDevelop listening comprehension',access:'paid',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
- {id:'al',title:'A/L Japanese',category:'A/L',description:'Structured Japanese language lessons and practice for A/L students.',outcomes:'Develop reading and writing\nPractise language skills\nWork through guided assignments',access:'paid',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
+ {id:'n5',title:'Japanese N5',category:'N5',description:'Build your foundation in Japanese, from hiragana and katakana to everyday vocabulary and grammar.',outcomes:'Read hiragana and katakana\nUnderstand everyday expressions\nBuild core grammar and vocabulary',access:'free',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
+ {id:'n4',title:'Japanese N4',category:'N4',description:'Take the next step with Japanese grammar, reading and listening practice.',outcomes:'Extend your grammar knowledge\nPractise reading longer passages\nDevelop listening comprehension',access:'free',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
+ {id:'al',title:'A/L Japanese',category:'A/L',description:'Structured Japanese language lessons and practice for A/L students.',outcomes:'Develop reading and writing\nPractise language skills\nWork through guided assignments',access:'free',monthlyFee:0,published:true,active:true,format:'Live Zoom classes + recordings'},
  {id:'free',title:'Start your Japanese journey',category:'N5',description:'Learn with public lessons in Sinhala and Japanese: grammar, kanji, conversation, culture and exam practice.',outcomes:'Discover the language\nBuild a learning habit',access:'free',monthlyFee:0,published:true,active:true,format:'Free YouTube lessons'}];
  if(!demo)return d;
- d.courses.forEach(c=>{if(c.access==='paid')c.monthlyFee=2500;});
  d.users=[{id:'demo-student',displayName:'Demo Student',email:'student@example.test',phone:'0770000000'}];
  d.students=[{id:'STU-DEMO',fullName:'Demo Student',phone:'0770000000',email:'student@example.test',registeredOn:today(),active:true}];
  d.studentLinks=[{id:'demo-student',studentId:'STU-DEMO'}];
- d.batches=[{id:'BAT-DEMO',courseId:'n5',name:'N5 · Weekend group',capacity:25,monthlyFee:2500,startDate:today(),endDate:'',active:true}];
+ d.batches=[{id:'BAT-DEMO',courseId:'n5',name:'N5 · Weekend group',access:'paid',capacity:25,monthlyFee:2500,startDate:today(),endDate:'',active:true}];
  d.enrollments=[{id:'STU-DEMO_BAT-DEMO',studentId:'STU-DEMO',batchId:'BAT-DEMO',courseId:'n5',status:'active',joinedOn:today()}];
  d.courseAccess=[{id:'STU-DEMO_n5',studentId:'STU-DEMO',courseId:'n5',active:true}];
  d.lessons=[{id:'LES-DEMO',courseId:'n5',title:'First steps: greetings',module:'01 · Getting started',notes:'こんにちは。Introduce yourself and practise a few everyday greetings.\n\nThis is sample lesson content for the preview.',recordingUrl:'',resourceUrl:'',published:true,visibility:'members'},...d.lessons];

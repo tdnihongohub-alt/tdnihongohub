@@ -5,7 +5,7 @@ function database(){
  const docs=new Map<string,any>(),commits:any[]=[],queries:string[]=[];
  function put(table:string,id:string,values:Record<string,any>){const name=base+'/'+table+'/'+id;docs.set(name,{name,fields:Object.fromEntries(Object.entries(values).map(([k,v])=>[k,encode(v)])),updateTime:'2026-11-09T00:00:00.000001Z'});}
  put('settings','learningRevision',{revision:'before'});put('settings','studentAccessPolicy',{enabled:true,paymentEnabled:true,attendanceEnabled:true,graceDays:7,absenceWeeks:2});
- put('students','s',{active:true});put('courses','al',{access:'paid',active:true});put('batches','b',{courseId:'al',active:true});
+ put('students','s',{active:true});put('courses','al',{access:'free',active:true});put('batches','b',{courseId:'al',access:'paid',active:true});
  put('enrollments','s_b',{studentId:'s',batchId:'b',courseId:'al',status:'active',custom:'preserve'});put('courseAccess','s_al',{studentId:'s',courseId:'al',active:true});put('studentLinks','u',{studentId:'s',activeBatchIds:['b'],custom:'preserve'});
  put('feeMonths','s_b_2026-11',{studentId:'s',batchId:'b',month:'2026-11',dueDate:'2026-11-01',amount:4000});
  put('studentAlerts','fee-s_b_2026-11',{kind:'payment',audience:'student',studentId:'s',batchId:'b',courseId:'al',feeId:'s_b_2026-11',month:'2026-11',state:'warning',remaining:4000,warnedOn:'2026-11-02',suspendOn:'2026-11-09',createdAt:'2026-11-02T00:00:00Z',teacherHidden:false,history:[{state:'warning',at:'2026-11-02T00:00:00Z'}]});

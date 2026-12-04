@@ -2,12 +2,12 @@ import { DuplicateTopic,PublishTopic } from './DuplicateTopic';
 import { CopyQuizLink } from './CopyQuizLink';
 import { useEffect,useState } from 'react';
 import { Link,useParams,useSearchParams } from 'react-router-dom';
-import { BookOpen,CalendarDays,ClipboardCheck,Clock3,FileText,Play,Plus,Video } from 'lucide-react';
+import { BookOpen,CalendarDays,ClipboardCheck,Clock3,FileText,LockKeyhole,Play,Plus,Video } from 'lucide-react';
 import { useApp } from './store';
 import { Badge,Editor,Empty,Modal,OutLink } from './ui';
 import { key,percent,readable,studentName,today,uid } from './domain';
 import type { Row } from './domain';
-import { canOpenModule } from './course-enrollment';
+import { canOpenModule, paidModule } from './course-enrollment';
 import { openFreeCourse } from './free-squads';
 import { assignmentSection,cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
@@ -77,6 +77,8 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   if(unread.length)readUpdates(unread.map(row=>noticeReceipt(identity.uid,kind,row,id)));
  },[teacher,allowed,identity?.uid,tab,data.contentReads,data.sessions,data.announcements]);
  useEffect(()=>{const lesson=lessons.find(l=>l.id===params.get('lesson'));if(lesson?.recordingUrl)setWatching(lesson);},[params.get('lesson')]);
+ if(!teacher&&course?.published&&delivery?.active&&!allowed&&paidModule(data,delivery))return <div className="module-locked-preview"><LockKeyhole size={30}/><span className="eyebrow">PAID MODULE · TEACHER ASSIGNED</span><h1>{delivery.name}</h1><p>This module’s lessons, recordings and quizzes are available after your teacher assigns you. You can still explore the free modules in {course.title}.</p><div className="actions"><Link className="button primary" to={`/student/course/${id}`}>Browse free modules</Link><Link className="button" to={`/courses/${id}`}>About this course</Link></div></div>;
+ if(!teacher&&course?.published&&delivery?.active&&!allowed&&openFreeCourse(course))return <div className="module-locked-preview"><BookOpen size={30}/><span className="eyebrow">FREE COURSE</span><h1>{delivery.name}</h1><p>Follow {course.title} to open this free module and keep it in your student space.</p><div className="actions"><Link className="button primary" to={`/courses/${id}`}>Follow free course</Link><Link className="button" to={`/student/course/${id}`}>Browse modules</Link></div></div>;
  if(!course||!allowed||batchId&&!delivery)return <Empty title="This class needs teacher approval">{!teacher&&params.get('lesson')&&<p><Link className="text-link" to={`/share/lesson/${encodeURIComponent(params.get('lesson')!)}`}>Open the shared lesson without enrolling →</Link></p>}<Link to={teacher?'/teacher/modules':'/student/classes'}>Back to courses</Link></Empty>;
  if(!batchId&&!params.has('shared')&&data.batches.some(b=>b.courseId===id))return <><Link className="text-link" to={teacher?'/teacher/modules':'/student/classes'}>Back to courses</Link><header className="weekly-module-banner"><h1>{course.title}</h1><p>Choose a module to open its lessons and activities.</p><Link className="button primary" to={timetable}>Course timetable</Link><Link className="button" to="?shared=1">Shared course materials</Link></header><ModuleCards teacher={teacher} courseId={id}/></>;
  function createWork(lessonId='',kind='assignment'){setNewLesson(lessonId);setNewKind(kind);setWorkEdit(undefined);}

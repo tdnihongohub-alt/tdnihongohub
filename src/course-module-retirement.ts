@@ -25,7 +25,7 @@ export function courseModuleRetirement(data:Data,table:'courses'|'batches',sourc
    const previous=data.courseAccess.find(a=>a.studentId===studentId&&a.courseId===targetCourseId);
    const sourceGrant=data.courseAccess.find(a=>a.studentId===studentId&&a.courseId===(table==='courses'?source.id:source.courseId));
    const sourceActive=sourceGrant?.active===true||data.enrollments.some(e=>e.studentId===studentId&&e.status==='active'&&(table==='courses'?e.courseId===source.id:e.batchId===source.id));
-   put('courseAccess',{...previous,id:key(studentId,targetCourseId),studentId,courseId:targetCourseId,allModules:true,active:!previous?.autoPaymentBlocked&&sourceActive,autoPaymentBlocked:!!previous?.autoPaymentBlocked});
+   put('courseAccess',{...previous,id:key(studentId,targetCourseId),studentId,courseId:targetCourseId,allModules:previous?.allModules===true,membership:true,active:!previous?.autoPaymentBlocked&&sourceActive,autoPaymentBlocked:!!previous?.autoPaymentBlocked});
   }
  }
  for(const enrolment of data.enrollments.filter(e=>e.status==='active'&&(table==='courses'?e.courseId===source.id:e.batchId===source.id))){

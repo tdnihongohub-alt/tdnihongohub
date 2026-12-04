@@ -16,9 +16,16 @@ service cloud.firestore {
   function wholeCourseAllowed(id) { return allModules(id) && get(courseGrant(id)).data.active == true; }
   function batchAllowed(id) {
    let module = get(/databases/$(database)/documents/batches/$(id)).data;
-   return activeStudent() && (allModules(module.courseId)
-    ? module.active == true && wholeCourseAllowed(module.courseId)
-    : get(/databases/$(database)/documents/enrollments/$(studentId() + '_' + id)).data.status == 'active');
+   let course = get(/databases/$(database)/documents/courses/$(module.courseId)).data;
+   let enrollment = /databases/$(database)/documents/enrollments/$(studentId() + '_' + id);
+   let assigned = exists(enrollment) && get(enrollment).data.status == 'active';
+   let courseGrantPath = /databases/$(database)/documents/courseAccess/$(studentId() + '_' + module.courseId);
+   let courseMember = exists(courseGrantPath) && get(courseGrantPath).data.active == true;
+   let freeFollower = course.access == 'free' && course.published == true && course.get('approvalRequired',false) == false && exists(/databases/$(database)/documents/savedCourses/$(request.auth.uid + '_' + module.courseId));
+   let paid = module.get('access','') == 'paid' || module.get('monthlyFee',0) > 0;
+   return activeStudent() && module.active == true &&
+    (paid ? (wholeCourseAllowed(module.courseId) || assigned)
+     : (courseMember || freeFollower || assigned));
   }
   function shortString(value,max) { return value is string && value.size() <= max; }
   function link(value) { return value == '' || (value is string && value.size() <= 2000 && value.matches('https?://.*')); }
