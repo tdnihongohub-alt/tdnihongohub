@@ -1,3 +1,4 @@
+import { ExamCountdowns } from './ExamCountdown';
 import { LessonNote } from './LessonNote';
 import { useSeason } from './SeasonTheme';
 import { seasons } from './season-theme';
@@ -42,6 +43,7 @@ export function Home(){
   <CulturalHero/>
  </div><div className="hero-3d-controls"><span>{season==='general'?'桜の風 · A LITTLE WIND, A LITTLE WONDER':`${seasonInfo.jp} / ${seasonInfo.name.toUpperCase()} IN JAPAN`}</span><button type="button" aria-pressed={petalsPaused} onClick={()=>setPetalsPaused(!petalsPaused)}>{petalsPaused?`Let ${seasonInfo.motion} drift`:`Pause ${seasonInfo.motion}`}<span aria-hidden="true">{petalsPaused?"▷":"Ⅱ"}</span></button></div></section>
  <div className="public-restyle home-restyle"><section className="benefit-strip"><div className="container"><span><Video size={18}/>Learn live on Zoom</span><span><Play size={18}/>Revisit every recording</span><span><BookOpen size={18}/>Put it into practice</span><span><Globe2 size={18}/>Your pace. Your place.</span></div></section>
+ <div className="container home-exam-goals"><ExamCountdowns courses={data.courses.filter(c=>c.published&&c.active!==false&&!c.deleted)}/></div>
  <div className="container home-free-squads"><FreeSquads compact/></div><section className="section container courses-section"><div className="section-heading"><div><div className="eyebrow">01 / FIND YOUR STARTING POINT</div><h2>Different goals.<br/><span className="serif-accent">The same first step.</span></h2></div><div className="section-heading-aside"><p>A foundation. A next level. An exam goal.<br/>Find a class that moves you forward.</p><Link className="text-link" to="/courses">Explore all classes <ArrowUpRight size={17}/></Link></div></div><div className="course-grid">{data.courses.filter(c=>c.published&&c.active!==false&&!c.deleted&&!c.squadKey).slice(0,3).map(c=><CourseCard key={c.id} course={c}/>)}</div></section>
  <HomeFreeShelf/>
  <HomeCommunity/>

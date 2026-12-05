@@ -1,8 +1,9 @@
 import { useEffect,useState } from 'react';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, Sparkles } from 'lucide-react';
 import { readable,today } from './domain';
 import type { Row } from './domain';
 import { daysBetween,validDate } from './timetable-management';
+import './exam-countdown.css';
 
 export function ExamCountdowns({courses}:{courses:Row[]}){
  const [date,setDate]=useState(today);
@@ -10,14 +11,19 @@ export function ExamCountdowns({courses}:{courses:Row[]}){
   const timer=setInterval(()=>setDate(today()),60000);
   return()=>clearInterval(timer);
  },[]);
- const exams=courses.filter(course=>validDate(course.examDate||'')&&course.examDate>=date).sort((a,b)=>a.examDate.localeCompare(b.examDate));
+ const exams=courses.filter(course=>course.active!==false&&!course.deleted&&validDate(course.examDate||'')&&course.examDate>=date).sort((a,b)=>a.examDate.localeCompare(b.examDate));
  if(!exams.length)return null;
- return <div className="exam-countdowns">{exams.map(course=>{
+ return <section className="exam-goals" aria-label="Your exam countdowns"><div className="exam-goals-heading"><span><Sparkles size={16}/> A LITTLE CLOSER, EVERY DAY</span><p>Your next chapter starts with today.</p></div><div className="exam-countdowns">{exams.map((course,index)=>{
   const remaining=daysBetween(date,course.examDate);
-  return <section className="exam-countdown" aria-label={course.title+' exam countdown'} key={course.id}>
-   <div><span className="exam-countdown-label"><CalendarDays size={16}/> Exam countdown</span><h2>{course.title}</h2><p>{readable(course.examDate)} · {course.examQuote?.trim()||'One question today is one more thing you’ll know on exam day.'}</p></div>
-   <strong>{remaining===0?'Exam day':remaining===1?'1 day left':remaining+' days left'}</strong>
-  </section>;
- })}</div>;
+  return <article className={`exam-countdown exam-goal-tone-${index%3}`} aria-label={course.title+' exam countdown'} key={course.id}>
+   <span className="exam-goal-art" aria-hidden="true"><i/><b>夢</b><Sparkles size={23}/></span>
+   <span className="exam-countdown-label"><CalendarDays size={16}/> EXAM COUNTDOWN</span>
+   <h2>{course.title}</h2>
+   <div className="exam-goal-number" aria-label={remaining===0?'Exam day':remaining===1?'1 day left':remaining+' days left'}><strong>{remaining===0?'今日':remaining}</strong><span>{remaining===0?'Your exam day is here':remaining===1?'day to make it count':'days to make it count'}</span></div>
+   <time dateTime={course.examDate}>{readable(course.examDate)}</time>
+   <p>{course.examQuote?.trim()||'One question today is one more thing you’ll know on exam day.'}</p>
+   <span className="exam-goal-footer"><span lang="ja">一歩ずつ。</span> One step at a time.</span>
+  </article>;
+ })}</div></section>;
 }
 
