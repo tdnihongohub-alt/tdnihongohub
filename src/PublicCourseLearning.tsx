@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect,useState } from 'react';
 import { Link,useParams,useSearchParams } from 'react-router-dom';
 import { BookOpen,LockKeyhole } from 'lucide-react';
 import { useApp } from './store';
@@ -9,10 +9,15 @@ import { lessonFlashcardSets } from './flashcards';
 import { moduleColour } from './module-colour';
 import { availableNotes } from './learning-tasks';
 import { loginUrl } from './login-navigation';
+import { readFreeLearningScope } from './public-learning-scope';
 import './public-shared-learning.css';
 
 export function PublicCourseLearning(){
- const {id=''}=useParams(),[params,setParams]=useSearchParams();const {data,loading}=useApp();const [tab,setTab]=useState('lessons');
+ const {id=''}=useParams(),[params,setParams]=useSearchParams();const {data:base,loading,demo}=useApp();const [tab,setTab]=useState('lessons'),[scope,setScope]=useState<{lessons:typeof base.lessons;assignments:typeof base.assignments}>({lessons:[],assignments:[]});
+ const [scopeLoading,setScopeLoading]=useState(false);
+ const moduleId=params.get('module')||'';
+ useEffect(()=>{let active=true;setScope({lessons:[],assignments:[]});if(!demo){setScopeLoading(true);void readFreeLearningScope(base,id,moduleId).then(result=>{if(active)setScope(result);}).finally(()=>{if(active)setScopeLoading(false);});}return()=>{active=false;};},[id,moduleId,demo,base.courses,base.batches]);
+ const data={...base,lessons:[...new Map([...base.lessons,...scope.lessons].map(row=>[row.id,row])).values()],assignments:[...new Map([...base.assignments,...scope.assignments].map(row=>[row.id,row])).values()]};
  const course=data.courses.find(c=>c.id===id),module=data.batches.find(b=>b.courseId===id&&b.id===params.get('module'));
  const modules=data.batches.filter(b=>b.courseId===id&&b.active===true&&!b.deleted);
  const freeCourse=isPublicCourse(course),free=freeCourse&&(!module||isPublicModule(data,module));
@@ -28,6 +33,6 @@ export function PublicCourseLearning(){
  <div className="shared-brand-links"><label className="form-field">Module<select value={module?.id||''} onChange={e=>{setParams(e.target.value?{module:e.target.value}:{});setTab('lessons');}}><option value="">Shared course materials</option>{modules.map(m=><option key={m.id} value={m.id}>{isPublicModule(data,m)?'':'🔒 Paid · '}{m.name}</option>)}</select></label></div>
  {!module&&modules.length>0&&<div className="teaching-module-grid">{modules.map(m=><Link className="teaching-module-card" key={m.id} data-module-colour={moduleColour(m)} to={'?module='+encodeURIComponent(m.id)}><div className="module-cover"><span>{isPublicModule(data,m)?'FREE · OPEN ANYTIME':'PAID · TEACHER APPROVAL'}</span><h2>{!isPublicModule(data,m)&&<LockKeyhole size={20}/>} {m.name}</h2></div><div className="module-card-body"><strong>{isPublicModule(data,m)?'Explore module':'View paid option'}</strong></div></Link>)}</div>}
  {tabs.length>0&&<nav className="weekly-tabs" aria-label="Published learning sections">{tabs.map(([value,label])=><button type="button" key={String(value)} className={selected===value?'active':''} onClick={()=>setTab(String(value))}>{label}</button>)}</nav>}
- <div className="shared-learning-card pad">{selected==='quizzes'||selected==='assignments'?(selected==='quizzes'?quizzes:assignments).map(a=><article className="list-row" key={a.id}><BookOpen size={18}/><div><strong>{a.title}</strong><small>{a.formQuestions?.length||a.questionCount||0} questions · {a.timeLimitMinutes?`${a.timeLimitMinutes} minutes`:'Untimed'}</small></div><Link className="button small" to={'/share/quiz/'+encodeURIComponent(a.id)}>Open</Link></article>):selected==='flashcards'?lessons.flatMap(l=>lessonFlashcardSets(data,l).map(deck=><article className="list-row" key={deck.id}><strong>{deck.title}</strong><Link className="button small" to={'/share/flashcards/'+encodeURIComponent(deck.id)}>Practise cards</Link></article>)):rows.map(l=><article className="list-row" key={l.id}><BookOpen size={18}/><div><strong>{l.title}</strong><small>{l.weekTitle||l.module}</small></div><Link className="button small" to={'/share/lesson/'+encodeURIComponent(l.id)}>Open</Link></article>)}{!tabs.length&&<p>{loading?'Loading published materials…':'Your teacher has not published any materials here yet.'}</p>}</div>
+ <div className="shared-learning-card pad">{selected==='quizzes'||selected==='assignments'?(selected==='quizzes'?quizzes:assignments).map(a=><article className="list-row" key={a.id}><BookOpen size={18}/><div><strong>{a.title}</strong><small>{a.formQuestions?.length||a.questionCount||0} questions · {a.timeLimitMinutes?`${a.timeLimitMinutes} minutes`:'Untimed'}</small></div><Link className="button small" to={'/share/quiz/'+encodeURIComponent(a.id)}>Open</Link></article>):selected==='flashcards'?lessons.flatMap(l=>lessonFlashcardSets(data,l).map(deck=><article className="list-row" key={deck.id}><strong>{deck.title}</strong><Link className="button small" to={'/share/flashcards/'+encodeURIComponent(deck.id)}>Practise cards</Link></article>)):rows.map(l=><article className="list-row" key={l.id}><BookOpen size={18}/><div><strong>{l.title}</strong><small>{l.weekTitle||l.module}</small></div><Link className="button small" to={'/share/lesson/'+encodeURIComponent(l.id)}>Open</Link></article>)}{!tabs.length&&<p>{loading||scopeLoading?'Loading published materials…':'Your teacher has not published any materials here yet.'}</p>}</div>
  </> }</main></PublicLayout>;
 }

@@ -1,4 +1,5 @@
 import { isPublicLearning } from './public-learning-access';
+import { readFreeLearningScope } from './public-learning-scope';
 import { readPublicLearningRecord } from './public-learning-reader';
 import { LearningSoundToggle } from './LearningReward';
 import { NoteContent } from './ProtectedNotes';
@@ -58,11 +59,13 @@ function PublicWrittenActivity({activity}:{activity:Row}){return <div className=
 
 function PublicLesson({lesson,note}:{lesson:Row;note:Row|null}){
  const video=youtubeId(lesson.recordingUrl||''),{data,demo}=useApp(),[quiz,setQuiz]=useState<Row|null>(null);
+ const [related,setRelated]=useState<Row[]>([]);
+ useEffect(()=>{let active=true;setRelated([]);if(!demo)void readFreeLearningScope(data,lesson.courseId,lesson.batchId||'',true).then(result=>{if(active)setRelated(result.assignments);});return()=>{active=false;};},[lesson.id,demo,data.courses,data.batches]);
  useEffect(()=>{let active=true;setQuiz(null);if(!lesson.quizId)return;
   async function load(){try{let row:Row|null=null;if(demo)row=data.assignments.find(a=>a.id===lesson.quizId)||null;else {const result=await loadSharedCopy('quiz',lesson.quizId,async()=>readPublicLearningRecord('quiz',lesson.quizId));row=result.copy?.record||null;}if(active&&publicQuizReady(row))setQuiz(row);}catch{/* Draft or unreleased quiz is not shown. */}}
   void load();return()=>{active=false;};
  },[lesson.id,lesson.quizId,demo]);
- const linked=[...new Map([...data.assignments.filter(a=>a.courseId===lesson.courseId&&assignmentReleased(a)&&isPublicLearning(data,a)&&(a.lessonId===lesson.id||a.id===lesson.quizId)),...(quiz?[quiz]:[])].map(a=>[a.id,a])).values()];
+ const linked=[...new Map([...[...data.assignments,...related].filter(a=>a.courseId===lesson.courseId&&assignmentReleased(a)&&isPublicLearning(data,a)&&(a.lessonId===lesson.id||a.id===lesson.quizId)),...(quiz?[quiz]:[])].map(a=>[a.id,a])).values()];
  return <div className="shared-lesson-body">{video&&<div className="shared-video"><iframe title={lesson.recordingTitle||lesson.title} src={`https://www.youtube-nocookie.com/embed/${video}`} loading="lazy" allowFullScreen/></div>}{lesson.recordingDescription&&<p className="preserve-lines">{lesson.recordingDescription}</p>}
   {lesson.notes&&<section><h2>Lesson notes</h2><NoteContent note={{id:lesson.id,body:lesson.notes}}/></section>}
   {note?.body&&<section><h2>Teacher notes</h2><NoteContent note={note}/></section>}

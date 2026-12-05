@@ -3,7 +3,7 @@ import { publicLessons } from './brand';
 import { publishedCourseSnapshot } from './published-course-snapshot';
 
 export type PublicCacheTable='courses'|'batches'|'lessons';
-const key=(table:PublicCacheTable)=>`td-nihongo-public-catalog-v1:${table}`;
+const key=(table:PublicCacheTable)=>`td-nihongo-public-catalog-${table==='lessons'?'v2':'v1'}:${table}`;
 
 function publicRow(table:PublicCacheTable,row:unknown):row is Row{
  if(!row||typeof row!=='object')return false;
