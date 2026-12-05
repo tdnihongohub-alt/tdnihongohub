@@ -1,0 +1,5 @@
+.protected-note-content,.protected-note-content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.protected-note-content{outline-offset:5px}.admin-note-content,.admin-note-content *{-webkit-user-select:text;user-select:text}
+.lesson-note-section{padding:16px 0;border-bottom:1px solid var(--line,#ead6e3)}.lesson-note-section:last-child{border-bottom:0}.lesson-note-section h4{margin:0 0 10px;font-size:1rem;line-height:1.6}.lesson-note-section p{line-height:1.9}
+.note-section-editor{padding:18px;border:1px solid var(--line,#ead6e3);border-radius:14px;margin-block:15px}.note-section-editor .form-field{margin-block:12px}.note-section-controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media print{.protected-note-content{display:none!important}}

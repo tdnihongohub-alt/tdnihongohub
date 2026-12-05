@@ -1,3 +1,4 @@
+import { NoteContent } from './ProtectedNotes';
 import { useEffect,useState } from 'react';
 import { Link,useParams } from 'react-router-dom';
 import { doc,getDoc } from '@firebase/firestore/lite';
@@ -54,8 +55,8 @@ function PublicLesson({lesson,note}:{lesson:Row;note:Row|null}){
   void load();return()=>{active=false;};
  },[lesson.id,lesson.quizId,demo]);
  return <div className="shared-lesson-body">{video&&<div className="shared-video"><iframe title={lesson.recordingTitle||lesson.title} src={`https://www.youtube-nocookie.com/embed/${video}`} loading="lazy" allowFullScreen/></div>}{lesson.recordingDescription&&<p className="preserve-lines">{lesson.recordingDescription}</p>}
-  {lesson.notes&&<section><h2>Lesson notes</h2><p className="preserve-lines">{lesson.notes}</p></section>}
-  {note?.body&&<section><h2>Teacher notes</h2><p className="preserve-lines">{note.body}</p></section>}
+  {lesson.notes&&<section><h2>Lesson notes</h2><NoteContent note={{id:lesson.id,body:lesson.notes}}/></section>}
+  {note?.body&&<section><h2>Teacher notes</h2><NoteContent note={note}/></section>}
   <div className="shared-resource-links"><PublicFileLink url={lesson.resourceUrl}>Open lesson material</PublicFileLink>{(lesson.tutes||[]).map((file:{id?:string;title?:string;url?:string},index:number)=><PublicFileLink key={file.id||index} url={file.url}>{file.title||'Open material'}</PublicFileLink>)}{quiz&&<Link className="button primary" to={`/share/quiz/${encodeURIComponent(quiz.id)}`}>Open lesson quiz</Link>}</div>
  </div>;
 }

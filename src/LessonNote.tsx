@@ -1,3 +1,4 @@
+import { NoteContent } from './ProtectedNotes';
 import { useEffect,useState } from 'react';
 import { useApp } from './store';
 import { scheduleLabel } from './assignment-scheduling';
@@ -29,7 +30,7 @@ export function LessonNote({lesson,defaultOpen=false}:{lesson:Row;defaultOpen?:b
  if(!lesson.hasManagedNotes&&!lesson.notes)return null;
  return <details open={open} className="weekly-notes" onToggle={event=>setOpen(event.currentTarget.open)}>
   <summary>Lesson notes · {lesson.title}</summary>
-  {lesson.hasManagedNotes?<>{note?.body?<>{identity?.teacher&&<small>{!note.published?'Draft':note.releaseAt>Date.now()?'Scheduled for '+scheduleLabel(note.releaseAt):'Published'}</small>}<p className="preserve-lines">{note.body}</p></>:<p role="status">{message}</p>}{message&&message!=='Loading lesson notes…'&&<button type="button" className="text-link" onClick={()=>void load()}>Check for notes</button>}</>:<p className="preserve-lines">{lesson.notes}</p>}
+  {lesson.hasManagedNotes?<>{note?.body?<>{identity?.teacher&&<small>{!note.published?'Draft':note.releaseAt>Date.now()?'Scheduled for '+scheduleLabel(note.releaseAt):'Published'}</small>}<NoteContent note={note}/></>:<p role="status">{message}</p>}{message&&message!=='Loading lesson notes…'&&<button type="button" className="text-link" onClick={()=>void load()}>Check for notes</button>}</>:<NoteContent note={{id:lesson.id,body:lesson.notes}}/>}
  </details>;
 }
 

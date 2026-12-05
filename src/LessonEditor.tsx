@@ -1,5 +1,5 @@
-import { lessonNote } from './lesson-note';
-import type { NoteMode } from './lesson-note';
+import { lessonNote,noteSections,sectionsBody } from './lesson-note';
+import type { NoteMode,NoteSection } from './lesson-note';
 import { assignmentAppliesToBatch } from './assignment-audience';
 import { DocumentField } from './DocumentField';
 import { useEffect,useState } from 'react';
@@ -18,12 +18,14 @@ import { lessonContentPlan, recordingThumbnail } from './lesson-content';
 import './lesson-content.css';
 import { moduleLessons, nextWeekNumber, sectionLabel,sectionTypes,weekGroups } from './weekly-learning';
 
-export function LessonEditor({row,onClose,initialCourseId='',initialBatchId='',initialWeekNumber=1,initialSectionType='week',sectionAnchor}:{row?:Row;onClose:()=>void;initialCourseId?:string;initialBatchId?:string;initialWeekNumber?:number;initialSectionType?:string;sectionAnchor?:Row}){
+export function LessonEditor({row,onClose,initialCourseId='',initialBatchId='',initialWeekNumber=1,initialSectionType='week',initialAddNote=false,sectionAnchor}:{row?:Row;onClose:()=>void;initialCourseId?:string;initialBatchId?:string;initialWeekNumber?:number;initialSectionType?:string;initialAddNote?:boolean;sectionAnchor?:Row}){
  const {data,batch,notify,readLessonNote}=useApp();const [id]=useState(row?.id||uid('LES-'));const [v,setV]=useState<Row>({id,title:'',courseId:initialCourseId,batchId:initialBatchId,weekNumber:row?.weekNumber||(row?weekGroups(moduleLessons(data,row.courseId,row.batchId||'','',true)).find(w=>w.lessons.some(l=>l.id===row.id))?.number||1:sectionAnchor?.weekNumber||initialWeekNumber),sectionType:row?.sectionType||sectionAnchor?.sectionType||initialSectionType,weekTitle:row?.weekTitle||sectionAnchor?.weekTitle||'',tutes:[],module:sectionAnchor?.module||'Weekly lessons',notes:'',recordingUrl:'',resourceUrl:'',recordingTitle:'',recordingDescription:'',thumbnailUrl:'',published:false,visibility:'members',...row});
- const [noteText,setNoteText]=useState(row?.notes||'');
- const [noteMode,setNoteMode]=useState<NoteMode>(row?.notes?'now':'draft');
+ const [extraNoteId]=useState(()=>uid('NOTE-'));
+ const [noteParts,setNoteParts]=useState<NoteSection[]>(()=>[...noteSections({id,body:row?.notes||''}),...(initialAddNote?[{id:extraNoteId,title:'New note',body:''}]:[])]);
+ const noteText=noteParts.length?sectionsBody(noteParts):'';
+ const [noteMode,setNoteMode]=useState<NoteMode>(row?.notes||initialAddNote?'now':'draft');
  const [noteTime,setNoteTime]=useState('');
- const [noteChanged,setNoteChanged]=useState(false);
+ const [noteChanged,setNoteChanged]=useState(initialAddNote);
  const [noteLoading,setNoteLoading]=useState(!!row?.hasManagedNotes);
  const [noteError,setNoteError]=useState('');
  const [noteRetry,setNoteRetry]=useState(0);
@@ -34,7 +36,7 @@ export function LessonEditor({row,onClose,initialCourseId='',initialBatchId='',i
   void readLessonNote(id).then(note=>{
    if(!current)return;
    if(!note)throw Error('The note could not be found.');
-   setNoteText(note.body);setNoteMode(note.published?(note.releaseAt?'scheduled':'now'):'draft');
+   setNoteParts([...noteSections(note),...(initialAddNote?[{id:extraNoteId,title:'New note',body:''}]:[])]);setNoteMode(note.published?(note.releaseAt?'scheduled':'now'):'draft');
    setNoteTime(sriLankaInput(note.releaseAt));
   }).catch(()=>{if(current)setNoteError('Couldn’t load the saved notes.');}).finally(()=>{if(current)setNoteLoading(false);});
   return()=>{current=false;};
@@ -50,7 +52,7 @@ export function LessonEditor({row,onClose,initialCourseId='',initialBatchId='',i
   const lesson:Row={...v,id,quizState:quizChoice?'linked':'coming_soon',quizId};
   if(quizChoice==='__auto__'){delete lesson.quizState;delete lesson.quizId;}if(lesson.recordingUrl)delete lesson.recordingState;
   const quiz=quizChoice==='__new__'?{id:quizId,title:quizTitle.trim()||`${v.title} — quiz`,courseId:v.courseId,batchId:v.batchId||'',lessonId:id,kind:'form',instructions,worksheetUrl:'',formQuestions:questions,maxMark,published:!!v.published&&quizPublished,allowLate,releaseAt:0,deadlineAt:parseSriLanka(deadline),dueDate:deadline.slice(0,10),createdAt:new Date().toISOString()}:undefined;
-  const note=noteChanged?lessonNote(id,noteText,noteMode,noteTime):undefined;
+  const note=noteChanged?lessonNote(id,noteText,noteMode,noteTime,noteParts):undefined;
   await batch(lessonContentPlan(data,lesson,quiz,note));
   notify(v.published&&note?.published&&note.releaseAt>Date.now()?'Lesson saved and notes scheduled.':v.published?'Lesson saved.':'Lesson template saved as a draft.');onClose();
  }catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>
@@ -62,10 +64,10 @@ export function LessonEditor({row,onClose,initialCourseId='',initialBatchId='',i
  <label className="form-field">Lesson title *<input required value={v.title} onChange={e=>set('title',e.target.value)}/></label>{(!sectionAnchor||row)&&<label className="form-field">Module / topic *<input required value={v.module} onChange={e=>set('module',e.target.value)}/></label>}
  <details className="form-builder form-field wide"><summary>Syllabus details & linked resources (optional)</summary><p className="form-note">This topic appears in the module’s Syllabus tab. Use the same fields for A/L, N4, N5 or N3. Leave links on “This lesson” to use the notes, quiz and video added below.</p><div className="form-grid"><label className="form-field">Hiragana reading<input lang="ja" maxLength={150} value={v.syllabusReading||''} onChange={e=>set('syllabusReading',e.target.value)}/></label><label className="form-field">Romaji (optional)<input maxLength={150} value={v.syllabusRomaji||''} onChange={e=>set('syllabusRomaji',e.target.value)}/></label><label className="form-field wide">Sinhala meaning / explanation<textarea lang="si" rows={3} maxLength={500} value={v.syllabusMeaning||''} onChange={e=>set('syllabusMeaning',e.target.value)}/></label>{[['syllabusNoteId','Link to lesson notes'],['syllabusVideoId','Link to a video lesson']].map(([field,label])=><label className="form-field" key={field}>{label}<select value={v[field]||''} onChange={e=>set(field,e.target.value)}><option value="">This lesson</option>{data.lessons.filter(l=>l.id!==id&&l.courseId===v.courseId&&(!l.batchId||l.batchId===v.batchId)).map(l=><option key={l.id} value={l.id}>{l.title}{l.published?'':' (draft)'}</option>)}</select></label>)}<label className="form-field">Link to a quiz<select value={v.syllabusQuizId||''} onChange={e=>set('syllabusQuizId',e.target.value)}><option value="">This lesson’s quiz</option>{quizzes.map(q=><option key={q.id} value={q.id}>{q.title}{q.published?'':' (draft)'}</option>)}</select></label></div></details>
   <section className="form-builder form-field wide" aria-label="Typed lesson notes">
-  <h3>Typed lesson notes</h3>
-  <p className="form-note">Write notes for this lesson. Notes can be released separately after you publish the lesson.</p>
+  <h3>Notes under this video lesson</h3>
+  <p className="form-note">Add several titled notes under this recording. The notes in this lesson share the release setting below.</p>
   {noteLoading?<p role="status">Loading saved notes…</p>:noteError?<p role="alert">{noteError} <button className="text-link" type="button" onClick={()=>setNoteRetry(n=>n+1)}>Try again</button></p>:<>
-   <label className="form-field">Notes<textarea rows={8} maxLength={20000} value={noteText} onChange={e=>{setNoteText(e.target.value);setNoteChanged(true);}}/></label>
+   {noteParts.map((part,index)=><section className="note-section-editor" key={part.id}><div className="note-section-controls"><strong>Note {index+1}</strong><div className="actions"><button type="button" className="text-link" disabled={!index} onClick={()=>{setNoteParts(parts=>{const copy=[...parts];[copy[index-1],copy[index]]=[copy[index],copy[index-1]];return copy;});setNoteChanged(true);}}>Move up</button><button type="button" className="text-link" onClick={()=>{if(part.body.trim()&&!confirm('Remove this note from the lesson?'))return;setNoteParts(parts=>parts.filter(p=>p.id!==part.id));setNoteChanged(true);}}>Remove note</button></div></div><label className="form-field">Note title<input required maxLength={150} value={part.title} onChange={e=>{setNoteParts(parts=>parts.map(p=>p.id===part.id?{...p,title:e.target.value}:p));setNoteChanged(true);}}/></label><label className="form-field">Note text<textarea rows={7} maxLength={20000} autoFocus={initialAddNote&&part.id===extraNoteId} value={part.body} onChange={e=>{setNoteParts(parts=>parts.map(p=>p.id===part.id?{...p,body:e.target.value}:p));setNoteChanged(true);}}/></label></section>)}<button type="button" className="button" disabled={noteParts.length>=20} onClick={()=>{setNoteParts(parts=>[...parts,{id:uid('NOTE-'),title:'New note',body:''}]);setNoteChanged(true);}}>Add another note</button><small className="form-note">Up to 20 notes and 20,000 characters altogether. New lines and blank lines are preserved.</small>
    <div className="form-grid section-gap"><label className="form-field">Release notes<select value={noteMode} onChange={e=>{setNoteMode(e.target.value as NoteMode);setNoteChanged(true);}}><option value="draft">Keep as draft</option><option value="now">Publish now</option><option value="scheduled">Schedule release</option></select></label>
    {noteMode==='scheduled'&&<label className="form-field">Release date and time (Sri Lanka)<input required={!!noteText.trim()} type="datetime-local" value={noteTime} onChange={e=>{setNoteTime(e.target.value);setNoteChanged(true);}}/></label>}</div>
   </>}

@@ -28,6 +28,7 @@ export function ExamCalendarEditor(){
   {name:'title',label:'Exam title',required:true,wide:true},
   {name:'schedule',label:'Date setting',type:'select',required:true,options:[{value:'fixed',label:'Choose an exam date'},{value:'jlpt',label:'Next JLPT · first Sunday in July / December'}]},
   {name:'examDate',label:'Exam date (Sri Lanka)',type:'date',required:true,visible:v=>v.schedule==='fixed'},
+  {name:'examTime',label:'Exam start time (optional, Sri Lanka)',type:'time',help:'Without a time, the detailed countdown ends at midnight at the start of the exam date.'},
   {name:'examQuote',label:'Motivational quote',type:'textarea',wide:true,help:'Up to 280 characters. Sinhala and Japanese are supported.'},
   {name:'published',label:'Show countdown',type:'checkbox'},
  ]} submit="Save exam" onCancel={()=>setEditing(null)} onSave={async values=>{const exam={...editing,...values,id:editing?.id||uid('exam-')};await save('settings',examCalendarRecord(row,exam));setEditing(null);notify('Exam countdown saved.');}}/></Modal>}</>;

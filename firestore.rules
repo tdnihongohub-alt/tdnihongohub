@@ -160,7 +160,8 @@ service cloud.firestore {
    allow get: if teacher() || (resource.data.published == true && resource.data.releaseAt <= request.time.toMillis() && lessonVisible());
    allow list: if false;
    allow create, update: if teacher()
-    && request.resource.data.keys().hasOnly(['body','published','releaseAt'])
+    && request.resource.data.keys().hasOnly(['body','published','releaseAt','sections'])
+    && (request.resource.data.get('sections',[]) is list && request.resource.data.get('sections',[]).size() <= 20)
     && shortString(request.resource.data.body,20000) && request.resource.data.published is bool
     && request.resource.data.releaseAt is int && request.resource.data.releaseAt >= 0;
    allow delete: if teacher();

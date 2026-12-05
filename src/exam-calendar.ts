@@ -35,6 +35,7 @@ export function examCalendarRecord(previous:Row|undefined,exam:Row):Row{
   if(!String(exam.title||'').trim()||String(exam.title).length>100)throw Error('Enter an exam title up to 100 characters.');
   if(!['fixed','jlpt'].includes(exam.schedule))throw Error('Choose a fixed date or the next JLPT exam.');
   if(exam.schedule==='fixed'&&!validDate(exam.examDate||''))throw Error('Choose a valid exam date.');
+  if(exam.examTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(exam.examTime))throw Error('Choose a valid exam time.');
   if(String(exam.examQuote||'').length>280)throw Error('Keep the motivation within 280 characters.');
   if(!entries.some(e=>e.id===exam.id)&&entries.length>=100)throw Error('Up to 100 exam records can be saved.');
  }
