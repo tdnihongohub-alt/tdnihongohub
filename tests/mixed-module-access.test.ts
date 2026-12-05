@@ -26,10 +26,11 @@ describe('free course with teacher-assigned paid modules',()=>{
   expect(canOpenModule(data,'s',data.batches[1])).toBe(false);
   expect(canOpenModule(data,'s',data.batches[2])).toBe(false);
  });
- it('requires following the free course before opening its free modules',()=>{
+ it('opens free modules without following the course, while paid modules stay locked',()=>{
   const data=fixture();
   data.savedCourses=[];
-  expect(canOpenModule(data,'s',data.batches[0])).toBe(false);
+  expect(canOpenModule(data,'',data.batches[0])).toBe(true);
+  expect(canOpenModule(data,'',data.batches[1])).toBe(false);
   data.savedCourses=[{id:'u_al',uid:'u',courseId:'al'}];
   expect(canOpenModule(data,'s',data.batches[0])).toBe(true);
  });

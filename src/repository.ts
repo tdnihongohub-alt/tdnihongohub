@@ -4,6 +4,9 @@ import { limitedPolicyPlan,policyPatch,policySourceTables,studentPolicyPlan } fr
 import { affectsBatchAccess,withBatchAccess } from './batch-access';
 import type { RecordChange } from './batch-access';
 import { openFreeCourse } from './free-squads';
+import { isPublicCourse,isPublicModule } from './public-learning-access';
+import { cachedFreeScope,forgetFreeScope,rememberFreeScope } from './public-learning-cache';
+import { publicAccessDenied } from './shared-offline';
 import { collection, doc, getDoc, getDocFromServer, getDocs, limit, query, where, setDoc, deleteDoc, runTransaction, writeBatch, onSnapshot } from '@firebase/firestore';
 import type { QueryConstraint } from '@firebase/firestore';
 import { db, publicDb } from './firebase';
@@ -74,7 +77,16 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
    data[table]=[...new Map([...data[table],...rows].map(row=>[row.id,row])).values()];
   }catch{incomplete=true;}
  }
- const tasks=(['lessons','communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table,()=>{incomplete=true;})));
+ const tasks=(['communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table,()=>{incomplete=true;})));
+ if(!identity?.verified&&publicDb){
+  for(const course of data.courses.filter(isPublicCourse)){
+   const scopeIds=['',...data.batches.filter(b=>b.courseId===course.id&&isPublicModule(data,b)).map(b=>b.id)];
+   for(const batchId of scopeIds){
+    const scope=[publicWhere('courseId','==',course.id),publicWhere('batchId','==',batchId),publicWhere('published','==',true)];
+    for(const table of ['lessons','assignments'] as const)tasks.push(load(table,async()=>{try{const result=await publicGetDocs(publicQuery(publicCollection(publicDb!,table),...scope,...(table==='assignments'?[publicWhere('releaseAt','<=',Date.now()-60000)]:[])));const rows=result.docs.map(d=>({...d.data(),id:d.id}));rememberFreeScope(table,course.id,batchId,rows);return rows;}catch(error){if(publicAccessDenied(error)){forgetFreeScope(table,course.id,batchId);throw error;}incomplete=true;return cachedFreeScope(table,course.id,batchId);}}));
+   }
+  }
+ }
  if(identity?.verified){
   for(const table of ['taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
   if(studentId){
@@ -82,7 +94,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
    tasks.push(load('studentAlerts',()=>readRows('studentAlerts',where('studentId','==',studentId),where('audience','==','student'))));
   }
   const courseIds=new Set([...data.courseAccess.filter(a=>activeStudent&&a.active).map(a=>a.courseId),...data.courses.filter(c=>openFreeCourse(c)).map(c=>c.id)]);
-  const visible=where('published','==',true),released=where('releaseAt','<=',Date.now());
+  const visible=where('published','==',true),released=where('releaseAt','<=',Date.now()-60000);
   for(const courseId of courseIds){
    const course=where('courseId','==',courseId),shared=where('batchId','==','');
    tasks.push(load('lessons',()=>readRows('lessons',course,shared,visible)));

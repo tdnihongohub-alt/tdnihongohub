@@ -20,7 +20,8 @@ service firebase.storage {
   }
   function enabled(){return firestore.get(/databases/(default)/documents/settings/uploads).data.enabled == true;}
   function publicLesson(id){let l=firestore.get(/databases/(default)/documents/lessons/$(id)).data;
-   return l.published == true && l.visibility == 'public' && l.get('batchId','') == '';
+   let c=firestore.get(/databases/(default)/documents/courses/$(l.courseId)).data;
+   return l.published == true && l.get('batchId','') == '' && l.get('access','free') != 'paid' && l.get('monthlyFee',0) == 0 && c.published == true && c.get('active',true) == true && c.access == 'free';
   }
   match /lessonFiles/{lesson}/{owner}/{name}{
    allow get: if publicLesson(lesson) || grant('lessonFiles/' + lesson + '/' + owner + '/' + name,name,'read');

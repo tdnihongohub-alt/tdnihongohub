@@ -2,11 +2,11 @@ import type { Row } from './domain';
 import { assignmentReleased, usesQuestionResponses } from './assignment-scheduling';
 
 export function publicLessonReady(lesson:Row | null | undefined){
- return !!lesson?.published && (lesson.publicShare===true || (lesson.visibility==='public' && !lesson.batchId));
+ return !!lesson?.published && lesson.publicPaid!==true && (lesson.publicFree===true || lesson.publicShare===true || (lesson.visibility==='public' && !lesson.batchId));
 }
 
 export function publicQuizReady(assignment:Row | null | undefined,now=Date.now()){
- return assignment?.publicShare===true && usesQuestionResponses(assignment) && assignmentReleased(assignment,now);
+ return (assignment?.publicFree===true||assignment?.publicShare===true) && assignment.publicPaid!==true && (usesQuestionResponses(assignment)||assignment.publicFree===true&&assignment.kind==='assignment') && assignmentReleased(assignment,now);
 }
 
 export function studentAssignmentPath(id:string){

@@ -37,10 +37,10 @@ describe('sharing individual flashcard sets',()=>{
   expect(data).toEqual(before);expect(shareFlashcardRecord(deck,lesson).id).toBe('set-1');
  });
  it('makes public sharing an explicit teacher control with an off switch',()=>{
-  const data=emptyData();data.lessons=[lesson];data.flashcardDecks=[deck];
+  const data=emptyData();data.courses=[{id:'al',access:'free',published:true,active:true}];data.batches=[{id:'paid',courseId:'al',access:'free',active:true,monthlyFee:0}];data.lessons=[lesson];data.flashcardDecks=[deck];
   const render=(teacher:boolean)=>renderToStaticMarkup(<AppContext.Provider value={{data,identity:{teacher}} as any}><CopyFlashcardLink deckId="set-1"/></AppContext.Provider>);
-  expect(render(true)).toContain('Make public &amp; copy flashcard link');expect(render(false)).toBe('');
-  data.flashcardDecks[0]={...deck,publicShare:true};expect(render(true)).toContain('Disable public link');
+  expect(render(true)).toContain('Copy flashcard link');expect(render(false)).toBe('');
+  data.flashcardDecks[0]={...deck,publicShare:true};expect(render(true)).not.toContain('Disable public link');
  });
  it('keeps the same flip and timed practice modes in the shareable player',()=>{
   const html=renderToStaticMarkup(<FlashcardPractice deck={deck}/>);

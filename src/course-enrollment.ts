@@ -1,5 +1,6 @@
 import { key } from './domain';
 import type { Data, Row } from './domain';
+import { isPublicModule } from './public-learning-access';
 
 export function courseEnrollment(data:Data,studentId:string,courseId:string){
  return data.courseAccess.find(a=>a.studentId===studentId&&a.courseId===courseId);
@@ -10,6 +11,7 @@ export function paidModule(data:Data,module:Row){
 }
 
 export function canOpenModule(data:Data,studentId:string,module:Row){
+ if(isPublicModule(data,module))return true;
  if(!data.students.some(s=>s.id===studentId&&s.active&&!s.deleted))return false;
  if(module.active===false)return false;
  const course=data.courses.find(c=>c.id===module.courseId);

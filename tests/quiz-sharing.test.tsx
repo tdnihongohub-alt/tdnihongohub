@@ -41,11 +41,11 @@ describe('quiz share links',()=>{
   const data=fixture(),html=render(data,<TeacherRecords/>,'/teacher/lessons?view=assignments',true);
   expect(html).toContain('Copy quiz link: Weekly grammar quiz');expect(html).toContain('Weekly grammar quiz');
  });
- it('makes public sharing an explicit teacher action that can be disabled',()=>{
+ it('only enables public sharing for free learning and keeps paid links in the workspace',()=>{
   const data=fixture(),link=<CopyQuizLink target={{kind:'assignment',id:'quiz / 1'}} title="Weekly grammar quiz"/>;
-  expect(render(data,link,'/teacher/lessons',true)).toContain('Make public &amp; copy link');
+  expect(render(data,link,'/teacher/lessons',true)).not.toContain('Make public &amp; copy link');data.courses[0].access='free';data.batches[0].access='free';expect(render(data,link,'/teacher/lessons',true)).toContain('Copy quiz link');
   data.assignments[0].publicShare=true;
-  expect(render(data,link,'/teacher/lessons',true)).toContain('Disable public link');
+  expect(render(data,link,'/teacher/lessons',true)).not.toContain('Disable public link');
  });
  it('keeps draft and scheduled material out of public shared views',()=>{
   const data=fixture(),quiz={...data.assignments[0],publicShare:true};

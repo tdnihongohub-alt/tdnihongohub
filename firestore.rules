@@ -2,6 +2,38 @@ rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
   function signed() { return request.auth != null; }
+  function publicCourse(id) {
+   let c = get(/databases/$(database)/documents/courses/$(id)).data;
+   return c.published == true && c.get('active',true) == true && c.access == 'free' && c.get('deleted',false) == false;
+  }
+  function publicModule(id,courseId) {
+   let m = get(/databases/$(database)/documents/batches/$(id)).data;
+   return m.courseId == courseId && m.active == true && m.get('deleted',false) == false && m.get('access','free') != 'paid' && m.get('monthlyFee',0) == 0;
+  }
+  function publicContent(d) {
+   let ids = d.get('batchIds',[]);
+   return publicCourse(d.courseId) && d.get('access','free') != 'paid' && d.get('monthlyFee',0) == 0 &&
+    (ids.size() > 0 ? ((ids.size() > 0 && publicModule(ids[0],d.courseId)) ||
+      (ids.size() > 1 && publicModule(ids[1],d.courseId)) ||
+      (ids.size() > 2 && publicModule(ids[2],d.courseId)) ||
+      (ids.size() > 3 && publicModule(ids[3],d.courseId)) ||
+      (ids.size() > 4 && publicModule(ids[4],d.courseId)) ||
+      (ids.size() > 5 && publicModule(ids[5],d.courseId)) ||
+      (ids.size() > 6 && publicModule(ids[6],d.courseId)) ||
+      (ids.size() > 7 && publicModule(ids[7],d.courseId)) ||
+      (ids.size() > 8 && publicModule(ids[8],d.courseId)) ||
+      (ids.size() > 9 && publicModule(ids[9],d.courseId)) ||
+      (ids.size() > 10 && publicModule(ids[10],d.courseId)) ||
+      (ids.size() > 11 && publicModule(ids[11],d.courseId)) ||
+      (ids.size() > 12 && publicModule(ids[12],d.courseId)) ||
+      (ids.size() > 13 && publicModule(ids[13],d.courseId)) ||
+      (ids.size() > 14 && publicModule(ids[14],d.courseId)) ||
+      (ids.size() > 15 && publicModule(ids[15],d.courseId)) ||
+      (ids.size() > 16 && publicModule(ids[16],d.courseId)) ||
+      (ids.size() > 17 && publicModule(ids[17],d.courseId)) ||
+      (ids.size() > 18 && publicModule(ids[18],d.courseId)) ||
+      (ids.size() > 19 && publicModule(ids[19],d.courseId))) : (d.get('batchId','') == '' || (d.batchId != '__multiple__' && publicModule(d.batchId,d.courseId))));
+  }
   function verified() { return signed() && request.auth.token.email_verified == true; }
   function teacher() { return signed() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)) && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.enabled == true; }
   function studentId() { return get(/databases/$(database)/documents/studentLinks/$(request.auth.uid)).data.studentId; }
@@ -145,17 +177,14 @@ service cloud.firestore {
   match /enrollments/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
   match /courseAccess/{id} { allow read: if teacher() || ownStudent(resource.data.studentId); allow write: if teacher(); }
   match /lessons/{id} {
-   allow get: if teacher() || (resource.data.published == true && resource.data.get('publicShare',false) == true)
-    || (resource.data.published == true && ((resource.data.visibility == 'public' && resource.data.get('batchId','') == '') || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
-   allow list: if teacher() || (resource.data.published == true && ((resource.data.visibility == 'public' && resource.data.get('batchId','') == '') || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
+   allow get,list: if teacher() || (resource.data.published == true && (publicContent(resource.data) || (courseAllowed(resource.data.courseId) && assignmentAudience(resource.data))));
    allow write: if teacher();
   }
   match /lessonNotes/{id} {
    function lessonVisible() {
     let lesson = get(/databases/$(database)/documents/lessons/$(id)).data;
     return lesson.published == true && lesson.get('hasManagedNotes',false) == true
-     && (lesson.get('publicShare',false) == true || (lesson.visibility == 'public' && lesson.get('batchId','') == '')
-      || (courseAllowed(lesson.courseId) && assignmentAudience(lesson)));
+     && (publicContent(lesson) || (courseAllowed(lesson.courseId) && assignmentAudience(lesson)));
    }
    allow get: if teacher() || (resource.data.published == true && resource.data.releaseAt <= request.time.toMillis() && lessonVisible());
    allow list: if false;
@@ -167,20 +196,25 @@ service cloud.firestore {
    allow delete: if teacher();
   }
   match /flashcardDecks/{id} {
+   function publicDeck() {
+    let lesson = get(/databases/$(database)/documents/lessons/$(resource.data.lessonId)).data;
+    return resource.data.published == true && lesson.published == true
+     && resource.data.courseId == lesson.courseId && resource.data.batchId == lesson.get('batchId','') && publicContent(lesson);
+   }
    function deckAllowed() {
     let lesson = get(/databases/$(database)/documents/lessons/$(resource.data.lessonId)).data;
     return resource.data.lessonId is string && resource.data.published == true && lesson.published == true
      && resource.data.courseId == lesson.courseId && resource.data.batchId == lesson.get('batchId','')
      && courseAllowed(lesson.courseId) && assignmentAudience(lesson);
    }
-   allow get: if teacher() || (resource.data.published == true && resource.data.get('publicShare',false) == true && get(/databases/$(database)/documents/lessons/$(resource.data.lessonId)).data.published == true) || deckAllowed();
+   allow get: if teacher() || publicDeck() || deckAllowed();
    allow list,write: if teacher();
   }
   match /practiceSeries/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /sessions/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /assignments/{id} {
-   allow get: if teacher() || (assignmentOpen(resource.data) && ((resource.data.get('publicShare',false) == true && (resource.data.get('kind','') == 'form' || resource.data.get('responseMode','') == 'questions')) || (assignmentAudience(resource.data) && courseAllowed(resource.data.courseId))));
-   allow list: if teacher() || (assignmentOpen(resource.data) && assignmentAudience(resource.data) && courseAllowed(resource.data.courseId));
+   allow get: if teacher() || (assignmentOpen(resource.data) && (publicContent(resource.data) || (assignmentAudience(resource.data) && courseAllowed(resource.data.courseId))));
+   allow list: if teacher() || (resource.data.published == true && resource.data.releaseAt <= request.time.toMillis() && (publicContent(resource.data) || (assignmentAudience(resource.data) && courseAllowed(resource.data.courseId))));
    allow write: if teacher();
   }
   match /questions/{id} { allow read: if teacher() || (resource.data.published == true && courseAllowed(resource.data.courseId)); allow write: if teacher(); }

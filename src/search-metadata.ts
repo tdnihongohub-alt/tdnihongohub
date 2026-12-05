@@ -13,7 +13,8 @@ export const publicPages:Record<string,{title:string;description:string}>={
 };
 export function pageMetadata(path:string){
  const normalized=path==='/'?path:path.replace(/\/$/,'');
- const shared=normalized.match(/^\/share\/(lesson|quiz)\/[^/]+$/);
+ const shared=normalized.match(/^\/share\/(lesson|quiz|flashcards)\/[^/]+$/);
+ if(/^\/courses\/[^/]+\/learn$/.test(normalized))return {title:'Free learning | TD Nihongo HUB',description:'Explore published free lessons and practice. Paid modules require sign-in and teacher approval.',canonical:siteOrigin+normalized,index:false};
  if(shared)return {title:`Shared ${shared[1]} | TD Nihongo HUB`,description:'Open a published TD Nihongo HUB lesson or quiz without enrolling.',canonical:siteOrigin+normalized,index:false};
  const page=publicPages[normalized];
  const privatePage=/^\/(student|teacher|login)(\/|$)/.test(normalized);

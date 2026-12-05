@@ -7,7 +7,7 @@ export function flashcardShareUrl(id:string){
  return siteOrigin+'/share/flashcards/'+encodeURIComponent(id);
 }
 export function publicFlashcardsReady(deck:Row|null|undefined){
- if(!deck?.published||deck.publicShare!==true)return false;
+ if(!deck?.published||deck.publicPaid===true||!deck.publicFree&&!deck.publicShare)return false;
  try{validateCards(deck.cards);return true;}catch{return false;}
 }
 export function shareFlashcardRecord(deck:Row|undefined,lesson:Row|undefined){

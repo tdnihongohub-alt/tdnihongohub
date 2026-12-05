@@ -1,5 +1,6 @@
 import { canOpenModule } from './course-enrollment';
 import type { Data, Row } from './domain';
+import { isPublicLearning } from './public-learning-access';
 
 export function assignmentBatchIds(a:Row):string[]{return Array.isArray(a.batchIds)?a.batchIds: a.batchId&&a.batchId!=='__multiple__'?[a.batchId]:[];}
 export function assignmentBatchScoped(a:Row){return a.audience==='batches'||assignmentBatchIds(a).length>0||a.batchId==='__multiple__';}
@@ -12,6 +13,7 @@ export function assignmentAppliesToBatch(a:Row,batchId:string){return !assignmen
 export function assignmentBatchLabel(a:Row,data:Data){return assignmentBatchScoped(a)?assignmentBatchIds(a).map(id=>data.batches.find(b=>b.id===id)?.name||id).join(' · '):'All course students';}
 
 export function assignmentForStudent(a:Row,data:Data,studentId:string){
+ if(isPublicLearning(data,a))return true;
  const grant=data.courseAccess.find(c=>c.studentId===studentId&&c.courseId===a.courseId&&c.allModules);
  if(grant&&!grant.active)return false;
  if(!assignmentBatchScoped(a))return data.enrollments.some(e=>e.studentId===studentId&&e.courseId===a.courseId&&e.status==='active')||data.courseAccess.some(c=>c.studentId===studentId&&c.courseId===a.courseId&&c.active)||data.savedCourses.some(c=>c.courseId===a.courseId&&data.studentLinks.some(l=>l.studentId===studentId&&l.id===c.uid));

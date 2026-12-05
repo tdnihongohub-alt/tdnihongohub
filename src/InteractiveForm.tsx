@@ -1,3 +1,4 @@
+import { LearningSoundToggle } from './LearningReward';
 import { useState } from 'react';
 import { InlineImages } from './InlineImages';
 import type { FormQuestion } from './assignment-scheduling';
@@ -13,7 +14,7 @@ export function InteractiveForm({questions,answers,onChange,onSubmit,busy,autoGr
  function next(){try{validateFormAnswers([q],answers);setError('');if(index<questions.length-1)setIndex(index+1);else{validateFormAnswers(questions,answers);setReview(true);}}catch(e){const missing=questions.findIndex(item=>{try{validateFormAnswers([item],answers);return false;}catch{return true;}});if(missing>=0)setIndex(missing);setError((e as Error).message);}}
  if(!q)return <p className="notice-bar">Your teacher has not added questions yet.</p>;
  return <section className="interactive-work" aria-label="Interactive class activity" aria-busy={busy}>
-  <div className="interactive-work-head"><span>YOUR CLASS ACTIVITY</span><strong>{count} / {questions.length} answered</strong></div>
+  <LearningSoundToggle/><div className="interactive-work-head"><span>YOUR CLASS ACTIVITY</span><strong>{count} / {questions.length} answered</strong></div>
   <progress aria-label="Questions answered" max={questions.length} value={count}/>
   <nav className="interactive-question-nav" aria-label="Activity questions">{questions.map((item,i)=><button type="button" key={item.id} disabled={busy} aria-label={`Question ${i+1}${answered(answers[item.id])?', answered':''}`} aria-current={!review&&index===i?'step':undefined} className={answered(answers[item.id])?'answered':''} onClick={()=>{setIndex(i);setReview(false);setError('');}}>{i+1}</button>)}</nav>
   {review?<div className="interactive-review"><h3>Ready to send?</h3><p>{autoGrade?'Check your answers, then submit to see your practice score, correct answers and explanations.':'Check your answers. Your teacher will review your work and add feedback.'}</p>{questions.map((item,i)=><div className="interactive-review-row" key={item.id}><div><strong>{i+1}. {item.label}</strong><InlineImages images={item.images}/><p className="preserve-lines">{Array.isArray(answers[item.id])?(answers[item.id] as string[]).join(', '):answers[item.id]||'Not answered (optional)'}</p></div><button type="button" className="button small" disabled={busy} onClick={()=>{setIndex(i);setReview(false);}}>Edit<span className="sr-only"> question {i+1}</span></button></div>)}<button type="button" className="button primary" disabled={busy} onClick={onSubmit}>{busy?'Submitting…':autoGrade?'Submit & check answers':'Submit to teacher'}</button></div>:<>

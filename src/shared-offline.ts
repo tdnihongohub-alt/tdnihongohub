@@ -4,9 +4,9 @@ import { publicFlashcardsReady } from './flashcard-sharing';
 
 export type SharedKind='lesson'|'quiz'|'flashcards';
 export type SharedCopy={record:Row;note:Row|null;savedAt:number};
-export const sharedCopyKey=(kind:SharedKind,id:string)=>`td-shared-offline-v1:${kind}:${encodeURIComponent(id)}`;
-const prefix='td-shared-offline-v1:';
-const common=['id','title','published','publicShare','courseId','batchId','visibility','releaseAt'];
+export const sharedCopyKey=(kind:SharedKind,id:string)=>`td-shared-offline-v2:${kind}:${encodeURIComponent(id)}`;
+const prefix='td-shared-offline-v2:';
+const common=['id','title','published','publicShare','publicFree','publicPaid','courseId','batchId','visibility','releaseAt'];
 const fields:Record<SharedKind,string[]>={
  lesson:[...common,'module','recordingUrl','recordingTitle','recordingDescription','resourceUrl','tutes','notes','hasManagedNotes','quizId'],
  quiz:[...common,'kind','responseMode','instructions','passage','passageImages','worksheetUrl','formQuestions','maxMark','autoGrade','timeLimitMinutes','deadlineAt','dueDate','allowLate'],

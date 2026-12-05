@@ -22,6 +22,7 @@ describe('public student feedback',()=>{
  it('rejects empty or oversized public quotes',()=>{
   expect(()=>validateStudentFeedback({name:'Maya',quote:' '},'x')).toThrow('Add feedback');
   expect(()=>validateStudentFeedback({name:'',quote:'Great'},'x')).toThrow('display name');
-  expect(()=>validateStudentFeedback({name:'Maya',quote:'x'.repeat(501)},'x')).toThrow('500');
+  expect(validateStudentFeedback({name:'Maya',quote:'x'.repeat(2000)},'x').quote).toHaveLength(2000);
+  expect(()=>validateStudentFeedback({name:'Maya',quote:'x'.repeat(2001)},'x')).toThrow('2,000');
  });
 });
