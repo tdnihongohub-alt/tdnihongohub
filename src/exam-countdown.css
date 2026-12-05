@@ -21,3 +21,10 @@
 [data-theme='dark'] .exam-countdown.exam-goal-tone-2{--goal-bg:#3c3020;--goal-ink:#ffedcf;--goal-accent:#f4cd90;--goal-line:#725735}
 @media(max-width:600px){.exam-countdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exam-countdown{padding:18px;border-radius:19px;aspect-ratio:auto;min-height:290px}.exam-countdown h2{font-size:1rem;max-width:100%}.exam-countdown .exam-countdown-label{font-size:.625rem;letter-spacing:.03em;max-width:100%}.exam-goal-number strong{font-size:3rem}.exam-goal-art{opacity:.6}.exam-goal-footer{font-size:.6875rem;gap:4px}}
 @media(max-width:380px){.exam-countdowns{grid-template-columns:1fr}.exam-countdown{aspect-ratio:1;min-height:0}}
+
+.exam-countdowns{justify-content:center}
+.exam-goals-heading{justify-content:center;text-align:center}.exam-goals-heading>p{width:100%}
+.exam-countdown{align-items:center;text-align:center}.exam-goal-number{align-items:center}.exam-goal-footer{justify-content:center}
+.exam-expected-date{font-size:.75rem;line-height:1.5;color:var(--goal-accent);margin-top:6px}
+.exam-calendar-editor .list-row>div{min-width:0;flex:1}.exam-calendar-editor .list-row strong{overflow-wrap:anywhere}
+@media(max-width:600px){.exam-calendar-editor .list-row{flex-wrap:wrap}.exam-calendar-editor .list-row>div{flex-basis:65%}}
