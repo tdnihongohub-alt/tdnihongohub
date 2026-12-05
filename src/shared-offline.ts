@@ -9,7 +9,7 @@ const prefix='td-shared-offline-v1:';
 const common=['id','title','published','publicShare','courseId','batchId','visibility','releaseAt'];
 const fields:Record<SharedKind,string[]>={
  lesson:[...common,'module','recordingUrl','recordingTitle','recordingDescription','resourceUrl','tutes','notes','hasManagedNotes','quizId'],
- quiz:[...common,'kind','responseMode','instructions','passage','worksheetUrl','formQuestions','maxMark','autoGrade','timeLimitMinutes','deadlineAt','dueDate','allowLate'],
+ quiz:[...common,'kind','responseMode','instructions','passage','passageImages','worksheetUrl','formQuestions','maxMark','autoGrade','timeLimitMinutes','deadlineAt','dueDate','allowLate'],
  flashcards:[...common,'lessonId','cards','secondsPerCard'],
 };
 export function sharedReady(kind:SharedKind,row:Row|null|undefined){return kind==='lesson'?publicLessonReady(row):kind==='quiz'?publicQuizReady(row):publicFlashcardsReady(row);}
@@ -17,12 +17,12 @@ function pick(row:Row,keys:string[]):Row{return Object.fromEntries(keys.filter(k
 export function publicCopy(kind:SharedKind,record:Row,note:Row|null=null,now=Date.now()):SharedCopy|null{
  if(!record.id||!sharedReady(kind,record))return null;
  const row=pick(record,fields[kind]);
- if(kind==='quiz'&&Array.isArray(row.formQuestions))row.formQuestions=row.formQuestions.map(q=>pick(q,['id','label','type','required','options','correctOption','explanation']));
+ if(kind==='quiz'&&Array.isArray(row.formQuestions))row.formQuestions=row.formQuestions.map(q=>pick(q,['id','label','type','required','options','correctOption','explanation','images']));
  if(kind==='flashcards'&&Array.isArray(row.cards))row.cards=row.cards.map(c=>pick(c,['id','kanji','hiragana','meaning']));
  if(kind==='lesson'&&Array.isArray(row.tutes))row.tutes=row.tutes.map(t=>pick(t,['id','title','url']));
  const released=kind==='lesson'&&record.hasManagedNotes&&note?.id===record.id&&note.published===true&&Number.isFinite(note.releaseAt)&&note.releaseAt<=now;
  const publicNote=released?pick(note!,['id','body','published','releaseAt','sections']):null;
- if(publicNote?.sections)publicNote.sections=publicNote.sections.map((s:Row)=>pick(s,['id','title','body']));
+ if(publicNote?.sections)publicNote.sections=publicNote.sections.map((s:Row)=>pick(s,['id','title','body','images']));
  return {record:row,note:publicNote,savedAt:now};
 }
 export function forgetSharedCopy(kind:SharedKind,id:string){try{localStorage.removeItem(sharedCopyKey(kind,id));}catch{/* Storage may be disabled. */}}

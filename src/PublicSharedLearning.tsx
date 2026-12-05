@@ -1,4 +1,5 @@
 import { NoteContent } from './ProtectedNotes';
+import { InlineImages } from './InlineImages';
 import { useEffect,useState } from 'react';
 import { Link,useParams } from 'react-router-dom';
 import { doc,getDoc } from '@firebase/firestore/lite';
@@ -40,7 +41,7 @@ function PublicQuiz({quiz}:{quiz:Row}){
  const questions=(quiz.formQuestions||[]) as FormQuestion[];
  function restart(){setAnswers({});setStartedAt(0);setSubmitted(false);setTimedOut(false);setNow(Date.now());}
  return <div className="shared-quiz-body"><div className="shared-content-meta"><span>{questions.length} questions</span>{minutes>0&&<span><Clock3 size={15}/>{minutes} minute limit</span>}{deadline>0&&<span>Deadline: {scheduleLabel(deadline)}</span>}</div>
-  {quiz.instructions&&<p className="preserve-lines">{quiz.instructions}</p>}{quiz.passage&&<aside className="shared-passage"><h2>Reading passage</h2><p className="preserve-lines">{quiz.passage}</p></aside>}
+  {quiz.instructions&&<p className="preserve-lines">{quiz.instructions}</p>}{(quiz.passage||quiz.passageImages?.length>0)&&<aside className="shared-passage"><h2>Reading passage</h2><p className="preserve-lines">{quiz.passage}</p><InlineImages images={quiz.passageImages}/></aside>}
   <PublicFileLink url={quiz.worksheetUrl}>Open worksheet</PublicFileLink>
   {!startedAt&&!submitted?<div className="shared-start"><p>Anyone with this link can practise. Your answers stay on this device; a teacher can review work submitted from an enrolled account.</p><button className="button primary" onClick={()=>{setNow(Date.now());setStartedAt(Date.now());}}>Start practice <Play size={16}/></button></div>:<>
    {minutes>0&&!submitted&&<div className="shared-timer" role="timer">Time left: {Math.floor(remaining/60)}:{String(remaining%60).padStart(2,'0')}</div>}

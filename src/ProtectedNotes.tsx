@@ -2,6 +2,7 @@ import type { ReactNode,KeyboardEvent } from 'react';
 import { useApp } from './store';
 import type { Row } from './domain';
 import { noteSections } from './lesson-note';
+import { InlineImages } from './InlineImages';
 import './protected-notes.css';
 
 export function blockNoteShortcut(event:Pick<KeyboardEvent,'ctrlKey'|'metaKey'|'key'|'preventDefault'>){
@@ -13,5 +14,5 @@ export function ProtectedNotes({children}:{children:ReactNode}){
  return <div className="protected-note-content" tabIndex={0} aria-label="Lesson notes, reading view" onCopy={e=>e.preventDefault()} onCut={e=>e.preventDefault()} onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()} onKeyDown={blockNoteShortcut}>{children}</div>;
 }
 export function NoteContent({note}:{note:Row}){
- return <ProtectedNotes>{noteSections(note).map(section=><section className="lesson-note-section" key={section.id}><h4>{section.title}</h4><p className="preserve-lines">{section.body}</p></section>)}</ProtectedNotes>;
+ return <ProtectedNotes>{noteSections(note).map(section=><section className="lesson-note-section" key={section.id}><h4>{section.title}</h4><p className="preserve-lines">{section.body}</p><InlineImages images={section.images}/></section>)}</ProtectedNotes>;
 }
