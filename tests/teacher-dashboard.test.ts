@@ -3,6 +3,20 @@ import { initialData } from '../src/seed';
 import { teacherDashboard } from '../src/teacher-dashboard-model';
 const now=Date.parse('2026-11-11T12:00:00+05:30');
 describe('teacher desk priorities',()=>{
+ it('clears quiz alerts after teacher review and alerts again on resubmission',()=>{
+  const d=initialData(true);
+  d.assignments=[{id:'quiz',kind:'form',title:'Revision Quiz 01',batchId:'BAT-DEMO'}];
+  d.submissions=[{id:'attempt',assignmentId:'quiz',studentId:'STU-DEMO',status:'submitted'}];
+  const quizAlerts=()=>teacherDashboard(d,now).queue.filter(q=>q.kind==='quiz');
+  expect(quizAlerts()).toHaveLength(1);
+  expect(quizAlerts()[0].to).toContain('review=attempt');
+  for(const status of ['reviewed','returned','draft']){
+   d.submissions[0].status=status;
+   expect(quizAlerts()).toHaveLength(0);
+  }
+  d.submissions[0].status='submitted';
+  expect(quizAlerts()).toHaveLength(1);
+ });
  it('includes ended classes from today in the recording queue, once per reusable lesson',()=>{
   const d=initialData(true);d.sessions=[{id:'one',date:'2026-11-11',time:'08:00',duration:60,batchId:'BAT-DEMO',lessonId:'LES-DEMO',status:'scheduled'},{id:'two',date:'2026-11-11',time:'10:00',duration:60,batchId:'BAT-DEMO',lessonId:'LES-DEMO',status:'scheduled'}];
   const m=teacherDashboard(d,now);expect(m.missing).toHaveLength(1);expect(m.queue.find(q=>q.kind==='recording')?.to).toBe('/teacher/lessons?edit=LES-DEMO');
