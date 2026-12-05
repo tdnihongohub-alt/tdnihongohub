@@ -1,3 +1,4 @@
+import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import { assignmentAudienceFields,assignmentBatchIds } from './assignment-audience';
 import { uid,type Data,type Row,type Table } from './domain';
 import { isRecordingRemoved } from './recording-removal';
@@ -30,6 +31,7 @@ export function copyModulePlan(data:Data,source:Row,destinationCourseId:string,n
    changes.push({table:'lessonNotes',row:{...note,id,published:false,releaseAt:0}});
    row.notesPublished=false;row.notesReleaseAt=0;
   }
+  changes.push(...copyFlashcards(data,original,row));remapSyllabusLinks(row,lessonIds,assignmentIds);
   changes.push({table:'lessons',row});
  }
  for(const original of assignments){

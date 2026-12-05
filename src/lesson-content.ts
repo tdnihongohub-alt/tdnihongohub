@@ -5,6 +5,7 @@ import type { Data, Row, Table } from './domain';
 import { assignmentForStudent, validateAssignmentBatch } from './assignment-audience';
 import { assignmentReleased } from './assignment-scheduling';
 import { isRecordingRemoved } from './recording-removal';
+import { linkedSyllabusLesson } from './flashcards';
 
 export function recordingThumbnail(lesson:Row){return isRecordingRemoved(lesson)?'':safeLink(lesson.thumbnailUrl||'')||(youtubeId(lesson.recordingUrl||'')?`https://i.ytimg.com/vi/${youtubeId(lesson.recordingUrl)}/hqdefault.jpg`:'');}
 export function lessonQuiz(data:Data,lesson:Row,studentId:string,now=Date.now()){
@@ -18,9 +19,14 @@ export function lessonContentPlan(data:Data,lesson:Row,newQuiz?:Row,note?:Row):{
  if(row.subtopics!==undefined&&(!Array.isArray(row.subtopics)||row.subtopics.length>50||row.subtopics.some((topic:unknown)=>typeof topic!=='string'||topic.length>300)))throw Error('Use up to 50 subtopics, with up to 300 characters each.');
  if(row.tutes&&(!Array.isArray(row.tutes)||row.tutes.length>20||row.tutes.some((t:any)=>!t.id||!String(t.title||'').trim()||!safeLink(t.url||''))))throw Error('Each tute needs a title and a valid worksheet link (up to 20 tutes).');
  if(row.batchId&&row.visibility==='public')throw Error('Batch-specific lessons must use the Enrolled students audience.');
+ for(const [field,max] of [['syllabusReading',150],['syllabusRomaji',150],['syllabusMeaning',500]] as const)if(row[field]!==undefined&&(typeof row[field]!=='string'||row[field].length>max))throw Error(`Keep ${field} within ${max} characters.`);
+ for(const field of ['syllabusNoteId','syllabusVideoId'])if(row[field]&&!linkedSyllabusLesson(row,field,[row,...data.lessons.filter(l=>l.id!==row.id)]))throw Error('Link syllabus resources from this course and module only.');
+ if(row.syllabusQuizId&&!data.assignments.some(a=>a.id===row.syllabusQuizId&&a.kind==='form'&&a.courseId===row.courseId&&(!row.batchId?!a.batchId:assignmentAppliesToBatch(a,row.batchId))))throw Error('Choose a syllabus quiz for this course and module.');
  if(row.recordingUrl&&!youtubeId(row.recordingUrl))throw Error('Paste a valid YouTube recording link, or leave it empty for Coming soon.');
  if(row.thumbnailUrl&&(!safeLink(row.thumbnailUrl)||!row.thumbnailUrl.startsWith('https://')))throw Error('Use an HTTPS image link for a custom thumbnail.');
  const changes:{table:Table;row:Row}[]=[];
+ const deck=data.flashcardDecks?.find(d=>d.id===row.id);
+ if(deck&&(deck.courseId!==row.courseId||deck.batchId!==(row.batchId||'')))changes.push({table:'flashcardDecks',row:{...deck,courseId:row.courseId,batchId:row.batchId||''}});
  if(row.quizState==='linked'){
   const quiz=newQuiz?validate('assignments',newQuiz) as Row:data.assignments.find(a=>a.id===row.quizId);
   if(!quiz||quiz.id!==row.quizId||quiz.kind!=='form'||quiz.courseId!==row.courseId||row.batchId&&!assignmentAppliesToBatch(quiz,row.batchId))throw Error('Choose an interactive quiz for the same course and batch, or a shared course quiz.');

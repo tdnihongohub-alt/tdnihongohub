@@ -2,7 +2,7 @@ import type { Data,Row } from './domain';
 import { assignmentForStudent,assignmentAppliesToBatch,assignmentBatchScoped } from './assignment-audience';
 import { assignmentReleased } from './assignment-scheduling';
 import { isRecordingRemoved } from './recording-removal';
-export type LearningTask={id:string;kind:'recording'|'material'|'notes'|'assignment';title:string;lessonId:string;recordId:string;courseId:string;batchId:string;url?:string;row:Row};
+export type LearningTask={id:string;kind:'recording'|'material'|'notes'|'assignment'|'flashcards';title:string;lessonId:string;recordId:string;courseId:string;batchId:string;url?:string;row:Row};
 export function availableNotes(lesson:Row,now=Date.now()){
  return !!lesson.notes||lesson.hasManagedNotes&&lesson.notesPublished===true&&Number(lesson.notesReleaseAt||0)<=now;
 }
@@ -11,6 +11,7 @@ export function learningTasks(data:Data,courseId:string,batchId:string,studentId
  const tasks:LearningTask[]=[];
  for(const l of lessons){
   const base={lessonId:l.id,courseId,batchId,recordId:l.id,row:l};
+  if(l.hasFlashcards)tasks.push({...base,id:'flashcards:'+l.id,kind:'flashcards',title:'Kanji flashcards · '+l.title});
   if(l.recordingUrl&&!isRecordingRemoved(l,batchId))tasks.push({...base,id:'recording:'+l.id,kind:'recording',title:l.recordingTitle||l.title});
   if(availableNotes(l,now))tasks.push({...base,id:'notes:'+l.id,kind:'notes',title:'Notes · '+l.title});
   for(const t of [...(l.resourceUrl?[{id:'main',title:'Worksheet · '+l.title,url:l.resourceUrl}]:[]),...(l.tutes||[])])tasks.push({...base,id:'material:'+l.id+':'+t.id,kind:'material',title:t.title,url:t.url});

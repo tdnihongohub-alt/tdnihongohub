@@ -32,6 +32,7 @@ async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'co
   return table==='courses'||table==='batches'||table==='lessons'?cachedPublicRows(table):[];
  }
 }
+export async function readFlashcardDeck(id:string):Promise<Row|null>{if(!db)return null;const deck=await getDocFromServer(doc(db,'flashcardDecks',id));return deck.exists()?{...deck.data(),id:deck.id}:null;}
 export async function readLessonNote(id:string):Promise<Row|null>{
  if(!db)return null;
  const note=await getDocFromServer(doc(db,'lessonNotes',id));

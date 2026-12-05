@@ -3,11 +3,11 @@ import { useApp } from './store';
 import { scheduleLabel } from './assignment-scheduling';
 import type { Row } from './domain';
 
-export function LessonNote({lesson}:{lesson:Row}){
+export function LessonNote({lesson,defaultOpen=false}:{lesson:Row;defaultOpen?:boolean}){
  const {readLessonNote,identity}=useApp();
  const [note,setNote]=useState<Row|null>(null);
  const [message,setMessage]=useState('');
- const [open,setOpen]=useState(false);
+ const [open,setOpen]=useState(defaultOpen);
  useEffect(()=>{
   if(!open||!lesson.hasManagedNotes)return;
   void load();
@@ -27,7 +27,7 @@ export function LessonNote({lesson}:{lesson:Row}){
   }
  }
  if(!lesson.hasManagedNotes&&!lesson.notes)return null;
- return <details className="weekly-notes" onToggle={event=>setOpen(event.currentTarget.open)}>
+ return <details open={open} className="weekly-notes" onToggle={event=>setOpen(event.currentTarget.open)}>
   <summary>Lesson notes · {lesson.title}</summary>
   {lesson.hasManagedNotes?<>{note?.body?<>{identity?.teacher&&<small>{!note.published?'Draft':note.releaseAt>Date.now()?'Scheduled for '+scheduleLabel(note.releaseAt):'Published'}</small>}<p className="preserve-lines">{note.body}</p></>:<p role="status">{message}</p>}{message&&message!=='Loading lesson notes…'&&<button type="button" className="text-link" onClick={()=>void load()}>Check for notes</button>}</>:<p className="preserve-lines">{lesson.notes}</p>}
  </details>;

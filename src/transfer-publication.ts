@@ -10,7 +10,9 @@ export function transferPublicationPlan(changes: Change[], data: Data, primary: 
  if (release === 'schedule' && (!Number.isFinite(releaseAt) || releaseAt <= now)) throw Error('Choose a future release date and time in Sri Lanka time.');
  return changes.map(change => {
   const row: Row = { ...change.row };
+  if(change.table==='flashcardDecks'){row.published=release==='publish'&&data.flashcardDecks?.some(d=>d.id===row.copiedFrom&&d.published)===true;}
   if (change.table === 'lessons') {
+   const deck=changes.find(c=>c.table==='flashcardDecks'&&c.row.id===row.id);if(deck){row.hasFlashcards=release==='publish'&&data.flashcardDecks?.some(d=>d.id===deck.row.copiedFrom&&d.published)===true;row.flashcardCount=row.hasFlashcards?deck.row.cards.length:0;}
    row.published = release === 'publish';
    if (row.published) validate('lessons', row);
   }

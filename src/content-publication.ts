@@ -2,7 +2,7 @@ import type { Data, Row, Table } from './domain';
 
 type Change={table:Table;row:Row};
 const relevant:Partial<Record<Table,string[]>>={
- lessons:['title','recordingUrl','recordingTitle','recordingDescription','resourceUrl','tutes','notesPublished','notesReleaseAt','visibility'],
+ lessons:['title','recordingUrl','recordingTitle','recordingDescription','resourceUrl','tutes','notesPublished','notesReleaseAt','visibility','hasFlashcards','flashcardUpdatedAt','syllabusReading','syllabusMeaning','syllabusNoteId','syllabusQuizId','syllabusVideoId'],
  assignments:['title','kind','instructions','passage','worksheetUrl','formQuestions','releaseAt','deadlineAt'],
 };
 const content=(row:Row,fields:string[])=>JSON.stringify(fields.map(field=>row[field]??null));

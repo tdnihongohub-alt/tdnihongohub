@@ -165,6 +165,16 @@ service cloud.firestore {
     && request.resource.data.releaseAt is int && request.resource.data.releaseAt >= 0;
    allow delete: if teacher();
   }
+  match /flashcardDecks/{id} {
+   function deckAllowed() {
+    let lesson = get(/databases/$(database)/documents/lessons/$(id)).data;
+    return resource.data.lessonId == id && resource.data.published == true && lesson.published == true
+     && resource.data.courseId == lesson.courseId && resource.data.batchId == lesson.get('batchId','')
+     && courseAllowed(lesson.courseId) && assignmentAudience(lesson);
+   }
+   allow get: if teacher() || deckAllowed();
+   allow list,write: if teacher();
+  }
   match /practiceSeries/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /sessions/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /assignments/{id} {
@@ -262,10 +272,11 @@ service cloud.firestore {
     let source=d.kind == 'assignment' ? get(/databases/$(database)/documents/assignments/$(d.recordId)).data : get(/databases/$(database)/documents/lessons/$(d.recordId)).data;
     return verified() && d.uid == request.auth.uid && id == d.uid + '_' + d.batchId + '_' + d.taskId
      && d.keys().hasOnly(['uid','taskId','kind','recordId','courseId','batchId','complete'])
-     && shortString(d.taskId,2000) && d.kind in ['assignment','recording','material','notes'] && d.complete is bool
+     && shortString(d.taskId,2000) && d.kind in ['assignment','recording','material','notes','flashcards'] && d.complete is bool
      && source.courseId == d.courseId && source.published == true && courseAllowed(d.courseId)
      && (d.batchId == '' || batchAllowed(d.batchId)) && assignmentAudience(source)
-     && (d.kind != 'assignment' || assignmentOpen(source));
+     && (d.kind != 'assignment' || assignmentOpen(source))
+     && (d.kind != 'flashcards' || source.get('hasFlashcards',false) == true);
    }
    allow create,update: if validTask();
    allow delete: if teacher();

@@ -1,3 +1,4 @@
+import { validateCards } from './flashcards';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from './store';
@@ -43,6 +44,7 @@ export function PublishTopic({lessons,sourceBatchId,onClose}:{lessons:Row[];sour
   for(const l of lessons){
    const row:Row={...l,published:true};
    if(l.hasManagedNotes){const note=await readLessonNote(l.id);if(!note)throw Error('Notes could not be loaded.');row.notesPublished=!!note.body?.trim();row.notesReleaseAt=0;changes.push({table:'lessonNotes',row:{...note,published:row.notesPublished,releaseAt:0}});}
+   const deck=data.flashcardDecks?.find(d=>d.id===l.id);if(deck){validateCards(deck.cards);row.hasFlashcards=deck.cards.length>0;row.flashcardCount=deck.cards.length;changes.push({table:'flashcardDecks',row:{...deck,published:row.hasFlashcards}});}
    changes.push({table:'lessons',row});
   }
   changes.push(...work.map(a=>({table:'assignments' as const,row:{...a,published:true,releaseAt:0}})));

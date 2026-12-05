@@ -1,3 +1,4 @@
+import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import { assignmentAudienceFields } from './assignment-audience';
 import type { Data, Row, Table } from './domain';
 import { quizDestinations } from './quiz-transfer';
@@ -28,6 +29,7 @@ export function lessonCopyPlan(source: Row, data: Data, note: Row | null, select
    lesson.notesPublished = false;
    lesson.notesReleaseAt = 0;
   }
+  changes.push(...copyFlashcards(data,source,lesson));remapSyllabusLinks(lesson,new Map([[source.id,id]]),ids);
   changes.push({ table: 'lessons', row: lesson });
   for (const original of linked) {
    const copy: Row = {

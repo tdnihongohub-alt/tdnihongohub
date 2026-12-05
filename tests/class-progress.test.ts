@@ -25,7 +25,7 @@ describe('class progress and quiz notifications',()=>{
  it('puts a completed quiz in the teacher notification queue without treating it as homework to review',()=>{
   const queue=teacherDashboard(fixture(),Date.parse('2026-11-29T10:00:00Z')).queue;
   expect(queue.filter(item=>item.kind==='quiz')).toHaveLength(1);
-  expect(queue.find(item=>item.kind==='quiz')).toMatchObject({title:'Quiz completed · Aiko',to:'/teacher/attendance?batch=culture'});
+  expect(queue.find(item=>item.kind==='quiz')).toMatchObject({title:'Quiz completed · Aiko',to:'/teacher/lessons?view=submissions&review=attempt'});
   expect(queue.some(item=>item.kind==='homework')).toBe(false);
  });
 });

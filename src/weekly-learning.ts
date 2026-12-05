@@ -41,7 +41,7 @@ export function studentNotices(data:Data,studentId:string,now=Date.now()){
  const activeStudent=data.students.some(s=>s.id===studentId&&s.active&&!s.deleted);
  const courses=new Set(data.courseAccess.filter(a=>activeStudent&&a.studentId===studentId&&a.active).map(a=>a.courseId));
  const recent=(row:Row)=>{const stamp=Date.parse(row.contentUpdatedAt||row.publishedAt||'');const notesOnly=row.notesPublished&&!row.recordingUrl&&!row.resourceUrl&&!row.tutes?.length;const time=Math.max(stamp,Number(row.releaseAt||0),Number(notesOnly?row.notesReleaseAt||0:0));return Number.isFinite(time)&&time<=now&&time>=now-60*86400000;};
- const lessonReady=(row:Row)=>!!(row.recordingUrl||row.resourceUrl||row.tutes?.length||row.hasManagedNotes&&row.notesPublished&&Number(row.notesReleaseAt||0)<=now);
+ const lessonReady=(row:Row)=>!!(row.recordingUrl||row.resourceUrl||row.tutes?.length||row.hasFlashcards||row.hasManagedNotes&&row.notesPublished&&Number(row.notesReleaseAt||0)<=now);
  const community=data.settings.find(row=>row.id==='communityNotices'&&row.notices?.length&&row.updatedAt);
  return [
   ...data.announcements.filter(a=>a.batchId?active.has(a.batchId):courses.has(a.courseId)).map(row=>({row,kind:'announcement' as const})),
