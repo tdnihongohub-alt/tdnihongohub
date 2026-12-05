@@ -1,3 +1,4 @@
+import { flashcardMetadata } from './flashcards';
 import { validateSchedule } from './assignment-scheduling';
 import { validate } from './domain';
 import type { Data, Row, Table } from './domain';
@@ -12,7 +13,7 @@ export function transferPublicationPlan(changes: Change[], data: Data, primary: 
   const row: Row = { ...change.row };
   if(change.table==='flashcardDecks'){row.published=release==='publish'&&data.flashcardDecks?.some(d=>d.id===row.copiedFrom&&d.published)===true;}
   if (change.table === 'lessons') {
-   const deck=changes.find(c=>c.table==='flashcardDecks'&&c.row.id===row.id);if(deck){row.hasFlashcards=release==='publish'&&data.flashcardDecks?.some(d=>d.id===deck.row.copiedFrom&&d.published)===true;row.flashcardCount=row.hasFlashcards?deck.row.cards.length:0;}
+   const decks=changes.filter(c=>c.table==='flashcardDecks'&&c.row.lessonId===row.id);if(decks.length)Object.assign(row,flashcardMetadata(decks.map(({row:d})=>({id:d.id,title:d.title,count:d.cards.length,published:release==='publish'&&data.flashcardDecks?.some(source=>source.id===d.copiedFrom&&source.published)===true}))));
    row.published = release === 'publish';
    if (row.published) validate('lessons', row);
   }

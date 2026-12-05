@@ -28,7 +28,7 @@ export function bulkLessonMoveBlocker(data:Data,lessons:Row[]){
  if(lessons.length>bulkLessonLimit)return `Choose up to ${bulkLessonLimit} lessons at a time.`;
  for(const lesson of lessons){
   if(lesson.published||lesson.practiceSeriesId)return `${lesson.title} is published or scheduled. Copy it as a draft instead.`;
-  if(data.flashcardDecks?.some(d=>d.id===lesson.id))return `${lesson.title} has flashcards. Copy it as a draft to keep them together.`;
+  if(data.flashcardDecks?.some(d=>d.lessonId===lesson.id||d.id===lesson.id))return `${lesson.title} has flashcards. Copy it as a draft to keep them together.`;
   if(lesson.hasManagedNotes)return `${lesson.title} has saved notes. Copy it as a draft to keep them together.`;
   if(data.assignments.some(a=>a.lessonId===lesson.id||a.id===lesson.quizId)||data.sessions.some(s=>s.lessonId===lesson.id))return `${lesson.title} has linked work or classes. Copy it instead.`;
   if(data.progress.some(p=>p.lessonId===lesson.id)||data.taskProgress.some(p=>p.recordId===lesson.id||String(p.taskId||'').includes(lesson.id)))return `${lesson.title} has student progress. Copy it instead.`;

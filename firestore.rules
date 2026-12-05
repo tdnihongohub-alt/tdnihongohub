@@ -168,8 +168,8 @@ service cloud.firestore {
   }
   match /flashcardDecks/{id} {
    function deckAllowed() {
-    let lesson = get(/databases/$(database)/documents/lessons/$(id)).data;
-    return resource.data.lessonId == id && resource.data.published == true && lesson.published == true
+    let lesson = get(/databases/$(database)/documents/lessons/$(resource.data.lessonId)).data;
+    return resource.data.lessonId is string && resource.data.published == true && lesson.published == true
      && resource.data.courseId == lesson.courseId && resource.data.batchId == lesson.get('batchId','')
      && courseAllowed(lesson.courseId) && assignmentAudience(lesson);
    }

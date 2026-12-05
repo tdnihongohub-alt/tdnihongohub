@@ -25,8 +25,8 @@ export function lessonContentPlan(data:Data,lesson:Row,newQuiz?:Row,note?:Row):{
  if(row.recordingUrl&&!youtubeId(row.recordingUrl))throw Error('Paste a valid YouTube recording link, or leave it empty for Coming soon.');
  if(row.thumbnailUrl&&(!safeLink(row.thumbnailUrl)||!row.thumbnailUrl.startsWith('https://')))throw Error('Use an HTTPS image link for a custom thumbnail.');
  const changes:{table:Table;row:Row}[]=[];
- const deck=data.flashcardDecks?.find(d=>d.id===row.id);
- if(deck&&(deck.courseId!==row.courseId||deck.batchId!==(row.batchId||'')))changes.push({table:'flashcardDecks',row:{...deck,courseId:row.courseId,batchId:row.batchId||''}});
+ const decks=(data.flashcardDecks||[]).filter(d=>d.lessonId===row.id||!d.lessonId&&d.id===row.id);
+ for(const deck of decks)if(deck.courseId!==row.courseId||deck.batchId!==(row.batchId||''))changes.push({table:'flashcardDecks',row:{...deck,courseId:row.courseId,batchId:row.batchId||''}});
  if(row.quizState==='linked'){
   const quiz=newQuiz?validate('assignments',newQuiz) as Row:data.assignments.find(a=>a.id===row.quizId);
   if(!quiz||quiz.id!==row.quizId||quiz.kind!=='form'||quiz.courseId!==row.courseId||row.batchId&&!assignmentAppliesToBatch(quiz,row.batchId))throw Error('Choose an interactive quiz for the same course and batch, or a shared course quiz.');

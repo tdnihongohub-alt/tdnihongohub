@@ -103,6 +103,10 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
   }
  }
  await Promise.all(tasks);
+ // Resolve old single-set titles once; new lessons carry published set summaries.
+ if(identity?.verified)await Promise.all(data.lessons.filter(l=>l.hasFlashcards&&!Array.isArray(l.flashcardSets)).map(async lesson=>{
+  try{const deck=await readFlashcardDeck(lesson.id);if(deck?.published&&(deck.lessonId||deck.id)===lesson.id){lesson.flashcardSets=[{id:deck.id,title:deck.title,count:deck.cards?.length||0,published:true}];}}catch{/* Access checks remain authoritative; retry on the next refresh. */}
+ }));
  for(const lesson of data.lessons.filter(l=>l.hasManagedNotes&&l.notesPublished===undefined)){
   try{const note=await readLessonNote(lesson.id);if(note){lesson.notesPublished=note.published;lesson.notesReleaseAt=note.releaseAt;}}catch{/* Draft or unreleased notes stay hidden. */}
  }
