@@ -1,0 +1,25 @@
+import { createHash } from 'node:crypto';
+import type { Plugin } from 'vite';
+
+export function sharedOfflinePlugin():Plugin{return {
+ name:'shared-learning-offline',apply:'build',enforce:'post',
+ generateBundle(_options,bundle){
+  const files=Object.keys(bundle).filter(name=>/^assets\/.+\.(js|css)$/.test(name)).sort();
+  const version=createHash('sha256').update(files.join('|')).digest('hex').slice(0,14);
+  const assets=JSON.stringify(['/index.html',...files.map(name=>'/'+name)]);
+  this.emitFile({type:'asset',fileName:'shared-offline-sw.js',source:`
+const CACHE='td-shared-shell-${version}';
+const ASSETS=${assets};
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));});
+self.addEventListener('activate',event=>{event.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('td-shared-shell-')&&k!==CACHE).map(k=>caches.delete(k))))]));});
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==self.location.origin)return;
+ if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||['/','/free-lessons','/courses','/community','/learn'].includes(url.pathname))){
+  event.respondWith(fetch(request).then(async response=>{if(response.ok)return response;return (await caches.match('/index.html',{cacheName:CACHE}))||response;}).catch(()=>caches.match('/index.html',{cacheName:CACHE})));return;
+ }
+ if(ASSETS.includes(url.pathname))event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(request))||fetch(request)));
+});
+`});
+ },
+};}

@@ -18,6 +18,8 @@ import { publicLessonReady,publicQuizReady,studentAssignmentPath,studentLessonPa
 import { assignmentForStudent } from './assignment-audience';
 import { canOpenModule } from './course-enrollment';
 import { loginUrl } from './login-navigation';
+import { loadSharedCopy } from './shared-offline';
+import { SharedLearningTools,SharedOfflineStatus } from './SharedLearningTools';
 import './public-shared-learning.css';
 
 type Kind='lesson'|'quiz';
@@ -51,7 +53,7 @@ function PublicQuiz({quiz}:{quiz:Row}){
 function PublicLesson({lesson,note}:{lesson:Row;note:Row|null}){
  const video=youtubeId(lesson.recordingUrl||''),{data,demo}=useApp(),[quiz,setQuiz]=useState<Row|null>(null);
  useEffect(()=>{let active=true;setQuiz(null);if(!lesson.quizId)return;
-  async function load(){try{let row:Row|null=null;if(demo)row=data.assignments.find(a=>a.id===lesson.quizId)||null;else if(publicDb){const result=await getDoc(doc(publicDb,'assignments',lesson.quizId));row=result.exists()?{...result.data(),id:result.id}:null;}if(active&&publicQuizReady(row))setQuiz(row);}catch{/* Draft or unreleased quiz is not shown. */}}
+  async function load(){try{let row:Row|null=null;if(demo)row=data.assignments.find(a=>a.id===lesson.quizId)||null;else {const result=await loadSharedCopy('quiz',lesson.quizId,async()=>{if(!publicDb)return null;const snapshot=await getDoc(doc(publicDb,'assignments',lesson.quizId));return snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null;});row=result.copy?.record||null;}if(active&&publicQuizReady(row))setQuiz(row);}catch{/* Draft or unreleased quiz is not shown. */}}
   void load();return()=>{active=false;};
  },[lesson.id,lesson.quizId,demo]);
  return <div className="shared-lesson-body">{video&&<div className="shared-video"><iframe title={lesson.recordingTitle||lesson.title} src={`https://www.youtube-nocookie.com/embed/${video}`} loading="lazy" allowFullScreen/></div>}{lesson.recordingDescription&&<p className="preserve-lines">{lesson.recordingDescription}</p>}
@@ -63,24 +65,29 @@ function PublicLesson({lesson,note}:{lesson:Row;note:Row|null}){
 
 export function PublicSharedLearning({kind}:{kind:Kind}){
  const {id=''}=useParams(),{data,demo,identity,studentId}=useApp();
- const [record,setRecord]=useState<Row|null>(null),[note,setNote]=useState<Row|null>(null),[loading,setLoading]=useState(true);
+ const [record,setRecord]=useState<Row|null>(null),[note,setNote]=useState<Row|null>(null),[loading,setLoading]=useState(true),[cached,setCached]=useState(false);
  const brand={...brandDefaults,...data.settings.find(s=>s.id==='brand')};
- useEffect(()=>{let active=true;setLoading(true);setRecord(null);setNote(null);
+ useEffect(()=>{let active=true;setLoading(true);setRecord(null);setNote(null);setCached(false);
   async function load(){try{
    const source=kind==='lesson'?'lessons':'assignments';let row:Row|null=null;
    if(demo)row=data[source].find(item=>item.id===id)||null;
-   else if(publicDb){const result=await getDoc(doc(publicDb,source,id));row=result.exists()?{...result.data(),id:result.id}:null;}
+   else {
+    const loaded=await loadSharedCopy(kind,id,async()=>{if(!publicDb)return null;const result=await getDoc(doc(publicDb,source,id));return result.exists()?{...result.data(),id:result.id}:null;},async()=>{if(!publicDb)return null;const result=await getDoc(doc(publicDb,'lessonNotes',id));return result.exists()?{...result.data(),id:result.id}:null;});
+    row=loaded.copy?.record||null;if(active){setCached(loaded.cached);setNote(loaded.copy?.note||null);}
+   }
    if(!active)return;
    if(kind==='lesson'?!publicLessonReady(row):!publicQuizReady(row)){setRecord(null);return;}
    setRecord(row);
-   if(kind==='lesson'&&row?.hasManagedNotes&&publicDb&&!demo){try{const result=await getDoc(doc(publicDb,'lessonNotes',id));if(active&&result.exists())setNote({...result.data(),id:result.id});}catch{/* Unreleased notes stay hidden. */}}
   }catch{if(active)setRecord(null);}finally{if(active)setLoading(false);}}
-  void load();return()=>{active=false;};
+  void load();
+  const reconnect=()=>{void load();};window.addEventListener('online',reconnect);
+  return()=>{active=false;window.removeEventListener('online',reconnect);};
  },[id,kind,demo]);
  const whatsapp=safeLink(brand.whatsappChannel||'')||brandDefaults.whatsappChannel;
  const workspaceAccess=!!record&&!!identity&&!identity.teacher&&!!studentId&&(kind==='quiz'?assignmentForStudent(record,data,studentId):record.batchId?!!data.batches.find(b=>b.id===record.batchId&&canOpenModule(data,studentId,b)):data.courseAccess.some(a=>a.studentId===studentId&&a.courseId===record.courseId&&a.active));
  return <PublicLayout><main className="container section shared-learning-page"><div className="shared-learning-header"><span className="eyebrow">TD NIHONGO HUB · SHARED LEARNING</span><h1>{loading?'Opening your learning link…':record?record.title:'This link is not available yet'}</h1><p>{record?kind==='quiz'?'Learn and check your understanding, wherever you are.':record.module||'Japanese learning, one lesson at a time.':'The teacher may still be preparing this lesson or quiz. Please check the link again later.'}</p><div className="shared-brand-links"><Link className="button" to="/">TD Nihongo HUB website</Link><a className="button" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp channel <ExternalLink size={15}/></a>{workspaceAccess&&<Link className="button" to={kind==='lesson'?studentLessonPath(record):studentAssignmentPath(record.id)}>Open in my workspace</Link>}</div></div>
+  {!loading&&!demo&&<SharedOfflineStatus cached={cached} available={!!record}/>}
   {record&&<article className="shared-learning-card"><div className="shared-learning-card-head"><BookOpen size={22}/><span>{kind==='quiz'?'Shared quiz · no enrolment needed':'Shared lesson · no enrolment needed'}</span></div>{kind==='quiz'?<PublicQuiz key={record.id} quiz={record}/>:<PublicLesson lesson={record} note={note}/>}</article>}
   {!record&&!loading&&<div className="shared-fallback"><Link className="button primary" to="/free-lessons">Explore free lessons</Link>{kind==='quiz'&&<Link className="button" to={loginUrl(studentAssignmentPath(id))}>Sign in for a class assignment</Link>}<a href={brand.youtube||brandDefaults.youtube} target="_blank" rel="noopener noreferrer">Visit our YouTube channel ↗</a></div>}
- </main></PublicLayout>;
+ </main><SharedLearningTools/></PublicLayout>;
 }

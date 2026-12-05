@@ -10,16 +10,18 @@ import { brandDefaults } from './brand';
 import { safeLink } from './domain';
 import type { Row } from './domain';
 import { publicFlashcardsReady } from './flashcard-sharing';
+import { loadSharedCopy } from './shared-offline';
+import { SharedLearningTools,SharedOfflineStatus } from './SharedLearningTools';
 import './public-shared-learning.css';
 
 export function SharedFlashcards(){
- const {id=''}=useParams();const {data,demo}=useApp();const [deck,setDeck]=useState<Row|null>(null),[loading,setLoading]=useState(true);
+ const {id=''}=useParams();const {data,demo}=useApp();const [deck,setDeck]=useState<Row|null>(null),[loading,setLoading]=useState(true),[cached,setCached]=useState(false);
  const brand={...brandDefaults,...data.settings.find(s=>s.id==='brand')};
- useEffect(()=>{let active=true;setLoading(true);setDeck(null);async function load(){try{
+ useEffect(()=>{let active=true;setLoading(true);setDeck(null);setCached(false);async function load(){try{
   let row:Row|null=null;
   if(demo){row=data.flashcardDecks.find(d=>d.id===id)||null;if(!data.lessons.some(l=>l.id===row?.lessonId&&l.published))row=null;}
-  else if(publicDb){const result=await getDoc(doc(publicDb,'flashcardDecks',id));if(result.exists())row={...result.data(),id:result.id};}
-  if(active&&publicFlashcardsReady(row))setDeck(row);
- }catch{/* Private, unpublished or disabled sets stay unavailable. */}finally{if(active)setLoading(false);}}void load();return()=>{active=false;};},[id,demo]);
- return <PublicLayout><main className="container section shared-learning-page"><header className="shared-learning-header"><span className="eyebrow">TD NIHONGO HUB · SHARED FLASHCARDS</span><h1>{loading?'Opening your flashcards…':deck?.title||'This flashcard link is unavailable'}</h1><p>{deck?'Flip, learn and practise choosing kanji from hiragana or Sinhala meanings.':'The teacher may still be preparing this set or may have disabled its public link.'}</p><div className="shared-brand-links"><Link className="button" to="/">TD Nihongo HUB website</Link><a className="button" href={safeLink(brand.whatsappChannel||'')||brandDefaults.whatsappChannel} target="_blank" rel="noopener noreferrer">WhatsApp channel</a></div></header>{deck?<article className="shared-learning-card"><div className="shared-learning-card-head"><BookOpen size={22}/>Shared flashcards · no enrolment needed</div><p className="pad form-note">Your practice score stays in this session. Sign in to your class to use its completion ticks.</p><FlashcardPractice key={deck.id} deck={deck}/></article>:!loading&&<div className="shared-fallback"><Link className="button primary" to="/free-lessons">Explore free lessons</Link></div>}</main></PublicLayout>;
+  else {const result=await loadSharedCopy('flashcards',id,async()=>{if(!publicDb)return null;const snapshot=await getDoc(doc(publicDb,'flashcardDecks',id));return snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null;});row=result.copy?.record||null;if(active)setCached(result.cached);}
+  if(active)setDeck(publicFlashcardsReady(row)?row:null);
+ }catch{if(active)setDeck(null);}finally{if(active)setLoading(false);}}void load();const reconnect=()=>{void load();};window.addEventListener('online',reconnect);return()=>{active=false;window.removeEventListener('online',reconnect);};},[id,demo]);
+ return <PublicLayout><main className="container section shared-learning-page"><header className="shared-learning-header"><span className="eyebrow">TD NIHONGO HUB · SHARED FLASHCARDS</span><h1>{loading?'Opening your flashcards…':deck?.title||'This flashcard link is unavailable'}</h1><p>{deck?'Flip, learn and practise choosing kanji from hiragana or Sinhala meanings.':'The teacher may still be preparing this set or may have disabled its public link.'}</p><div className="shared-brand-links"><Link className="button" to="/">TD Nihongo HUB website</Link><a className="button" href={safeLink(brand.whatsappChannel||'')||brandDefaults.whatsappChannel} target="_blank" rel="noopener noreferrer">WhatsApp channel</a></div></header>{!loading&&!demo&&<SharedOfflineStatus cached={cached} available={!!deck}/>} {deck?<article className="shared-learning-card"><div className="shared-learning-card-head"><BookOpen size={22}/>Shared flashcards · no enrolment needed</div><p className="pad form-note">Your practice score stays in this session. Sign in to your class to use its completion ticks.</p><FlashcardPractice key={deck.id} deck={deck}/></article>:!loading&&<div className="shared-fallback"><Link className="button primary" to="/free-lessons">Explore free lessons</Link></div>}</main><SharedLearningTools/></PublicLayout>;
 }
