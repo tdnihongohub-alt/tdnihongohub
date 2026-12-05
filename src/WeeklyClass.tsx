@@ -1,3 +1,4 @@
+import { CopyFlashcardLink } from './CopyFlashcardLink';
 import { FlashcardEditor,FlashcardPlayer } from './KanjiFlashcards';
 import { Syllabus } from './Syllabus';
 import { DuplicateTopic,PublishTopic } from './DuplicateTopic';
@@ -101,6 +102,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    <div><strong>{t.title}</strong><small>{t.kind==='assignment'?(t.row.kind==='form'?'Quiz':'Assignment / homework')+(assignmentSection(data,t.row)?' · '+assignmentSection(data,t.row):'')+' · '+scheduleLabel(assignmentDeadline(t.row)):t.kind==='recording'?'Lesson recording':t.kind==='flashcards'?'Kanji practice':t.kind==='notes'?'Typed notes':'Lesson material'}{teacher&&(t.kind==='flashcards'?!t.flashcardPublished:!t.row.published)?' · Draft':''}</small>{t.kind==='notes'&&<LessonNote lesson={t.row}/>}</div>
    {t.kind==='flashcards'?<button className="button small" onClick={()=>setFlashcardPlay({lesson:t.row,deckId:t.flashcardId})}>Practise cards</button>:t.kind==='assignment'?(teacher?<button className="button small" onClick={()=>setWorkEdit(t.row)}>Edit</button>:<Link className="button small" to={'/student/assignments?assignment='+encodeURIComponent(t.recordId)}>Open</Link>):t.kind==='recording'?<button className="button small" onClick={()=>setWatching(t.row)}><Play size={14}/>Watch</button>:t.url?<OutLink className="button small" url={t.url}>Open tute</OutLink>:null}
    {teacher&&t.kind!=='assignment'&&<button className="text-link" onClick={()=>t.kind==='flashcards'?setFlashcardEdit({lesson:t.row,deckId:t.flashcardId}):setLessonEdit(t.row)}>Edit</button>}
+   {teacher&&t.kind==='flashcards'&&<CopyFlashcardLink deckId={t.flashcardId||t.recordId}/>}
    {teacher&&t.kind==='recording'&&<button className="button small" onClick={()=>{setAddingNote(true);setSectionAnchor(undefined);setLessonEdit(t.row);}}>Add note</button>}
    {teacher&&t.kind==='recording'&&<RemoveRecordingButton lesson={t.row} batchId={batchId}/>}
    {teacher&&t.kind==='assignment'&&<CopyQuizLink target={{kind:'assignment',id:t.recordId}} title={t.title} label={usesQuestionResponses(t.row)?'Copy quiz link':'Copy assignment link'}/>} {teacher&&<button className="text-link" onClick={()=>setCopy({row:t.row,table:t.kind==='assignment'?'assignments':'lessons'})}>{t.kind==='flashcards'?'Copy lesson & sets':'Transfer / copy'}</button>}{teacher&&t.kind==='assignment'&&<DeleteAssignmentButton assignment={t.row}/>}

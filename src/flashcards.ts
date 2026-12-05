@@ -50,7 +50,7 @@ export function copyFlashcards(data:Data,original:Row,copy:Row):{table:Table;row
  const advertised=lessonFlashcardSets(data,original);
  if(advertised.some(s=>!sources.some(d=>d.id===s.id)))throw Error('Saved flashcards could not be loaded. Refresh before copying this lesson.');
  Object.assign(copy,flashcardMetadata([]));
- return sources.map((source,index)=>({table:'flashcardDecks',row:{...structuredClone(source),id:source.id===original.id?copy.id:copy.id+'__deck_'+index,lessonId:copy.id,courseId:copy.courseId,batchId:copy.batchId||'',published:false,copiedFrom:source.id}}));
+ return sources.map((source,index)=>({table:'flashcardDecks',row:{...structuredClone(source),id:source.id===original.id?copy.id:copy.id+'__deck_'+index,lessonId:copy.id,courseId:copy.courseId,batchId:copy.batchId||'',published:false,publicShare:false,copiedFrom:source.id}}));
 }
 export function remapSyllabusLinks(row:Row,lessons:Map<string,string>,quizzes:Map<string,string>){
  for(const field of ['syllabusNoteId','syllabusVideoId'])if(row[field])row[field]=lessons.get(row[field])||'';

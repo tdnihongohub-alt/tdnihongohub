@@ -173,7 +173,7 @@ service cloud.firestore {
      && resource.data.courseId == lesson.courseId && resource.data.batchId == lesson.get('batchId','')
      && courseAllowed(lesson.courseId) && assignmentAudience(lesson);
    }
-   allow get: if teacher() || deckAllowed();
+   allow get: if teacher() || (resource.data.published == true && resource.data.get('publicShare',false) == true && get(/databases/$(database)/documents/lessons/$(resource.data.lessonId)).data.published == true) || deckAllowed();
    allow list,write: if teacher();
   }
   match /practiceSeries/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
