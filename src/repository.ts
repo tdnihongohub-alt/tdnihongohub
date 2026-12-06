@@ -14,7 +14,7 @@ import type { Data, Row, Table } from './domain';
 import { registrationApproval, studentDeletion } from './registration-approval';
 import { sameSession, validateTimetableChanges } from './timetable-management';
 import type { TimetableChange } from './timetable-management';
-import { cachedPublicRows,rememberPublicRows } from './public-catalog-cache';
+import { cachedPublicRows,rememberPublicRows,fallbackPublicRows } from './public-catalog-cache';
 import { lessonDeletionPlan, sameLessonRecord } from './lesson-deletion';
 import { assignmentDeletionBlocker } from './assignment-deletion';
 import { recordingRemovalUpdates, sameRecordingSource } from './recording-removal';
@@ -30,7 +30,7 @@ async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'co
   return rows;
  }catch{
   onFallback?.();
-  if(table==='courses'||table==='batches'||table==='lessons'){const hosted=await readHostedLearning();return [...new Map([...cachedPublicRows(table),...(hosted?.[table]||[])].map(row=>[row.id,row])).values()];}return [];
+  if(table==='courses'||table==='batches'||table==='lessons')return fallbackPublicRows(table,await readHostedLearning());return [];
  }
 }
 export async function readFlashcardDeck(id:string):Promise<Row|null>{if(!db)return null;const deck=await getDocFromServer(doc(db,'flashcardDecks',id));return deck.exists()?{...deck.data(),id:deck.id}:null;}
@@ -41,7 +41,7 @@ export async function readLessonNote(id:string):Promise<Row|null>{
 }
 export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>void,onIncomplete?:()=>void):Promise<Data> {
  const data=emptyData();data.lessons=cachedPublicRows('lessons');if(!db)return data;
- if(identity?.teacher){await Promise.all(tables.filter(t=>t!=='lessonNotes').map(async t=>{data[t]=await readRows(t);}));return data;}
+ if(identity?.teacher){await Promise.all(tables.filter(t=>t!=='lessonNotes').map(async t=>{data[t]=await readRows(t);}));rememberPublicRows('courses',data.courses);return data;}
  let incomplete=false;
 
  // Resolve access before fetching class materials and other workspace records.

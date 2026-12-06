@@ -24,6 +24,9 @@ self.addEventListener('fetch',event=>{
  if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||/^\\/courses\\/[^/]+\\/learn\\/?$/.test(url.pathname)||['/','/free-lessons','/writing','/courses','/community','/learn'].includes(url.pathname.endsWith('/')?url.pathname.slice(0,-1)||'/':url.pathname))){
   event.respondWith(fetch(request).then(async response=>{if(response.ok)return response;return (await caches.match('/index.html',{cacheName:CACHE}))||response;}).catch(()=>caches.match('/index.html',{cacheName:CACHE})));return;
  }
+ if(url.pathname==='/published-learning/catalog.json'){
+  event.respondWith(caches.open(CACHE).then(async cache=>{try{const response=await fetch(request);if(response.ok){await cache.put(request,response.clone());return response;}return (await cache.match(request))||response;}catch(error){const saved=await cache.match(request);if(saved)return saved;throw error;}}));return;
+ }
  if(ASSETS.includes(url.pathname))event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(request))||fetch(request)));
 });
 `});

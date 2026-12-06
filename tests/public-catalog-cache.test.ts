@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cachedPublicRows, rememberPublicRows } from '../src/public-catalog-cache';
+import { cachedPublicRows, rememberPublicRows,fallbackPublicRows } from '../src/public-catalog-cache';
+import type { HostedLearning } from '../src/hosted-learning';
 
 const saved = new Map<string, string>();
 const storage = {
@@ -12,10 +13,11 @@ afterEach(() => { saved.clear(); Reflect.deleteProperty(globalThis, 'localStorag
 describe('saved public course catalog', () => {
   it('shows the verified published course snapshot on a first visit during a database outage', () => {
     expect(cachedPublicRows('courses').map(row => row.title)).toEqual([
-      '📚 AL Free Zone 🎓',
-      '2027 AL Squad (Paper)',
-      '2027 AL Squad (Theory)',
-      '2028 AL Squad (Theory)',
+      '📚 AL Squad 🎓',
+      '📚 OL Squad 🎓',
+      'N4 squad',
+      'N5 squad',
+      '✨ Work/ Study in Japan – Interview Preparation',
       'N4 (2026 - Dec)',
     ]);
     expect(cachedPublicRows('lessons')).toHaveLength(6);
@@ -44,5 +46,22 @@ describe('saved public course catalog', () => {
     ]);
     expect(cachedPublicRows('lessons').map(row => row.id)).toEqual(['public']);
     expect(cachedPublicRows('batches').map(row => row.id)).toEqual(['active']);
+  });
+  it('discards the old browser cache containing retired course names and fees',()=>{
+    Object.defineProperty(globalThis,'localStorage',{value:storage,configurable:true});
+    saved.set('td-nihongo-public-catalog-v1:courses',JSON.stringify([{id:'old-theory',title:'Old Theory',monthlyFee:5000,published:true}]));
+    expect(cachedPublicRows('courses')).toHaveLength(6);
+    expect(cachedPublicRows('courses').some(course=>course.id==='old-theory')).toBe(false);
+  });
+  it('replaces an older complete list rather than bringing removed courses back',()=>{
+    Object.defineProperty(globalThis,'localStorage',{value:storage,configurable:true});
+    rememberPublicRows('courses',[{id:'removed',title:'Removed',published:true,active:true}]);
+    saved.set('td-nihongo-public-catalog-v2:courses:savedAt','2026-12-05T00:00:00Z');
+    const hosted={version:1,publishedAt:'2026-12-06T00:00:00Z',coursesComplete:true,courses:[{id:'current',title:'Current',active:true,published:true}],batches:[],lessons:[],assignments:[],lessonNotes:[],flashcardDecks:[]} as HostedLearning;
+    expect(fallbackPublicRows('courses',hosted).map(row=>row.id)).toEqual(['current']);
+    rememberPublicRows('courses',[{id:'newest',title:'Newest teacher edit',published:true,active:true,teacherNotes:'PRIVATE'},{id:'deactivated',title:'Old',active:false,published:true}]);
+    saved.set('td-nihongo-public-catalog-v2:courses:savedAt','2026-12-07T00:00:00Z');
+    expect(fallbackPublicRows('courses',hosted).map(row=>row.id)).toEqual(['newest']);
+    expect(JSON.stringify(cachedPublicRows('courses'))).not.toContain('PRIVATE');
   });
 });

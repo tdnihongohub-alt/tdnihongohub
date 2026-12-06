@@ -2,7 +2,7 @@ import type { Data,Row } from './domain';
 import { isPublicCourse,isPublicLearning,isPublicModule } from './public-learning-access';
 import { assignmentReleased } from './assignment-scheduling';
 
-export type HostedLearning=Pick<Data,'courses'|'batches'|'lessons'|'assignments'|'lessonNotes'|'flashcardDecks'> & {version:1;publishedAt:string};
+export type HostedLearning=Pick<Data,'courses'|'batches'|'lessons'|'assignments'|'lessonNotes'|'flashcardDecks'> & {version:1;publishedAt:string;coursesComplete?:boolean};
 let pending:Promise<HostedLearning|null>|undefined,loadedAt=0;
 export function validHostedLearning(value:unknown):value is HostedLearning{
  const row=value as HostedLearning;

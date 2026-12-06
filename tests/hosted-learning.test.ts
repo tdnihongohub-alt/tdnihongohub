@@ -21,6 +21,15 @@ function fixture(){
 }
 afterEach(()=>{vi.unstubAllGlobals();resetHostedLearning();});
 describe('Hosting delivery independent of Firestore quota',()=>{
+ it('exports current public course cards with a complete-list marker while keeping paid content private',()=>{
+  const data=fixture();data.courses.push({id:'paid-course',title:'Public paid option',active:true,published:true,access:'paid',monthlyFee:5000,teacherNotes:'SECRET'}, {id:'archived',title:'ARCHIVED',active:false,published:true},{id:'unpublished',title:'UNPUBLISHED',active:true,published:false});
+  data.batches.push({id:'private-module',courseId:'paid-course',active:true,access:'paid'});
+  data.lessons.push({id:'paid-body',courseId:'paid-course',batchId:'private-module',title:'PAID BODY',published:true});
+  const exported=publicLearningExport(data);
+  expect(exported.coursesComplete).toBe(true);
+  expect(exported.courses.map(course=>course.id)).toEqual(['c','paid-course']);
+  expect(JSON.stringify(exported)).not.toMatch(/SECRET|ARCHIVED|UNPUBLISHED|PAID BODY/);
+ });
  it('exports only published free content, never paid content, personal data or teacher metadata',()=>{
   const exported=publicLearningExport(fixture());
   expect(exported.lessons.map(l=>l.id)).toEqual(['l']);

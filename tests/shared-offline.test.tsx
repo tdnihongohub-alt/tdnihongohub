@@ -15,6 +15,18 @@ beforeEach(()=>{
  vi.stubGlobal('localStorage',storage);
 });
 describe('anonymous shared content offline',()=>{
+ it('refreshes the hosted catalogue online and keeps the last copy available offline',async()=>{
+  let source='';const plugin=sharedOfflinePlugin(),generate=plugin.generateBundle as Function;
+  generate.call({emitFile:(asset:{source:string})=>{source=asset.source;}},{},{'assets/app.js':{}});
+  const handlers:Record<string,Function>={},saved={ok:true,id:'saved'},live={ok:true,clone:()=>({id:'new copy'})};
+  const cache={match:vi.fn().mockResolvedValue(saved),put:vi.fn()},fetch=vi.fn().mockResolvedValue(live);
+  const self={location:{origin:'https://tdnihongohub.com'},addEventListener:(name:string,handler:Function)=>{handlers[name]=handler;}};
+  runInContext(source,createContext({self,caches:{open:async()=>cache},fetch,URL}));
+  const request={url:self.location.origin+'/published-learning/catalog.json',method:'GET',mode:'cors'};
+  const load=async()=>{let result:Promise<unknown>;handlers.fetch({request,respondWith:(promise:Promise<unknown>)=>{result=promise;}});return result!;};
+  expect(await load()).toBe(live);expect(cache.put).toHaveBeenCalledWith(request,{id:'new copy'});
+  fetch.mockRejectedValueOnce(Error('Offline'));expect(await load()).toBe(saved);
+ });
  it('opens a public quiz online then returns it without any network when offline',async()=>{
   const fetchRecord=vi.fn().mockResolvedValue(quiz);
   const live=await loadSharedCopy('quiz','quiz',fetchRecord,undefined,true);

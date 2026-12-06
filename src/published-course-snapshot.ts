@@ -1,11 +1,12 @@
 import type { Row } from './domain';
 
-// Public, active course labels and IDs verified in the teacher's course list on 2 Dec 2026.
+// Published, active free courses observed in the signed-in homepage on 6 Dec 2026.
 // Keep this small: full descriptions and materials are loaded from the live catalog.
 export const publishedCourseSnapshot:Row[]=[
- {id:'al',title:'📚 AL Free Zone 🎓',category:'Advanced Level',access:'free',monthlyFee:0,published:true,active:true},
- {id:'bb5f0c45-7ab',title:'2027 AL Squad (Paper)',category:'A/L',access:'free',monthlyFee:0,published:true,active:true},
- {id:'17d40fa9-6fc',title:'2027 AL Squad (Theory)',category:'A/L',access:'free',monthlyFee:0,published:true,active:true},
- {id:'9c745a38-1cd',title:'2028 AL Squad (Theory)',category:'A/L',access:'free',monthlyFee:0,published:true,active:true},
+ {id:'al',title:'📚 AL Squad 🎓',category:'Advanced Level',access:'free',monthlyFee:0,published:true,active:true},
+ {id:'4729e520-118',title:'📚 OL Squad 🎓',category:'O/L',access:'free',monthlyFee:0,published:true,active:true},
+ {id:'squad-n4',title:'N4 squad',category:'N4',access:'free',monthlyFee:0,published:true,active:true,squadKey:'n4'},
+ {id:'squad-n5',title:'N5 squad',category:'N5',access:'free',monthlyFee:0,published:true,active:true,squadKey:'n5'},
+ {id:'e7e2ab80-0ca',title:'✨ Work/ Study in Japan – Interview Preparation',category:'Job/ Student Visa',access:'free',monthlyFee:0,published:true,active:true},
  {id:'n4',title:'N4 (2026 - Dec)',category:'JLPT • JLCT • NAT• JFT • J.TEST • TOPJ',access:'free',monthlyFee:0,published:true,active:true},
 ];
