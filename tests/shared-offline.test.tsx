@@ -73,7 +73,7 @@ describe('offline application shell',()=>{
   const self={location:{origin:'https://tdnihongohub.com'},clients:{claim:vi.fn()},addEventListener:(name:string,handler:Function)=>{handlers[name]=handler;}};
   runInContext(source,createContext({self,caches,fetch,URL}));
   let install:Promise<unknown>|undefined;handlers.install({waitUntil:(promise:Promise<unknown>)=>{install=promise;}});await install;
-  expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js']);
+  expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js','/published-learning/catalog.json']);
   for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons']){
    const respondWith=vi.fn();handlers.fetch({request:{url:self.location.origin+path,method:'GET',mode:'navigate'},respondWith});expect(await respondWith.mock.calls[0][0]).toBe('offline shell');
   }

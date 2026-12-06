@@ -2,12 +2,14 @@ import { doc,getDoc } from '@firebase/firestore/lite';
 import { publicDb } from './firebase';
 import type { Row } from './domain';
 import { isPublicLearning } from './public-learning-access';
+import { hostedRecord,readHostedLearning } from './hosted-learning';
 import type { SharedKind } from './shared-offline';
 /** Resolve the current course/module lock before rendering or caching a public link. */
 export async function readPublicLearningRecord(kind:SharedKind,id:string):Promise<Row|null>{
- if(!publicDb)return null;
+ const published=hostedRecord(await readHostedLearning(),kind,id);
+ if(!publicDb)return published;
  const table=kind==='quiz'?'assignments':kind==='flashcards'?'flashcardDecks':'lessons';
- const result=await getDoc(doc(publicDb,table,id));if(!result.exists())return null;
+ const result=await getDoc(doc(publicDb,table,id));if(!result.exists())return published?.hostingOnly===true?published:null;
  const row:Row={...result.data(),id:result.id};
  const course=await getDoc(doc(publicDb,'courses',row.courseId));if(!course.exists())return null;
  const ids:string[]=Array.isArray(row.batchIds)&&row.batchIds.length?row.batchIds:row.batchId?[row.batchId]:[];

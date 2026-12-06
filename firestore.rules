@@ -12,7 +12,8 @@ service cloud.firestore {
   }
   function publicContent(d) {
    let ids = d.get('batchIds',[]);
-   return publicCourse(d.courseId) && d.get('access','free') != 'paid' && d.get('monthlyFee',0) == 0 &&
+   return publicCourse(d.courseId) && d.get('publicPaid',false) == false && d.get('monthlyFee',0) == 0 &&
+    (ids.size() > 0 || d.get('batchId','') != '' || d.get('access','free') != 'paid') &&
     (ids.size() > 0 ? ((ids.size() > 0 && publicModule(ids[0],d.courseId)) ||
       (ids.size() > 1 && publicModule(ids[1],d.courseId)) ||
       (ids.size() > 2 && publicModule(ids[2],d.courseId)) ||

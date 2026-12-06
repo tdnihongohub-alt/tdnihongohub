@@ -1,3 +1,4 @@
+import { hostedRecord,readHostedLearning } from './hosted-learning';
 import type { Row } from './domain';
 import { publicLessonReady,publicQuizReady } from './public-share';
 import { publicFlashcardsReady } from './flashcard-sharing';
@@ -42,12 +43,12 @@ export function publicAccessDenied(error:unknown){const code=String((error as {c
 
 /** Only network/quota failures may use an earlier explicitly public copy. */
 export async function loadSharedCopy(kind:SharedKind,id:string,fetchRecord:()=>Promise<Row|null>,fetchNote?:()=>Promise<Row|null>,online=typeof navigator==='undefined'||navigator.onLine):Promise<{copy:SharedCopy|null;cached:boolean}>{
- const fallback=()=>({copy:readSharedCopy(kind,id),cached:true});
+ const fallback=async()=>{const local=readSharedCopy(kind,id);if(local)return {copy:local,cached:true};const hosted=await readHostedLearning(),record=hostedRecord(hosted,kind,id);return {copy:record?publicCopy(kind,record,hosted?.lessonNotes.find(n=>n.id===id)||null):null,cached:true};};
  if(!online)return fallback();
  let record:Row|null;
  try{record=await fetchRecord();}catch(error){if(publicAccessDenied(error)){forgetSharedCopy(kind,id);return {copy:null,cached:false};}return fallback();}
  if(!record||record.id!==id||!sharedReady(kind,record)){forgetSharedCopy(kind,id);return {copy:null,cached:false};}
  let note:Row|null=null;
- if(kind==='lesson'&&record.hasManagedNotes&&fetchNote){try{note=await fetchNote();}catch(error){if(!publicAccessDenied(error))note=readSharedCopy(kind,id)?.note||null;}}
+ if(kind==='lesson'&&record.hasManagedNotes&&fetchNote){try{note=await fetchNote();}catch(error){if(!publicAccessDenied(error))note=readSharedCopy(kind,id)?.note||(await readHostedLearning())?.lessonNotes.find(n=>n.id===id)||null;}}
  return {copy:saveSharedCopy(kind,record,note),cached:false};
 }

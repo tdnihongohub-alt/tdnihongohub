@@ -1,3 +1,4 @@
+import { readHostedLearning } from './hosted-learning';
 import { redoDraft } from './redo-submission';
 import { accessAfterModuleEnrollment, canOpenModule } from './course-enrollment';
 import { limitedPolicyPlan,policyPatch,policySourceTables,studentPolicyPlan } from './student-access-policy';
@@ -29,7 +30,7 @@ async function readPublicRows(table:'courses'|'lessons'|'settings'|'batches'|'co
   return rows;
  }catch{
   onFallback?.();
-  return table==='courses'||table==='batches'||table==='lessons'?cachedPublicRows(table):[];
+  if(table==='courses'||table==='batches'||table==='lessons'){const hosted=await readHostedLearning();return [...new Map([...cachedPublicRows(table),...(hosted?.[table]||[])].map(row=>[row.id,row])).values()];}return [];
  }
 }
 export async function readFlashcardDeck(id:string):Promise<Row|null>{if(!db)return null;const deck=await getDocFromServer(doc(db,'flashcardDecks',id));return deck.exists()?{...deck.data(),id:deck.id}:null;}
