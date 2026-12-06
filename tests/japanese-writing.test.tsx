@@ -72,7 +72,7 @@ describe('public Japanese writing practice',()=>{
  it('opens the public library without an account and exposes the three script tabs',()=>{
   const html=renderToStaticMarkup(<AppContext.Provider value={{data:emptyData(),identity:null} as any}><MemoryRouter><JapaneseWriting/></MemoryRouter></AppContext.Provider>);
   expect(html).toContain('Hiragana writing cards');expect(html).toContain('Katakana');expect(html).toContain('Kanji');
-  expect(html.match(/class="writing-character-card /g)).toHaveLength(46);
+  expect(html.match(/class="writing-character-card /g)).toHaveLength(114);
   expect(html).toContain('CC BY-SA 3.0');expect(html).not.toContain('Teacher approval required');
   expect(pageMetadata('/writing').index).toBe(true);
  });
