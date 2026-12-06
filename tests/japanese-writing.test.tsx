@@ -2,26 +2,47 @@ import React from 'react';
 import { describe,it,expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { writingCharacters } from '../src/writing-characters';
+import { writingCharacters,n5Categories } from '../src/writing-characters';
+import n4 from '../src/writing-n4.json';
 import strokes from '../public/credits/kanjivg-strokes.json';
-import { JapaneseWriting,WritingDrawing } from '../src/JapaneseWriting';
+import { JapaneseWriting,WritingDrawing,writingStrokeCount } from '../src/JapaneseWriting';
 import { AppContext } from '../src/store';
 import { emptyData } from '../src/domain';
 import { pageMetadata } from '../src/search-metadata';
 
 describe('public Japanese writing practice',()=>{
- it('has the complete basic kana sets and 20 clearly labelled starter kanji',()=>{
-  expect(writingCharacters.filter(c=>c.system==='hiragana')).toHaveLength(46);
-  expect(writingCharacters.filter(c=>c.system==='katakana')).toHaveLength(46);
-  expect(writingCharacters.filter(c=>c.system==='kanji')).toHaveLength(20);
-  expect(new Set(writingCharacters.map(c=>c.character)).size).toBe(112);
+ it('has both full kana charts and separate teacher-selected N5 and N4 study sets',()=>{
+  for(const system of ['hiragana','katakana']){
+   expect(writingCharacters.filter(c=>c.system===system)).toHaveLength(114);
+   expect(writingCharacters.filter(c=>c.system===system&&c.kanaGroup==='basic')).toHaveLength(46);
+   expect(writingCharacters.filter(c=>c.system===system&&c.kanaGroup==='voiced')).toHaveLength(26);
+   expect(writingCharacters.filter(c=>c.system===system&&c.kanaGroup==='combinations')).toHaveLength(33);
+  }
+  expect(writingCharacters.filter(c=>c.level==='n5')).toHaveLength(109);
+  expect(writingCharacters.filter(c=>c.level==='n4').map(c=>c.character)).toEqual(n4.map(c=>c.character));
+  expect(n4).toHaveLength(166);
+  expect(new Set(writingCharacters.map(c=>`${c.system}:${c.level}:${c.character}`)).size).toBe(writingCharacters.length);
+  expect(writingCharacters.every(c=>c.reading&&(!c.level||c.meaning))).toBe(true);
   expect(writingCharacters.find(c=>c.character==='し')?.reading).toBe('shi');
   expect(writingCharacters.find(c=>c.character==='ツ')?.reading).toBe('tsu');
  });
+ it('retains every requested category and compound without duplicate cards within a set',()=>{
+  expect(n5Categories).toHaveLength(7);
+  for(const group of n5Categories)for(const character of group.characters.split(' ')){
+   const matches=writingCharacters.filter(c=>c.level==='n5'&&c.character===character);
+   expect(matches).toHaveLength(1);expect(matches[0].categories).toContain(group.title);
+  }
+  for(const character of ['父母','家族','公園','勉強','練習'])expect(writingCharacters.some(c=>c.level==='n5'&&c.character===character)).toBe(true);
+  expect(writingCharacters.find(c=>c.level==='n5'&&c.character==='山')?.categories).toEqual(['Places & Direction','Nature']);
+  expect(writingCharacters.find(c=>c.character==='ちゃ')?.aliases).toContain('chya');
+  expect(writingCharacters.find(c=>c.character==='チャ')?.reading).toBe('cha');
+  expect(writingCharacters.find(c=>c.character==='が')?.reading).toBe('ga');
+  expect(writingCharacters.find(c=>c.character==='だ')?.reading).toBe('da');
+ });
  it('includes ordered source paths and start labels for every character, with attribution',()=>{
   expect(strokes.source).toBe('KanjiVG');expect(strokes.license).toBe('CC BY-SA 3.0');
-  for(const entry of writingCharacters){
-   const drawing=strokes.characters[entry.character as keyof typeof strokes.characters];
+  for(const character of new Set(writingCharacters.flatMap(entry=>Array.from(entry.character)))){
+   const drawing=strokes.characters[character as keyof typeof strokes.characters];
    expect(drawing.paths.length).toBeGreaterThan(0);
    expect(drawing.labels.map(n=>n.number)).toEqual(drawing.paths.map((_,i)=>i+1));
    for(const d of drawing.paths){expect(d).toMatch(/^M/);expect(d).not.toMatch(/[<>]/);}
@@ -29,6 +50,17 @@ describe('public Japanese writing practice',()=>{
   expect(strokes.characters['あ'].paths).toHaveLength(3);
   expect(strokes.characters['ア'].paths).toHaveLength(2);
   expect(strokes.characters['一'].paths).toHaveLength(1);
+ });
+ it('animates compounds and combinations across glyph boundaries with continuous numbers',()=>{
+  for(const character of ['きゃ','ぎゅ','公園','練習']){
+   const first=Array.from(character)[0],count=writingStrokeCount(first),total=writingStrokeCount(character);
+   const html=renderToStaticMarkup(<WritingDrawing character={character} shown={count+1} animate/>);
+   expect(html).toContain('viewBox="0 0 218 109"');
+   expect(html.match(/class="writing-ghost"/g)).toHaveLength(total);
+   expect(html.match(/class="writing-draw-stroke"/g)).toHaveLength(1);
+   expect(html.match(/<text /g)).toHaveLength(count+1);
+   expect(html).toContain('>'+String(count+1)+'</text>');
+  }
  });
  it('limits an animated diagram to the selected stroke and preserves the full faint guide',()=>{
   const html=renderToStaticMarkup(<WritingDrawing character="あ" shown={1} animate/>);

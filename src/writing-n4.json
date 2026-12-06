@@ -1,0 +1,1164 @@
+[
+  {
+    "number": 1,
+    "character": "会",
+    "on": "カイ",
+    "kun": "あう",
+    "meaning": "හමුවීම / රැස්වීම"
+  },
+  {
+    "number": 2,
+    "character": "同",
+    "on": "ドウ",
+    "kun": "おなじ",
+    "meaning": "එකම / සමාන"
+  },
+  {
+    "number": 3,
+    "character": "事",
+    "on": "ジ",
+    "kun": "こと",
+    "meaning": "කාරණය / දෙය"
+  },
+  {
+    "number": 4,
+    "character": "自",
+    "on": "ジ・シ",
+    "kun": "みずから",
+    "meaning": "තමන්ම / ස්වයං"
+  },
+  {
+    "number": 5,
+    "character": "社",
+    "on": "シャ",
+    "kun": "—",
+    "meaning": "සමාගම / දේවාලය"
+  },
+  {
+    "number": 6,
+    "character": "発",
+    "on": "ハツ・ホツ",
+    "kun": "たつ",
+    "meaning": "පිටත්වීම / නිකුත් කිරීම"
+  },
+  {
+    "number": 7,
+    "character": "者",
+    "on": "シャ",
+    "kun": "もの",
+    "meaning": "පුද්ගලයා"
+  },
+  {
+    "number": 8,
+    "character": "地",
+    "on": "チ",
+    "kun": "—",
+    "meaning": "භූමිය"
+  },
+  {
+    "number": 9,
+    "character": "業",
+    "on": "ギョウ・ゴウ",
+    "kun": "わざ",
+    "meaning": "කාර්යය / ව්‍යාපාරය"
+  },
+  {
+    "number": 10,
+    "character": "方",
+    "on": "ホウ",
+    "kun": "かた",
+    "meaning": "දිශාව / පුද්ගලයා / ක්‍රමය"
+  },
+  {
+    "number": 11,
+    "character": "新",
+    "on": "シン",
+    "kun": "あたらしい・あらた",
+    "meaning": "අලුත්"
+  },
+  {
+    "number": 12,
+    "character": "場",
+    "on": "ジョウ",
+    "kun": "ば",
+    "meaning": "ස්ථානය"
+  },
+  {
+    "number": 13,
+    "character": "員",
+    "on": "イン",
+    "kun": "—",
+    "meaning": "සාමාජිකයා / සේවකයා"
+  },
+  {
+    "number": 14,
+    "character": "立",
+    "on": "リツ・リュウ",
+    "kun": "たつ・たてる",
+    "meaning": "නැගී සිටීම"
+  },
+  {
+    "number": 15,
+    "character": "開",
+    "on": "カイ",
+    "kun": "あく・あける・ひらく",
+    "meaning": "විවෘත කිරීම"
+  },
+  {
+    "number": 16,
+    "character": "手",
+    "on": "シュ",
+    "kun": "て",
+    "meaning": "අත"
+  },
+  {
+    "number": 17,
+    "character": "力",
+    "on": "リョク・リキ",
+    "kun": "ちから",
+    "meaning": "ශක්තිය / බලය"
+  },
+  {
+    "number": 18,
+    "character": "問",
+    "on": "モン",
+    "kun": "とう・とい",
+    "meaning": "ප්‍රශ්නය / ඇසීම"
+  },
+  {
+    "number": 19,
+    "character": "代",
+    "on": "ダイ・タイ",
+    "kun": "かわる・かえる",
+    "meaning": "වෙනුවට / යුගය"
+  },
+  {
+    "number": 20,
+    "character": "明",
+    "on": "メイ・ミョウ",
+    "kun": "あかるい・あける",
+    "meaning": "ආලෝකමත්"
+  },
+  {
+    "number": 21,
+    "character": "動",
+    "on": "ドウ",
+    "kun": "うごく",
+    "meaning": "චලනය වීම"
+  },
+  {
+    "number": 22,
+    "character": "京",
+    "on": "キョウ・ケイ",
+    "kun": "—",
+    "meaning": "අගනුවර"
+  },
+  {
+    "number": 23,
+    "character": "目",
+    "on": "モク・ボク",
+    "kun": "め",
+    "meaning": "ඇස"
+  },
+  {
+    "number": 24,
+    "character": "通",
+    "on": "ツウ",
+    "kun": "とおる・かよう",
+    "meaning": "පසුකර යාම / නිතර යාම"
+  },
+  {
+    "number": 25,
+    "character": "言",
+    "on": "ゲン・ゴン",
+    "kun": "いう",
+    "meaning": "කීම / වචනය"
+  },
+  {
+    "number": 26,
+    "character": "理",
+    "on": "リ",
+    "kun": "—",
+    "meaning": "හේතුව / තර්කය"
+  },
+  {
+    "number": 27,
+    "character": "体",
+    "on": "タイ・テイ",
+    "kun": "からだ",
+    "meaning": "ශරීරය"
+  },
+  {
+    "number": 28,
+    "character": "田",
+    "on": "デン",
+    "kun": "た",
+    "meaning": "කුඹුර"
+  },
+  {
+    "number": 29,
+    "character": "主",
+    "on": "シュ",
+    "kun": "ぬし・おも",
+    "meaning": "ප්‍රධාන / ස්වාමියා"
+  },
+  {
+    "number": 30,
+    "character": "題",
+    "on": "ダイ",
+    "kun": "—",
+    "meaning": "මාතෘකාව / ප්‍රශ්නය"
+  },
+  {
+    "number": 31,
+    "character": "意",
+    "on": "イ",
+    "kun": "—",
+    "meaning": "අදහස / කැමැත්ත"
+  },
+  {
+    "number": 32,
+    "character": "不",
+    "on": "フ・ブ",
+    "kun": "—",
+    "meaning": "නොවන / නැති"
+  },
+  {
+    "number": 33,
+    "character": "作",
+    "on": "サク・サ",
+    "kun": "つくる",
+    "meaning": "සෑදීම"
+  },
+  {
+    "number": 34,
+    "character": "用",
+    "on": "ヨウ",
+    "kun": "もちいる",
+    "meaning": "භාවිතය"
+  },
+  {
+    "number": 35,
+    "character": "度",
+    "on": "ド・ト",
+    "kun": "たび",
+    "meaning": "වාරය / අංශක"
+  },
+  {
+    "number": 36,
+    "character": "強",
+    "on": "キョウ・ゴウ",
+    "kun": "つよい・しいる",
+    "meaning": "ශක්තිමත්"
+  },
+  {
+    "number": 37,
+    "character": "公",
+    "on": "コウ",
+    "kun": "—",
+    "meaning": "පොදු"
+  },
+  {
+    "number": 38,
+    "character": "持",
+    "on": "ジ",
+    "kun": "もつ",
+    "meaning": "අල්ලාගෙන සිටීම / සතු වීම"
+  },
+  {
+    "number": 39,
+    "character": "野",
+    "on": "ヤ",
+    "kun": "の",
+    "meaning": "කෙත / විවෘත භූමිය"
+  },
+  {
+    "number": 40,
+    "character": "以",
+    "on": "イ",
+    "kun": "—",
+    "meaning": "මඟින් / සිට"
+  },
+  {
+    "number": 41,
+    "character": "思",
+    "on": "シ",
+    "kun": "おもう",
+    "meaning": "සිතීම"
+  },
+  {
+    "number": 42,
+    "character": "家",
+    "on": "カ・ケ",
+    "kun": "いえ・や",
+    "meaning": "නිවස / පවුල"
+  },
+  {
+    "number": 43,
+    "character": "世",
+    "on": "セイ・セ",
+    "kun": "よ",
+    "meaning": "ලෝකය / පරම්පරාව"
+  },
+  {
+    "number": 44,
+    "character": "多",
+    "on": "タ",
+    "kun": "おおい",
+    "meaning": "බොහෝ"
+  },
+  {
+    "number": 45,
+    "character": "正",
+    "on": "セイ・ショウ",
+    "kun": "ただしい",
+    "meaning": "නිවැරදි"
+  },
+  {
+    "number": 46,
+    "character": "安",
+    "on": "アン",
+    "kun": "やすい",
+    "meaning": "ලාභ / සන්සුන්"
+  },
+  {
+    "number": 47,
+    "character": "院",
+    "on": "イン",
+    "kun": "—",
+    "meaning": "ආයතනය / රෝහල"
+  },
+  {
+    "number": 48,
+    "character": "心",
+    "on": "シン",
+    "kun": "こころ",
+    "meaning": "හදවත / සිත"
+  },
+  {
+    "number": 49,
+    "character": "界",
+    "on": "カイ",
+    "kun": "—",
+    "meaning": "ලෝකය / සීමාව"
+  },
+  {
+    "number": 50,
+    "character": "教",
+    "on": "キョウ",
+    "kun": "おしえる",
+    "meaning": "ඉගැන්වීම"
+  },
+  {
+    "number": 51,
+    "character": "文",
+    "on": "ブン・モン",
+    "kun": "ふみ",
+    "meaning": "ලිවීම / වාක්‍යය"
+  },
+  {
+    "number": 52,
+    "character": "元",
+    "on": "ゲン・ガン",
+    "kun": "もと",
+    "meaning": "මුල / මූලාරම්භය"
+  },
+  {
+    "number": 53,
+    "character": "重",
+    "on": "ジュウ・チョウ",
+    "kun": "おもい・かさねる",
+    "meaning": "බර / නැවත නැවත"
+  },
+  {
+    "number": 54,
+    "character": "近",
+    "on": "キン・コン",
+    "kun": "ちかい",
+    "meaning": "ළඟ"
+  },
+  {
+    "number": 55,
+    "character": "考",
+    "on": "コウ",
+    "kun": "かんがえる",
+    "meaning": "සිතා බැලීම"
+  },
+  {
+    "number": 56,
+    "character": "画",
+    "on": "ガ・カク",
+    "kun": "えがく",
+    "meaning": "චිත්‍රය / රේඛාව"
+  },
+  {
+    "number": 57,
+    "character": "海",
+    "on": "カイ",
+    "kun": "うみ",
+    "meaning": "මුහුද"
+  },
+  {
+    "number": 58,
+    "character": "売",
+    "on": "バイ",
+    "kun": "うる",
+    "meaning": "විකිණීම"
+  },
+  {
+    "number": 59,
+    "character": "知",
+    "on": "チ",
+    "kun": "しる",
+    "meaning": "දැනගැනීම"
+  },
+  {
+    "number": 60,
+    "character": "道",
+    "on": "ドウ・トウ",
+    "kun": "みち",
+    "meaning": "මාර්ගය"
+  },
+  {
+    "number": 61,
+    "character": "集",
+    "on": "シュウ",
+    "kun": "あつまる・あつめる",
+    "meaning": "එකතු වීම / එකතු කිරීම"
+  },
+  {
+    "number": 62,
+    "character": "別",
+    "on": "ベツ",
+    "kun": "わかれる",
+    "meaning": "වෙන්වීම / වෙනස්"
+  },
+  {
+    "number": 63,
+    "character": "物",
+    "on": "ブツ・モツ",
+    "kun": "もの",
+    "meaning": "වස්තුව / දෙය"
+  },
+  {
+    "number": 64,
+    "character": "使",
+    "on": "シ",
+    "kun": "つかう",
+    "meaning": "භාවිතා කිරීම"
+  },
+  {
+    "number": 65,
+    "character": "品",
+    "on": "ヒン・ホン",
+    "kun": "しな",
+    "meaning": "භාණ්ඩය / ගුණාත්මකභාවය"
+  },
+  {
+    "number": 66,
+    "character": "計",
+    "on": "ケイ",
+    "kun": "はかる",
+    "meaning": "ගණනය / සැලසුම"
+  },
+  {
+    "number": 67,
+    "character": "死",
+    "on": "シ",
+    "kun": "しぬ",
+    "meaning": "මිය යාම"
+  },
+  {
+    "number": 68,
+    "character": "特",
+    "on": "トク",
+    "kun": "—",
+    "meaning": "විශේෂ"
+  },
+  {
+    "number": 69,
+    "character": "私",
+    "on": "シ",
+    "kun": "わたし・わたくし",
+    "meaning": "මම"
+  },
+  {
+    "number": 70,
+    "character": "始",
+    "on": "シ",
+    "kun": "はじめる・はじまる",
+    "meaning": "ආරම්භ කිරීම"
+  },
+  {
+    "number": 71,
+    "character": "朝",
+    "on": "チョウ",
+    "kun": "あさ",
+    "meaning": "උදෑසන"
+  },
+  {
+    "number": 72,
+    "character": "運",
+    "on": "ウン",
+    "kun": "はこぶ",
+    "meaning": "ප්‍රවාහනය / වාසනාව"
+  },
+  {
+    "number": 73,
+    "character": "終",
+    "on": "シュウ",
+    "kun": "おわる・おえる",
+    "meaning": "අවසන් වීම"
+  },
+  {
+    "number": 74,
+    "character": "台",
+    "on": "ダイ・タイ",
+    "kun": "—",
+    "meaning": "වේදිකාව / යන්ත්‍ර ගණන් කිරීම"
+  },
+  {
+    "number": 75,
+    "character": "広",
+    "on": "コウ",
+    "kun": "ひろい・ひろがる",
+    "meaning": "පුළුල්"
+  },
+  {
+    "number": 76,
+    "character": "住",
+    "on": "ジュウ",
+    "kun": "すむ",
+    "meaning": "පදිංචි වීම"
+  },
+  {
+    "number": 77,
+    "character": "真",
+    "on": "シン",
+    "kun": "ま",
+    "meaning": "සැබෑ"
+  },
+  {
+    "number": 78,
+    "character": "有",
+    "on": "ユウ・ウ",
+    "kun": "ある",
+    "meaning": "තිබීම"
+  },
+  {
+    "number": 79,
+    "character": "口",
+    "on": "コウ・ク",
+    "kun": "くち",
+    "meaning": "කට"
+  },
+  {
+    "number": 80,
+    "character": "少",
+    "on": "ショウ",
+    "kun": "すくない・すこし",
+    "meaning": "අඩු / ටිකක්"
+  },
+  {
+    "number": 81,
+    "character": "町",
+    "on": "チョウ",
+    "kun": "まち",
+    "meaning": "නගරය"
+  },
+  {
+    "number": 82,
+    "character": "料",
+    "on": "リョウ",
+    "kun": "—",
+    "meaning": "ගාස්තුව / ද්‍රව්‍ය"
+  },
+  {
+    "number": 83,
+    "character": "工",
+    "on": "コウ",
+    "kun": "—",
+    "meaning": "කර්මාන්තය"
+  },
+  {
+    "number": 84,
+    "character": "建",
+    "on": "ケン・コン",
+    "kun": "たてる",
+    "meaning": "ගොඩනැගීම"
+  },
+  {
+    "number": 85,
+    "character": "空",
+    "on": "クウ",
+    "kun": "そら・あく・から",
+    "meaning": "අහස / හිස්"
+  },
+  {
+    "number": 86,
+    "character": "急",
+    "on": "キュウ",
+    "kun": "いそぐ",
+    "meaning": "හදිසි / ඉක්මන්"
+  },
+  {
+    "number": 87,
+    "character": "止",
+    "on": "シ",
+    "kun": "とまる・とめる・やめる",
+    "meaning": "නතර කිරීම"
+  },
+  {
+    "number": 88,
+    "character": "送",
+    "on": "ソウ",
+    "kun": "おくる",
+    "meaning": "යැවීම"
+  },
+  {
+    "number": 89,
+    "character": "切",
+    "on": "セツ・サイ",
+    "kun": "きる・きれる",
+    "meaning": "කැපීම"
+  },
+  {
+    "number": 90,
+    "character": "転",
+    "on": "テン",
+    "kun": "ころぶ・うつる",
+    "meaning": "පෙරළීම / මාරු වීම"
+  },
+  {
+    "number": 91,
+    "character": "研",
+    "on": "ケン",
+    "kun": "とぐ",
+    "meaning": "පර්යේෂණය / මුවහත් කිරීම"
+  },
+  {
+    "number": 92,
+    "character": "足",
+    "on": "ソク",
+    "kun": "あし・たりる",
+    "meaning": "පාදය / ප්‍රමාණවත් වීම"
+  },
+  {
+    "number": 93,
+    "character": "究",
+    "on": "キュウ",
+    "kun": "きわめる",
+    "meaning": "ගැඹුරින් සොයා බැලීම"
+  },
+  {
+    "number": 94,
+    "character": "楽",
+    "on": "ガク・ラク",
+    "kun": "たのしい・たのしむ",
+    "meaning": "සතුට / සංගීතය"
+  },
+  {
+    "number": 95,
+    "character": "起",
+    "on": "キ",
+    "kun": "おきる・おこす",
+    "meaning": "නැගිටීම / අවදි වීම"
+  },
+  {
+    "number": 96,
+    "character": "着",
+    "on": "チャク・ジャク",
+    "kun": "きる・つく",
+    "meaning": "ඇඳීම / පැමිණීම"
+  },
+  {
+    "number": 97,
+    "character": "店",
+    "on": "テン",
+    "kun": "みせ",
+    "meaning": "වෙළඳසැල"
+  },
+  {
+    "number": 98,
+    "character": "病",
+    "on": "ビョウ",
+    "kun": "やむ・やまい",
+    "meaning": "රෝගය"
+  },
+  {
+    "number": 99,
+    "character": "質",
+    "on": "シツ",
+    "kun": "たち・ただす",
+    "meaning": "ගුණාත්මකභාවය / ස්වභාවය"
+  },
+  {
+    "number": 100,
+    "character": "待",
+    "on": "タイ",
+    "kun": "まつ",
+    "meaning": "බලා සිටීම"
+  },
+  {
+    "number": 101,
+    "character": "試",
+    "on": "シ",
+    "kun": "ためす",
+    "meaning": "පරීක්ෂා කිරීම / උත්සාහ කිරීම"
+  },
+  {
+    "number": 102,
+    "character": "族",
+    "on": "ゾク",
+    "kun": "—",
+    "meaning": "පවුල / කණ්ඩායම"
+  },
+  {
+    "number": 103,
+    "character": "銀",
+    "on": "ギン",
+    "kun": "—",
+    "meaning": "රිදී"
+  },
+  {
+    "number": 104,
+    "character": "早",
+    "on": "ソウ・サッ",
+    "kun": "はやい",
+    "meaning": "වේලාසන"
+  },
+  {
+    "number": 105,
+    "character": "映",
+    "on": "エイ",
+    "kun": "うつる・うつす・はえる",
+    "meaning": "පිළිබිඹු වීම / ප්‍රදර්ශනය"
+  },
+  {
+    "number": 106,
+    "character": "親",
+    "on": "シン",
+    "kun": "おや・したしい",
+    "meaning": "දෙමාපියන් / සමීප"
+  },
+  {
+    "number": 107,
+    "character": "験",
+    "on": "ケン・ゲン",
+    "kun": "ためす",
+    "meaning": "පරීක්ෂණය / අත්දැකීම"
+  },
+  {
+    "number": 108,
+    "character": "英",
+    "on": "エイ",
+    "kun": "—",
+    "meaning": "ඉංග්‍රීසි / විශිෂ්ට"
+  },
+  {
+    "number": 109,
+    "character": "医",
+    "on": "イ",
+    "kun": "—",
+    "meaning": "වෛද්‍ය"
+  },
+  {
+    "number": 110,
+    "character": "仕",
+    "on": "シ・ジ",
+    "kun": "つかえる",
+    "meaning": "සේවය / කාර්යය"
+  },
+  {
+    "number": 111,
+    "character": "去",
+    "on": "キョ・コ",
+    "kun": "さる",
+    "meaning": "ඉවත්ව යාම / අතීත"
+  },
+  {
+    "number": 112,
+    "character": "味",
+    "on": "ミ",
+    "kun": "あじ・あじわう",
+    "meaning": "රස"
+  },
+  {
+    "number": 113,
+    "character": "写",
+    "on": "シャ",
+    "kun": "うつす・うつる",
+    "meaning": "පිටපත් කිරීම / ඡායාරූපය"
+  },
+  {
+    "number": 114,
+    "character": "字",
+    "on": "ジ",
+    "kun": "あざ",
+    "meaning": "අකුර"
+  },
+  {
+    "number": 115,
+    "character": "答",
+    "on": "トウ",
+    "kun": "こたえる",
+    "meaning": "පිළිතුර"
+  },
+  {
+    "number": 116,
+    "character": "夜",
+    "on": "ヤ",
+    "kun": "よる・よ",
+    "meaning": "රාත්‍රිය"
+  },
+  {
+    "number": 117,
+    "character": "音",
+    "on": "オン・イン",
+    "kun": "おと",
+    "meaning": "ශබ්දය"
+  },
+  {
+    "number": 118,
+    "character": "注",
+    "on": "チュウ",
+    "kun": "そそぐ",
+    "meaning": "වත් කිරීම / අවධානය"
+  },
+  {
+    "number": 119,
+    "character": "帰",
+    "on": "キ",
+    "kun": "かえる・かえす",
+    "meaning": "ආපසු යාම"
+  },
+  {
+    "number": 120,
+    "character": "古",
+    "on": "コ",
+    "kun": "ふるい",
+    "meaning": "පැරණි"
+  },
+  {
+    "number": 121,
+    "character": "歌",
+    "on": "カ",
+    "kun": "うた・うたう",
+    "meaning": "ගීතය / ගායනා කිරීම"
+  },
+  {
+    "number": 122,
+    "character": "買",
+    "on": "バイ",
+    "kun": "かう",
+    "meaning": "මිලදී ගැනීම"
+  },
+  {
+    "number": 123,
+    "character": "悪",
+    "on": "アク・オ",
+    "kun": "わるい",
+    "meaning": "නරක"
+  },
+  {
+    "number": 124,
+    "character": "図",
+    "on": "ズ・ト",
+    "kun": "はかる",
+    "meaning": "රූපය / සිතියම"
+  },
+  {
+    "number": 125,
+    "character": "週",
+    "on": "シュウ",
+    "kun": "—",
+    "meaning": "සතිය"
+  },
+  {
+    "number": 126,
+    "character": "室",
+    "on": "シツ",
+    "kun": "むろ",
+    "meaning": "කාමරය"
+  },
+  {
+    "number": 127,
+    "character": "歩",
+    "on": "ホ・ブ",
+    "kun": "あるく",
+    "meaning": "ඇවිදීම"
+  },
+  {
+    "number": 128,
+    "character": "風",
+    "on": "フウ・フ",
+    "kun": "かぜ",
+    "meaning": "සුළඟ / ශෛලිය"
+  },
+  {
+    "number": 129,
+    "character": "紙",
+    "on": "シ",
+    "kun": "かみ",
+    "meaning": "කඩදාසි"
+  },
+  {
+    "number": 130,
+    "character": "黒",
+    "on": "コク",
+    "kun": "くろ・くろい",
+    "meaning": "කළු"
+  },
+  {
+    "number": 131,
+    "character": "花",
+    "on": "カ",
+    "kun": "はな",
+    "meaning": "මල"
+  },
+  {
+    "number": 132,
+    "character": "春",
+    "on": "シュン",
+    "kun": "はる",
+    "meaning": "වසන්තය"
+  },
+  {
+    "number": 133,
+    "character": "赤",
+    "on": "セキ・シャク",
+    "kun": "あか・あかい",
+    "meaning": "රතු"
+  },
+  {
+    "number": 134,
+    "character": "青",
+    "on": "セイ・ショウ",
+    "kun": "あお・あおい",
+    "meaning": "නිල්"
+  },
+  {
+    "number": 135,
+    "character": "館",
+    "on": "カン",
+    "kun": "やかた",
+    "meaning": "ගොඩනැගිල්ල / ශාලාව"
+  },
+  {
+    "number": 136,
+    "character": "屋",
+    "on": "オク",
+    "kun": "や",
+    "meaning": "නිවස / කඩය"
+  },
+  {
+    "number": 137,
+    "character": "色",
+    "on": "ショク・シキ",
+    "kun": "いろ",
+    "meaning": "පාට"
+  },
+  {
+    "number": 138,
+    "character": "走",
+    "on": "ソウ",
+    "kun": "はしる",
+    "meaning": "දිවීම"
+  },
+  {
+    "number": 139,
+    "character": "秋",
+    "on": "シュウ",
+    "kun": "あき",
+    "meaning": "සරත් සමය"
+  },
+  {
+    "number": 140,
+    "character": "夏",
+    "on": "カ・ゲ",
+    "kun": "なつ",
+    "meaning": "ගිම්හානය"
+  },
+  {
+    "number": 141,
+    "character": "習",
+    "on": "シュウ",
+    "kun": "ならう",
+    "meaning": "ඉගෙනීම"
+  },
+  {
+    "number": 142,
+    "character": "駅",
+    "on": "エキ",
+    "kun": "—",
+    "meaning": "දුම්රිය ස්ථානය"
+  },
+  {
+    "number": 143,
+    "character": "洋",
+    "on": "ヨウ",
+    "kun": "—",
+    "meaning": "බටහිර / සාගරය"
+  },
+  {
+    "number": 144,
+    "character": "旅",
+    "on": "リョ",
+    "kun": "たび",
+    "meaning": "සංචාරය"
+  },
+  {
+    "number": 145,
+    "character": "服",
+    "on": "フク",
+    "kun": "—",
+    "meaning": "ඇඳුම්"
+  },
+  {
+    "number": 146,
+    "character": "夕",
+    "on": "セキ",
+    "kun": "ゆう",
+    "meaning": "සවස"
+  },
+  {
+    "number": 147,
+    "character": "借",
+    "on": "シャク",
+    "kun": "かりる",
+    "meaning": "ණයට ගැනීම"
+  },
+  {
+    "number": 148,
+    "character": "曜",
+    "on": "ヨウ",
+    "kun": "—",
+    "meaning": "සතියේ දිනය"
+  },
+  {
+    "number": 149,
+    "character": "飲",
+    "on": "イン",
+    "kun": "のむ",
+    "meaning": "බීම"
+  },
+  {
+    "number": 150,
+    "character": "肉",
+    "on": "ニク",
+    "kun": "—",
+    "meaning": "මස්"
+  },
+  {
+    "number": 151,
+    "character": "貸",
+    "on": "タイ",
+    "kun": "かす",
+    "meaning": "ණයට දීම"
+  },
+  {
+    "number": 152,
+    "character": "堂",
+    "on": "ドウ",
+    "kun": "—",
+    "meaning": "ශාලාව"
+  },
+  {
+    "number": 153,
+    "character": "鳥",
+    "on": "チョウ",
+    "kun": "とり",
+    "meaning": "කුරුල්ලා"
+  },
+  {
+    "number": 154,
+    "character": "飯",
+    "on": "ハン",
+    "kun": "めし",
+    "meaning": "බත් / ආහාරය"
+  },
+  {
+    "number": 155,
+    "character": "勉",
+    "on": "ベン",
+    "kun": "つとめる",
+    "meaning": "උත්සාහය"
+  },
+  {
+    "number": 156,
+    "character": "冬",
+    "on": "トウ",
+    "kun": "ふゆ",
+    "meaning": "ශීත සමය"
+  },
+  {
+    "number": 157,
+    "character": "昼",
+    "on": "チュウ",
+    "kun": "ひる",
+    "meaning": "දහවල්"
+  },
+  {
+    "number": 158,
+    "character": "茶",
+    "on": "チャ",
+    "kun": "—",
+    "meaning": "තේ"
+  },
+  {
+    "number": 159,
+    "character": "弟",
+    "on": "テイ・ダイ",
+    "kun": "おとうと",
+    "meaning": "මල්ලි"
+  },
+  {
+    "number": 160,
+    "character": "牛",
+    "on": "ギュウ",
+    "kun": "うし",
+    "meaning": "ගවයා"
+  },
+  {
+    "number": 161,
+    "character": "魚",
+    "on": "ギョ",
+    "kun": "さかな・うお",
+    "meaning": "මාළු"
+  },
+  {
+    "number": 162,
+    "character": "兄",
+    "on": "ケイ・キョウ",
+    "kun": "あに",
+    "meaning": "අයියා"
+  },
+  {
+    "number": 163,
+    "character": "犬",
+    "on": "ケン",
+    "kun": "いぬ",
+    "meaning": "බල්ලා"
+  },
+  {
+    "number": 164,
+    "character": "妹",
+    "on": "マイ",
+    "kun": "いもうと",
+    "meaning": "නංගි"
+  },
+  {
+    "number": 165,
+    "character": "姉",
+    "on": "シ",
+    "kun": "あね",
+    "meaning": "අක්කා"
+  },
+  {
+    "number": 166,
+    "character": "漢",
+    "on": "カン",
+    "kun": "—",
+    "meaning": "චීන / කන්ජි"
+  }
+]
