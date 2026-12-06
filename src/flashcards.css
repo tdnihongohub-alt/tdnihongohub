@@ -11,3 +11,12 @@ button.kanji-flashcard{cursor:pointer}button.kanji-flashcard:hover{transform:tra
 @media(prefers-reduced-motion:reduce){.kanji-flashcard{transition:none}}
 
 .flashcard-choices button{overflow-wrap:anywhere;min-width:0}.flashcard-choices button[lang="si"]{font-size:clamp(1rem,3vw,1.35rem);line-height:1.7}
+
+/* Phrases must fit the card, not inherit a single-kanji viewport-sized font. */
+.flashcard-practice .kanji-flashcard{box-sizing:border-box;width:min(100%,400px);height:clamp(270px,52dvh,390px);min-height:0;aspect-ratio:auto;padding:22px;gap:12px;overflow:hidden;flex-shrink:0}
+.flashcard-practice .kanji-flashcard>small{flex:0 0 auto;max-width:100%;font-size:.8125rem;line-height:1.6}
+.flashcard-text-box{flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:auto;overscroll-behavior:contain;align-content:center}
+.flashcard-text-content{width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow-wrap:anywhere;word-break:normal;white-space:pre-line}
+.flashcard-practice .kanji-flashcard .flashcard-text-content>strong{display:block;width:100%;min-width:0;margin:0;font-family:'Noto Sans JP','Noto Sans Sinhala',sans-serif;font-size:var(--card-text-size,32px);line-height:1.45;font-weight:650;letter-spacing:normal;color:inherit}
+.flashcard-practice .kanji-flashcard .flashcard-text-content>span{display:block;max-width:100%;font-size:clamp(14px,calc(var(--card-text-size,32px)*.65),22px);line-height:1.75;color:inherit}
+.flashcard-practice-heading h2{overflow-wrap:anywhere;max-width:100%}
