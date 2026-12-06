@@ -74,7 +74,7 @@ describe('offline application shell',()=>{
   runInContext(source,createContext({self,caches,fetch,URL}));
   let install:Promise<unknown>|undefined;handlers.install({waitUntil:(promise:Promise<unknown>)=>{install=promise;}});await install;
   expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js','/published-learning/catalog.json']);
-  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons']){
+  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons','/writing','/writing/']){
    const respondWith=vi.fn();handlers.fetch({request:{url:self.location.origin+path,method:'GET',mode:'navigate'},respondWith});expect(await respondWith.mock.calls[0][0]).toBe('offline shell');
   }
   for(const path of ['/teacher/students','/student/payments','/login','https://firestore.googleapis.com/database']){

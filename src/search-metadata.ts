@@ -4,6 +4,7 @@ export const publicPages:Record<string,{title:string;description:string}>={
  '/':{title:'Learn Japanese',description:'Learn Japanese with TD Nihongo HUB. Explore online classes, original learning guides, free lessons and guided practice.'},
  '/courses':{title:'Japanese classes',description:'Explore Japanese courses at TD Nihongo HUB. Find class information, study goals and teacher-approved enrolment.'},
  '/free-lessons':{title:'Free Japanese video lessons',description:'Watch public TD Nihongo HUB lessons in grammar, kanji, conversation, Japanese culture and exam preparation.'},
+ '/writing':{title:'Hiragana, Katakana and Kanji writing',description:'Practise Japanese writing with colour-coded stroke order, animated replay and finger or mouse tracing. Free Hiragana, Katakana and starter Kanji cards.'},
  '/learn':{title:'Japanese learning guides',description:'Read free Japanese guides with worked examples and practice answers. Study kana, introductions, particles and N5/N4 preparation.'},
  '/community':{title:'Our community',description:'Join TD Nihongo HUB on YouTube and WhatsApp. Find your Japanese learning squad and follow our latest community updates.'},
  '/about':{title:'About TD Nihongo HUB',description:'Learn about the Japanese teaching approach at TD Nihongo HUB and explore live classes, recordings and guided practice.'},
