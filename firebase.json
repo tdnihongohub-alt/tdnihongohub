@@ -6,6 +6,10 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      { "source": "/free-lessons", "destination": "/courses?view=recordings", "type": 301 },
+      { "source": "/free-lessons/", "destination": "/courses?view=recordings", "type": 301 }
+    ],
     "rewrites": [
       {
         "source": "**",

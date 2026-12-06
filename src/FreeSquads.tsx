@@ -11,8 +11,8 @@ export function FreeSquads({compact=false}:{compact?:boolean}){
   return (ai<0?99:ai)-(bi<0?99:bi)||String(a.title).localeCompare(String(b.title));
  });
  if(!courses.length)return null;
- return <section className={`free-squads ${compact?'home-compact':''}`} aria-labelledby="free-squads-title"><div className="section-heading"><div><span className="eyebrow">FREE MODULES · EVERYONE IS WELCOME</span><h2 id="free-squads-title">Find your squad.</h2><p>Open published free lessons anytime. No sign-in or enrolment needed.</p></div></div><div className="course-grid">{courses.map(c=>{
+ return <section className={`free-squads ${compact?'home-compact':''}`} aria-labelledby="free-squads-title"><div className="section-heading"><div><span className="eyebrow">FREE MODULES · EVERYONE IS WELCOME</span><h2 id="free-squads-title">Free courses.</h2><p>Open published free lessons anytime. No sign-in or enrolment needed.</p></div></div><div className="course-grid">{courses.map(c=>{
   const count=counts[c.squadKey as keyof typeof counts];
-  return <article className="panel" key={c.id}><div className="pad"><span className="eyebrow">FREE · {c.category}</span><h3>{c.title}</h3><p><Users size={16}/> {count?`${count.toLocaleString('en-US')} community members`:'Open to new members'}</p><p>Weekly lessons, recordings and practice in one module.</p><Link className="button primary" to={`/courses/${c.id}/learn`}>Browse free lessons<ArrowUpRight size={16}/></Link></div></article>;
+  return <article className="panel" key={c.id}><div className="pad"><span className="eyebrow">FREE · {c.category}</span><h3>{c.title}</h3><p><Users size={16}/> {count?`${count.toLocaleString('en-US')} community members`:'Open to new members'}</p><p>Weekly lessons, recordings and practice in one module.</p><Link className="button primary" to={`/courses/${c.id}/learn`}>Open course<ArrowUpRight size={16}/></Link></div></article>;
  })}</div></section>;
 }

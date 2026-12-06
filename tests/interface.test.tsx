@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AppContext } from '../src/store';
 import { initialData } from '../src/seed';
-import { Home, Courses, CourseDetail, FreeLessons, About, Login, CommunityPage } from '../src/Public';
+import { Home, Courses, CourseDetail, About, Login, CommunityPage } from '../src/Public';
 import { TeacherHome, TeacherRecords, AccessRequests, Submissions } from '../src/Teacher';
 import { Attendance, BrandSettings, Payments, Schedule, Students } from '../src/Administration';
 import { StudentHome, MyClasses, LearningClass, StudentAssignments, StudentPayments } from '../src/Student';
@@ -29,10 +29,10 @@ describe('public website',()=>{
   expect(html).toContain('Learn with the squad.');expect(html).toContain('1,140');expect(html).toContain('1,260');
  });
  it('keeps privacy in the footer and shows a labelled sign-out action',()=>{const html=render(<Home/>);expect(html).toContain('public-sign-out');expect(html).toContain('>Sign out</button>');expect((html.match(/Privacy Policy/g)||[]).length).toBe(1);expect(html.indexOf('Privacy Policy')).toBeGreaterThan(html.indexOf('<footer'));});
- it('keeps the homepage focused on classes, free recordings and the community',()=>{const html=render(<Home/>);expect(html).toContain('Our courses');expect(html).not.toContain('Different goals.');expect(html).not.toContain('courses-section');expect(html).toContain('JLPT N5 Paper Discussion');expect(html).toContain('Learn with the squad.');expect(html).toContain('YouTube subscribers');expect(html).toContain('Choosing a Japanese exam?');for(const removed of ['Make a little progress today.','WHAT YOU GET WITH TD NIHONGO HUB','Illustrative portal preview','Save a course or request access','A FEW HELPFUL ANSWERS'])expect(html).not.toContain(removed);expect(html).toContain('href="/learn"');expect(html).not.toContain('Guaranteed results');});
+ it('keeps the homepage focused on classes, free recordings and the community',()=>{const html=render(<Home/>);expect(html).toContain('Free courses');expect(html).not.toContain('Different goals.');expect(html).not.toContain('courses-section');expect(html).toContain('JLPT N5 Paper Discussion');expect(html).toContain('Learn with the squad.');expect(html).toContain('YouTube subscribers');expect(html).toContain('Choosing a Japanese exam?');for(const removed of ['Make a little progress today.','WHAT YOU GET WITH TD NIHONGO HUB','Illustrative portal preview','Save a course or request access','A FEW HELPFUL ANSWERS'])expect(html).not.toContain(removed);expect(html).toContain('href="/learn"');expect(html).not.toContain('Guaranteed results');});
  it('renders the brand and class promotion without invented claims',()=>{const html=render(<Home/>);expect(html).toContain('TD NIHONGO');expect(html).toContain('Find your course');expect(html).toContain('Learn Japanese.');expect(html).toContain('日本語を、あなたの力に。');expect(html).toContain('Pause petals');expect(html).toContain('Live Zoom classes');expect(html).not.toContain('100% pass');});
  it('renders courses and course-specific details',()=>{expect(render(<Courses/>)).toContain('Japanese N5');expect(render(<CourseDetail/>,'/courses/n5','/courses/:id')).toContain('What you');});
- it('provides the channel link when recordings have not been supplied',()=>{expect(render(<FreeLessons/>)).toContain('https://www.youtube.com/@TDNihongoHUB');});
+ it('provides the channel link when recordings have not been supplied',()=>{expect(render(<Courses/>,'/courses?view=recordings')).toContain('https://www.youtube.com/@TDNihongoHUB');});
  it('renders the verified public phone without assuming WhatsApp access',()=>{const html=render(<About contact/>);expect(html).toContain('YouTube channel');expect(html).toContain('tel:+94703666043');expect(html).toContain('070 366 6043');expect(html).not.toContain('wa.me/');});
 });
 describe('teacher interface',()=>{

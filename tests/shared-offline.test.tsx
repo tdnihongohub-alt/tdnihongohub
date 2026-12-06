@@ -58,7 +58,7 @@ describe('anonymous shared content offline',()=>{
  });
  it('shows the corner discovery link without requiring an identity',()=>{
   const html=renderToStaticMarkup(<MemoryRouter><SharedLearningTools/></MemoryRouter>);
-  expect(html).toContain('Explore more');expect(html).toContain('href="/free-lessons"');expect(html).not.toContain('/login');
+  expect(html).toContain('Explore more');expect(html).toContain('href="/courses?access=Free"');expect(html).not.toContain('/login');
  });
 });
 
@@ -74,7 +74,7 @@ describe('offline application shell',()=>{
   runInContext(source,createContext({self,caches,fetch,URL}));
   let install:Promise<unknown>|undefined;handlers.install({waitUntil:(promise:Promise<unknown>)=>{install=promise;}});await install;
   expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js','/published-learning/catalog.json']);
-  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons','/writing','/writing/']){
+  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons','/courses?access=Free','/courses?view=recordings','/writing','/writing/']){
    const respondWith=vi.fn();handlers.fetch({request:{url:self.location.origin+path,method:'GET',mode:'navigate'},respondWith});expect(await respondWith.mock.calls[0][0]).toBe('offline shell');
   }
   for(const path of ['/teacher/students','/student/payments','/login','https://firestore.googleapis.com/database']){

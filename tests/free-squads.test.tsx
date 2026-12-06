@@ -33,11 +33,11 @@ describe('free squad onboarding',()=>{
  it('renders direct learning actions and community counts on all six squad cards',()=>{
   const data=emptyData();data.courses=freeSquadRecords().map(s=>s.course);data.settings=[{id:'communityStats',counts:{n5:115}}];
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:true} as any}><MemoryRouter><FreeSquads/></MemoryRouter></AppContext.Provider>);
-  expect(html).toContain('115 community members');expect(html).toContain('O/L squad');expect(html).toContain('/courses/squad-n3');expect((html.match(/Browse free lessons</g)||[])).toHaveLength(6);
+  expect(html).toContain('115 community members');expect(html).toContain('O/L squad');expect(html).toContain('/courses/squad-n3');expect((html.match(/Open course</g)||[])).toHaveLength(6);
  });
  it('also shows newly published free courses without a squad key',()=>{
   const data=emptyData();data.courses=[{id:'free-kanji',title:'Free Kanji Practice',category:'N4',access:'free',published:true,active:true,approvalRequired:false},{id:'hidden',title:'Hidden',category:'N4',access:'free',published:false,active:true}];
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:true} as any}><MemoryRouter><FreeSquads compact/></MemoryRouter></AppContext.Provider>);
-  expect(html).toContain('Free Kanji Practice');expect(html).toContain('Browse free lessons');expect(html).not.toContain('Hidden');
+  expect(html).toContain('Free Kanji Practice');expect(html).toContain('Open course');expect(html).not.toContain('Hidden');
  });
 });

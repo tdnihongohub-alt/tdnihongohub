@@ -1,7 +1,7 @@
 import { FestiveCorner } from './FestiveDecorations';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { ArrowUpRight, Flower2, Mountain, Sparkles, GraduationCap, Play, Pencil, BookOpen, Users } from 'lucide-react';
+import { ArrowUpRight, Flower2, Mountain, Sparkles, GraduationCap, Pencil, BookOpen, Users } from 'lucide-react';
 import { publicNavigation } from './public-navigation';
 
 const details=[
@@ -22,7 +22,7 @@ export function CulturalHero(){
   </div>
   <nav className="hero-feature-cards" aria-label="Explore TD Nihongo HUB">
    <span className="hero-feature-label">CHOOSE YOUR NEXT STEP</span>
-   {publicNavigation.map((item,index)=>{const Icon=[GraduationCap,Play,Pencil,BookOpen,Users][index];return <Link className={['feature-live','feature-recordings','feature-quizzes','feature-progress','feature-homework'][index]} key={item.to} to={item.to}><span className="hero-feature-icon"><Icon size={17}/></span><span><strong>{item.label}</strong><small>{['Free learning & paid options','Watch, learn & practise','Hiragana · Katakana · Kanji','A little help along the way','Learn with the squad'][index]}</small></span></Link>;})}
+   {publicNavigation.map((item,index)=>{const Icon=[GraduationCap,Pencil,BookOpen,Users][index];return <Link className={['feature-live','feature-quizzes','feature-progress','feature-homework'][index]} key={item.to} to={item.to}><span className="hero-feature-icon"><Icon size={17}/></span><span><strong>{item.label}</strong><small>{['Lessons, notes & practice together','Hiragana · Katakana · Kanji','A little help along the way','Learn with the squad'][index]}</small></span></Link>;})}
   </nav>
   <div className="culture-discovery"><div className="discovery-title"><Sparkles size={13}/><span>A LANGUAGE. A CULTURE. A NEW PERSPECTIVE.</span></div><div className="culture-tabs" role="group" aria-label="Discover Japanese culture">{details.map(d=><button key={d.id} className={d.id===selected?'active':''} aria-pressed={d.id===selected} aria-controls="culture-description" onClick={()=>setSelected(d.id)}><d.icon size={13}/><span>{d.name}</span><small>{d.jp}</small></button>)}</div><p id="culture-description" aria-live="polite">{active.description}</p></div>
  </div>;
