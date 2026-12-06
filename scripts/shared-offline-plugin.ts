@@ -1,14 +1,18 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
+import { festivalDesigns,generalHeroImage } from '../src/festival-designs';
 
 export function sharedOfflinePlugin():Plugin{return {
  name:'shared-learning-offline',apply:'build',enforce:'post',
  generateBundle(_options,bundle){
   const files=Object.keys(bundle).filter(name=>/^assets\/.+\.(js|css)$/.test(name)).sort();
   const publicCatalog=readFileSync(new URL('../public/published-learning/catalog.json',import.meta.url),'utf8');
-  const version=createHash('sha256').update(files.join('|')+publicCatalog).digest('hex').slice(0,14);
-  const assets=JSON.stringify(['/index.html',...files.map(name=>'/'+name),'/published-learning/catalog.json']);
+  const artwork=[generalHeroImage,...festivalDesigns.flatMap(design=>[design.image,design.thumbnail])];
+  const hash=createHash('sha256').update(files.join('|')+publicCatalog);
+  for(const asset of artwork)hash.update(readFileSync(new URL('../public'+asset,import.meta.url)));
+  const version=hash.digest('hex').slice(0,14);
+  const assets=JSON.stringify(['/index.html',...files.map(name=>'/'+name),'/published-learning/catalog.json',...artwork]);
   this.emitFile({type:'asset',fileName:'shared-offline-sw.js',source:`
 const CACHE='td-shared-shell-${version}';
 const ASSETS=${assets};

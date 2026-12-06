@@ -1,3 +1,4 @@
+import { activeCourses,activeModules } from './active-teaching';
 import { useState } from 'react';
 import { canOpenModule, paidModule } from './course-enrollment';
 import { key, lkr, monthNow, today } from './domain';
@@ -10,9 +11,9 @@ export function PaidModuleAssignment({student}:{student:Row}){
  const [moduleId,setModuleId]=useState('');
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
- const paid=data.batches.filter(b=>b.active!==false&&paidModule(data,b));
+ const paid=activeModules(data).filter(b=>paidModule(data,b));
  const candidates=paid.filter(b=>!canOpenModule(data,student.id,b));
- const courses=data.courses.filter(c=>c.active!==false&&candidates.some(b=>b.courseId===c.id));
+ const courses=activeCourses(data).filter(c=>candidates.some(b=>b.courseId===c.id));
  const memberships=paid.filter(b=>canOpenModule(data,student.id,b));
  async function assign(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setError('');

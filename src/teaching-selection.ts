@@ -1,3 +1,4 @@
+import { activeCourses,activeModules } from './active-teaching';
 import type { Data, Row } from './domain';
 import type { Field } from './ui';
 
@@ -11,8 +12,8 @@ export function teachingSelectionInitial(data:Data,row:Values):Values{
 }
 export function teachingSelectionFields(data:Data):Field[]{
  return [
-  {name:'courseId',label:'Course',type:'select',options:[{value:'',label:'No specific course'},...data.courses.slice().sort(byName).map(c=>({value:c.id,label:c.title}))],reset:['batchId','lessonId']},
-  {name:'batchId',label:'Module',type:'select',disabled:v=>!v.courseId,choices:v=>[{value:'',label:v.courseId?'No specific module':'Choose a course first'},...data.batches.filter(b=>v.courseId&&b.courseId===v.courseId).slice().sort(byName).map(b=>({value:b.id,label:b.name+(b.active===false?' (inactive)':'')}))],reset:['lessonId']},
+  {name:'courseId',label:'Course',type:'select',options:[{value:'',label:'No specific course'},...activeCourses(data).slice().sort(byName).map(c=>({value:c.id,label:c.title}))],reset:['batchId','lessonId']},
+  {name:'batchId',label:'Module',type:'select',disabled:v=>!v.courseId,choices:v=>[{value:'',label:v.courseId?'No specific module':'Choose a course first'},...activeModules(data).filter(b=>v.courseId&&b.courseId===v.courseId).slice().sort(byName).map(b=>({value:b.id,label:b.name+(b.active===false?' (inactive)':'')}))],reset:['lessonId']},
   {name:'lessonId',label:'Lesson',type:'select',disabled:v=>!v.courseId,choices:v=>[{value:'',label:v.courseId?'No specific lesson':'Choose a course first'},...data.lessons.filter(l=>v.courseId&&l.courseId===v.courseId&&(!l.batchId||l.batchId===v.batchId)).slice().sort(byName).map(l=>({value:l.id,label:l.title+(l.published===false?' (draft)':'')}))]},
  ];
 }

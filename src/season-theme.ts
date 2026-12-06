@@ -34,7 +34,11 @@ export function monthlyThemeFor(row?:Row|null,date=new Date()):MonthlyTheme{
 export function appearanceSeason(row?:Row|null,date=new Date()):Season{return row?.mode==='monthly'?monthlyThemeFor(row,date).season:validSeason(row?.season)?row.season:'general';}
 export function appearanceRecord(season:unknown,previous?:Row):Row{
  if(!validSeason(season))throw Error('Choose General, Spring, Summer, Autumn or Winter.');
- return {...previous,id:'appearance',mode:'manual',season,generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
+ return {...previous,id:'appearance',mode:'manual',season,manualFestivity:'none',generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
+}
+export function manualFestivalRecord(season:unknown,design:unknown,previous?:Row):Row{
+ if(!validFestivity(design))throw Error('Choose a festival design or General.');
+ return {...appearanceRecord(season,previous),manualFestivity:design};
 }
 export function monthlyAppearanceRecord(values:Record<number,MonthlyTheme>,previous?:Row):Row{
  const all:Record<string,MonthlyTheme>={};

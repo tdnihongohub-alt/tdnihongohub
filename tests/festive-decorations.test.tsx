@@ -37,7 +37,7 @@ describe('monthly festival illustrations',()=>{
   const data=emptyData();data.settings=[monthlyAppearanceRecord(monthlyThemes)];
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:true,identity:{teacher:true}} as any}><SeasonTheme><FestiveHeader/><FestiveCorner/><SeasonThemeEditor/></SeasonTheme></AppContext.Provider>);
   expect(html).toContain('festive-header');expect(html).toContain('festive-corner');expect(html).toContain('site-festive-decorations');expect(html).toContain('data-festival="christmas"');
-  expect(html).toContain('Show festive decorations across the website');expect(html).toContain('Christmas · trees, gifts &amp; lights');
+  expect(html).toContain('Show festive decorations across the website');expect(html).toContain('Twelve months. Twelve new scenes.');expect(html).toContain('Manual · Keep one design');
   expect(renderToStaticMarkup(<FestivityContext.Provider value="none"><FestiveHeader/><FestiveCorner/></FestivityContext.Provider>)).toBe('');
  });
 });

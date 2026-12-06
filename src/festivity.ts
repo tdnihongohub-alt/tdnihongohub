@@ -17,9 +17,11 @@ export const festivalOptions=[
 export type Festivity=typeof festivalOptions[number]['id'];
 export const defaultFestivities:Record<number,Festivity>={1:'new-year',2:'setsubun',3:'hinamatsuri',4:'hanami',5:'sakura',6:'rain',7:'tanabata',8:'matsuri',9:'tsukimi',10:'momiji',11:'shichigosan',12:'christmas'};
 export const validFestivity=(value:unknown):value is Festivity=>festivalOptions.some(option=>option.id===value);
-export function festivityFor(row?:Row|null,date=new Date()):Festivity{
- if(row?.mode!=='monthly'||row.decorationsEnabled===false)return 'none';
+export function selectedFestival(row?:Row|null,date=new Date()):Festivity{
+ if(row?.mode==='manual')return validFestivity(row.manualFestivity)?row.manualFestivity:'none';
+ if(row?.mode!=='monthly')return 'none';
  const month=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Colombo',month:'numeric'}).format(date));
  const saved=row.monthlyThemes?.[String(month)]?.decoration;
  return validFestivity(saved)?saved:defaultFestivities[month];
 }
+export function festivityFor(row?:Row|null,date=new Date()):Festivity{return row?.decorationsEnabled===false?'none':selectedFestival(row,date);}

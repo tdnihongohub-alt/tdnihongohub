@@ -1,3 +1,4 @@
+import { activeCourses,activeModules } from './active-teaching';
 import { LearningRhythm } from './LearningRhythm';
 import { ExamCountdowns } from './ExamCountdown';
 import { TimetableHomeworkEditor } from './TimetableHomeworkEditor';
@@ -32,9 +33,9 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
  const {data,identity,studentId}=useApp();
  const [params,setParams]=useSearchParams();
  const available=student?new Set(teachingModules(data,studentId,identity?.uid||'').map(module=>module.courseId)):null;
- const courses=data.courses.filter(course=>!available||available.has(course.id)).sort((a,b)=>a.title.localeCompare(b.title));
+ const courses=activeCourses(data).filter(course=>!available||available.has(course.id)).sort((a,b)=>a.title.localeCompare(b.title));
  const course=courses.find(row=>row.id===courseId);
- const modules=data.batches.filter(module=>(!courseId||module.courseId===courseId)&&(!student||canOpenModule(data,studentId,module)));
+ const modules=activeModules(data).filter(module=>(!courseId||module.courseId===courseId)&&(!student||canOpenModule(data,studentId,module)));
  const colour=(id:string)=>moduleColour(data.batches.find(module=>module.id===id));
  const moduleIds=new Set(modules.map(module=>module.id));
  const inCourse=(item:Row)=>(!student&&!courseId)||moduleIds.has(item.batchId);
