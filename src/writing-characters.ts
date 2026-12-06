@@ -1,8 +1,9 @@
 import n4Records from './writing-n4.json';
+import { alKanjiLessons,alKanjiExtraVocabulary } from './writing-al';
 
 export type WritingSystem='hiragana'|'katakana'|'kanji';
 export type KanaGroup='basic'|'voiced'|'combinations'|'small';
-export type KanjiLevel='n5'|'n4';
+export type KanjiLevel='n5'|'n4'|'al';
 export type WritingCharacter={character:string;reading:string;meaning?:string;system:WritingSystem;level?:KanjiLevel;categories?:string[];kanaGroup?:KanaGroup;aliases?:string[]};
 const basicRows=[
  ['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],
@@ -143,10 +144,14 @@ const n5Vocabulary=`一|いち|එක
 通|とおる / かよう / ツウ|පසුකර යනවා / නිතර යනවා`;
 const n5Metadata=new Map(n5Vocabulary.split('\n').map(line=>{const [character,reading,meaning]=line.split('|');return [character,{reading,meaning}];}));
 const n5Letters=[...new Set(n5Categories.flatMap(group=>group.characters.split(' ')))];
-export const writingCharacters:WritingCharacter[]=[
+const existingCharacters:WritingCharacter[]=[
  ...kana('hiragana'),...kana('katakana'),
  ...n5Letters.map(character=>({character,...n5Metadata.get(character)!,system:'kanji' as const,level:'n5' as const,categories:n5Categories.filter(group=>group.characters.split(' ').includes(character)).map(group=>group.title)})),
  ...n4Records.map(row=>({character:row.character,reading:[row.on,row.kun].filter(value=>value!=='—').join(' / '),meaning:row.meaning,system:'kanji' as const,level:'n4' as const})),
 ];
+const alMetadata=new Map(existingCharacters.filter(entry=>entry.system==='kanji').map(entry=>[entry.character,{reading:entry.reading,meaning:entry.meaning}]));
+for(const line of alKanjiExtraVocabulary.split('\n')){const [character,reading,meaning]=line.split('|');alMetadata.set(character,{reading,meaning});}
+export const alLessonLabel=(lesson:typeof alKanjiLessons[number])=>`Lesson ${lesson.number} · ${lesson.title}`;
+export const writingCharacters:WritingCharacter[]=[...existingCharacters,...[...new Set(alKanjiLessons.flatMap(lesson=>lesson.characters.split(' ')))].map(character=>({character,...alMetadata.get(character)!,system:'kanji' as const,level:'al' as const,categories:alKanjiLessons.filter(lesson=>lesson.characters.split(' ').includes(character)).map(alLessonLabel)}))];
 export const kanaGroups=[{id:'basic',label:'Basic · あ か た'},{id:'voiced',label:'Voiced · が だ ぱ'},{id:'combinations',label:'Combinations · きゃ きゅ きょ'},{id:'small',label:'Small kana · ぁ ゃ っ'}] as const;
-export const writingSystems=[{id:'hiragana',title:'Hiragana',jp:'ひらがな',description:'Basic sounds, voiced sounds and small-kana combinations.'},{id:'katakana',title:'Katakana',jp:'カタカナ',description:'Basic sounds, voiced sounds and small-kana combinations.'},{id:'kanji',title:'Kanji',jp:'漢字',description:'Choose your N5 study set or the separate N4 set. Readings shown are examples; the reading depends on the word.'}] as const;
+export const writingSystems=[{id:'hiragana',title:'Hiragana',jp:'ひらがな',description:'Basic sounds, voiced sounds and small-kana combinations.'},{id:'katakana',title:'Katakana',jp:'カタカナ',description:'Basic sounds, voiced sounds and small-kana combinations.'},{id:'kanji',title:'Kanji',jp:'漢字',description:'Choose N5, N4 or A/L Kanji. Readings shown are examples; the reading depends on the word.'}] as const;

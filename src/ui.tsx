@@ -1,3 +1,4 @@
+import { FestiveCorner } from './FestiveDecorations';
 import { changeFormField,teachingSelectionFields,teachingSelectionInitial,validateTeachingSelection } from './teaching-selection';
 import { moduleColours } from './module-colour';
 import { openStoredDocument, storageBucket, uploadError } from './document-storage';
@@ -12,7 +13,7 @@ import type { Data, Row, Table } from './domain';
 
 export function Badge({children,tone='neutral'}:{children:ReactNode;tone?:string}){return <span className={`badge ${tone}`}>{children}</span>;}
 export function Empty({title,children}:{title:string;children?:ReactNode}){return <div className="empty"><span className="empty-symbol">あ</span><h3>{title}</h3><p>{children||'Everything will appear here when it is ready.'}</p></div>;}
-export function PageHead({eyebrow,title,description,children}:{eyebrow?:string;title:string;description?:string;children?:ReactNode}){return <div className="page-head"><div><div className="eyebrow">{eyebrow||'YOUR TEACHING SPACE'}</div><h1>{title}</h1>{description&&<p>{description}</p>}</div><div className="actions">{children}</div></div>;}
+export function PageHead({eyebrow,title,description,children}:{eyebrow?:string;title:string;description?:string;children?:ReactNode}){return <div className="page-head"><FestiveCorner/><div><div className="eyebrow">{eyebrow||'YOUR TEACHING SPACE'}</div><h1>{title}</h1>{description&&<p>{description}</p>}</div><div className="actions">{children}</div></div>;}
 export function Panel({title,description,action,children,className=''}:{title?:string;description?:string;action?:ReactNode;children:ReactNode;className?:string}){return <section className={`panel ${className}`}>{title&&<div className="panel-heading"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{action}</div>}{children}</section>;}
 export function Stat({label,value,detail,icon}:{label:string;value:ReactNode;detail?:string;icon?:ReactNode}){return <div className="stat"><div><span>{label}</span>{icon}</div><strong>{value}</strong>{detail&&<small>{detail}</small>}</div>;}
 export function OutLink({url,children,className='text-link'}:{url?:string;children:ReactNode;className?:string}){const {notify}=useApp();const href=safeLink(url||'');return href?<a className={className} href={href} target="_blank" rel="noopener noreferrer" onClick={e=>{if(storageFilePath(href,storageBucket)){e.preventDefault();void openStoredDocument(href).catch(err=>notify(uploadError(err)));}}}>{children}<ExternalLink size={13}/></a>:null;}

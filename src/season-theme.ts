@@ -1,4 +1,6 @@
 import type { Row } from './domain';
+import { defaultFestivities,validFestivity } from './festivity';
+import type { Festivity } from './festivity';
 export const seasons=[
  {id:'general',name:'General',jp:'いつもの',description:'Your current pink-and-white design, preserved.',color:'#ad477b',wash:'#fff3f8',motion:'petals',particle:'#efb4b0'},
  {id:'spring',name:'Spring',jp:'春',description:'Sakura pink, blossom cream and drifting petals.',color:'#a33167',wash:'#ffeef3',motion:'petals',particle:'#f1a7c1'},
@@ -8,7 +10,7 @@ export const seasons=[
 ] as const;
 export type Season=typeof seasons[number]['id'];
 export function validSeason(value:unknown):value is Season{return seasons.some(s=>s.id===value);}
-export type MonthlyTheme={season:Season;title:string;jp:string;motivation:string};
+export type MonthlyTheme={season:Season;title:string;jp:string;motivation:string;decoration?:Festivity};
 export const monthlyThemes:Record<number,MonthlyTheme>={
  1:{season:'winter',title:'Japanese New Year',jp:'お正月',motivation:'A new year is a new page. Write one Japanese word on it today.'},
  2:{season:'winter',title:'Setsubun',jp:'節分',motivation:'Leave one old worry behind and make space for a new skill.'},
@@ -27,7 +29,7 @@ export const monthNames=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('e
 export function colomboMonth(date=new Date()){return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Colombo',month:'numeric'}).format(date));}
 export function monthlyThemeFor(row?:Row|null,date=new Date()):MonthlyTheme{
  const month=colomboMonth(date),fallback=monthlyThemes[month],saved=row?.monthlyThemes?.[String(month)];
- return {season:validSeason(saved?.season)?saved.season:fallback.season,title:typeof saved?.title==='string'&&saved.title.trim()?saved.title:fallback.title,jp:typeof saved?.jp==='string'&&saved.jp.trim()?saved.jp:fallback.jp,motivation:typeof saved?.motivation==='string'&&saved.motivation.trim()?saved.motivation:fallback.motivation};
+ return {season:validSeason(saved?.season)?saved.season:fallback.season,title:typeof saved?.title==='string'&&saved.title.trim()?saved.title:fallback.title,jp:typeof saved?.jp==='string'&&saved.jp.trim()?saved.jp:fallback.jp,motivation:typeof saved?.motivation==='string'&&saved.motivation.trim()?saved.motivation:fallback.motivation,decoration:validFestivity(saved?.decoration)?saved.decoration:defaultFestivities[month]};
 }
 export function appearanceSeason(row?:Row|null,date=new Date()):Season{return row?.mode==='monthly'?monthlyThemeFor(row,date).season:validSeason(row?.season)?row.season:'general';}
 export function appearanceRecord(season:unknown,previous?:Row):Row{
@@ -40,7 +42,7 @@ export function monthlyAppearanceRecord(values:Record<number,MonthlyTheme>,previ
   const item=values[month];
   if(!item||!validSeason(item.season)||!item.title.trim()||!item.jp.trim()||!item.motivation.trim())throw Error(`Complete the theme and motivation for ${monthNames[month-1]}.`);
   if(item.title.length>80||item.jp.length>80||item.motivation.length>240)throw Error(`Shorten the text for ${monthNames[month-1]}.`);
-  all[String(month)]={season:item.season,title:item.title.trim(),jp:item.jp.trim(),motivation:item.motivation.trim()};
+  all[String(month)]={season:item.season,title:item.title.trim(),jp:item.jp.trim(),motivation:item.motivation.trim(),decoration:validFestivity(item.decoration)?item.decoration:defaultFestivities[month]};
  }
  return {...previous,id:'appearance',mode:'monthly',monthlyThemes:all,generalTheme:'original-pink-white-v1',updatedAt:new Date().toISOString()};
 }

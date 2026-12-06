@@ -1,3 +1,4 @@
+import { FestiveCorner } from './FestiveDecorations';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowUpRight, Flower2, Mountain, Sparkles, GraduationCap, Play, Pencil, BookOpen, Users } from 'lucide-react';
@@ -13,7 +14,7 @@ export function CulturalHero(){
  const active=details.find(d=>d.id===selected)!;
  return <div className="culture-hero guided-culture-hero">
   <div className="culture-heading"><span>YOUR JAPANESE LEARNING JOURNEY</span><span lang="ja">日本語教室</span></div>
-  <div className="culture-image-frame">
+  <div className="culture-image-frame"><FestiveCorner/>
    <img className="culture-image" src="/images/japanese-culture-pointing-v2.webp" alt="Illustrated woman in an ivory floral kimono holding a study book and pointing toward learning links, with cherry blossoms and Mount Fuji behind her." width="1448" height="1086" fetchPriority="high"/>
    <div className="culture-vignette"/>
    <div className="culture-side-caption" aria-hidden="true">学ぶ、そして出会う。</div>

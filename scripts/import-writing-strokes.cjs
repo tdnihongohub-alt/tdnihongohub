@@ -19,5 +19,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
  fs.writeFileSync(path.join(root,'public/credits/kanjivg-strokes.json'),JSON.stringify({source:'KanjiVG',revision,license:'CC BY-SA 3.0',viewBox:109,characters:records}));
  const license=await fetch(`https://raw.githubusercontent.com/KanjiVG/kanjivg/${revision}/COPYING`);if(!license.ok)throw Error('Could not fetch data license');
  fs.mkdirSync(path.join(root,'public/credits'),{recursive:true});fs.writeFileSync(path.join(root,'public/credits/KanjiVG-COPYING.txt'),await license.text());
+ const attribution=path.join(root,'public/credits/KanjiVG-ATTRIBUTION.txt');
+ fs.writeFileSync(attribution,fs.readFileSync(attribution,'utf8').replace(/The \d+ character files/,`The ${Object.keys(records).length} character files`));
  console.log(JSON.stringify({source:'KanjiVG',revision,characters:Object.keys(records).length}));
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
