@@ -1,11 +1,11 @@
 import { useEffect,useState } from 'react';
-import { Pencil,Plus,Quote,Trash2 } from 'lucide-react';
+import { Pencil,Plus,Quote,Trash2,ChevronLeft,ChevronRight } from 'lucide-react';
 import { useApp } from './store';
 import { configured } from './firebase';
 import { subscribeStudentFeedback } from './repository';
 import { uid } from './domain';
 import type { Row } from './domain';
-import { studentFeedback,validateStudentFeedback } from './student-feedback';
+import { studentFeedback,validateStudentFeedback,feedbackPage } from './student-feedback';
 import type { StudentFeedbackEntry } from './student-feedback';
 import { Form,Modal,Panel } from './ui';
 import './student-feedback.css';
@@ -17,9 +17,9 @@ function useFeedback(){
  return studentFeedback(demo||live===undefined?saved:live);
 }
 export function StudentFeedback(){
- const entries=useFeedback().filter(entry=>entry.published).slice(0,6);
- if(!entries.length)return null;
- return <section className="student-feedback-public section container" aria-labelledby="student-feedback-title"><div className="community-counts-heading"><div><span className="eyebrow">STUDENT VOICES · 学びの声</span><h2 id="student-feedback-title">Words from our learners.</h2></div></div><div className="student-feedback-grid">{entries.map(entry=><blockquote key={entry.id}><Quote size={20} aria-hidden="true"/><p className="preserve-lines">{entry.quote}</p><footer><strong>{entry.name}</strong>{entry.course&&<span>{entry.course}</span>}</footer></blockquote>)}</div></section>;
+ const entries=useFeedback(),[requestedPage,setPage]=useState(0),view=feedbackPage(entries,requestedPage);
+ if(!view.total)return null;
+ return <section className="student-feedback-public section container" aria-labelledby="student-feedback-title"><div className="community-counts-heading"><div><span className="eyebrow">STUDENT VOICES · 学びの声</span><h2 id="student-feedback-title">Words from our learners.</h2></div></div><div className="student-feedback-grid" id="student-feedback-pages">{view.entries.map(entry=><blockquote key={entry.id}><Quote size={20} aria-hidden="true"/><p className="preserve-lines">{entry.quote}</p><footer><strong>{entry.name}</strong>{entry.course&&<span>{entry.course}</span>}</footer></blockquote>)}</div><nav className="student-feedback-pagination" aria-label="Student feedback pages"><button type="button" className="button" disabled={view.page===0} onClick={()=>setPage(view.page-1)} aria-controls="student-feedback-pages"><ChevronLeft size={16}/>Previous</button><span role="status" aria-live="polite">Page {view.page+1} of {view.pages} · {view.total} {view.total===1?'review':'reviews'}</span><button type="button" className="button" disabled={view.page===view.pages-1} onClick={()=>setPage(view.page+1)} aria-controls="student-feedback-pages">Next<ChevronRight size={16}/></button></nav></section>;
 }
 export function StudentFeedbackEditor(){
  const {data,save,notify}=useApp();const row=data.settings.find(s=>s.id==='studentFeedback');const entries=studentFeedback(row);
