@@ -9,3 +9,5 @@ button.kanji-flashcard{cursor:pointer}button.kanji-flashcard:hover{transform:tra
 [data-theme='dark'] .fc-tone-0{--fc-bg:#402b39;--fc-ink:#ffd8e9;--fc-line:#8b4c6b}[data-theme='dark'] .fc-tone-1{--fc-bg:#24384f;--fc-ink:#d0e5ff;--fc-line:#527fae}[data-theme='dark'] .fc-tone-2{--fc-bg:#253c34;--fc-ink:#ccf8df;--fc-line:#518e70}[data-theme='dark'] .fc-tone-3{--fc-bg:#413722;--fc-ink:#ffe9b7;--fc-line:#9c7e42}[data-theme='dark'] .fc-tone-4{--fc-bg:#392d49;--fc-ink:#e9d6ff;--fc-line:#8967ae}[data-theme='dark'] .fc-tone-5{--fc-bg:#472f27;--fc-ink:#ffd9c7;--fc-line:#a36d56}
 @media(max-width:540px){.flashcard-editor-row{grid-template-columns:1fr;padding:16px}.kanji-flashcard{min-height:265px;padding:22px;gap:17px}.flashcard-mode-options{grid-template-columns:1fr}.syllabus-table th,.syllabus-table td{padding:12px;min-width:100px}.syllabus-table th:nth-child(2){min-width:190px}}
 @media(prefers-reduced-motion:reduce){.kanji-flashcard{transition:none}}
+
+.flashcard-choices button{overflow-wrap:anywhere;min-width:0}.flashcard-choices button[lang="si"]{font-size:clamp(1rem,3vw,1.35rem);line-height:1.7}

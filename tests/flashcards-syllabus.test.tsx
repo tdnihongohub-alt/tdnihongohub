@@ -18,7 +18,7 @@ function fixture(){
  data.courses=[{id:'al',title:'A/L',access:'free',active:true,published:true},{id:'n4',title:'N4',active:true}];
  data.batches=[{id:'kanji',courseId:'al',name:'Kanji',access:'paid',active:true},{id:'n4kanji',courseId:'n4',name:'N4 Kanji',active:true}];
  data.students=[{id:'s',active:true}];
- data.lessons=[{id:'numbers',title:'Lesson 1 · Numbers',courseId:'al',batchId:'kanji',weekNumber:1,module:'Kanji',published:true,visibility:'members',notes:'Keep this note.',resourceUrl:'',recordingUrl:'',syllabusReading:'すうじ',syllabusMeaning:'ඉලක්කම්'}];
+ data.lessons=[{id:'numbers',title:'Lesson 1 · Numbers',courseId:'al',batchId:'kanji',weekNumber:1,module:'Kanji',published:true,visibility:'members',notes:'Keep this note.',resourceUrl:'',recordingUrl:'',inSyllabus:true,syllabusReading:'すうじ',syllabusMeaning:'ඉලක්කම්'}];
  return data;
 }
 describe('lesson kanji flashcards',()=>{

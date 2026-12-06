@@ -10,7 +10,7 @@ const common=['id','title','published','publicShare','publicFree','publicPaid','
 const fields:Record<SharedKind,string[]>={
  lesson:[...common,'module','recordingUrl','recordingTitle','recordingDescription','resourceUrl','tutes','notes','hasManagedNotes','quizId'],
  quiz:[...common,'kind','responseMode','instructions','passage','passageImages','worksheetUrl','formQuestions','maxMark','autoGrade','timeLimitMinutes','deadlineAt','dueDate','allowLate'],
- flashcards:[...common,'lessonId','cards','secondsPerCard'],
+ flashcards:[...common,'lessonId','cards','secondsPerCard','cardType'],
 };
 export function sharedReady(kind:SharedKind,row:Row|null|undefined){return kind==='lesson'?publicLessonReady(row):kind==='quiz'?publicQuizReady(row):publicFlashcardsReady(row);}
 function pick(row:Row,keys:string[]):Row{return Object.fromEntries(keys.filter(key=>row[key]!==undefined).map(key=>[key,row[key]])) as Row;}

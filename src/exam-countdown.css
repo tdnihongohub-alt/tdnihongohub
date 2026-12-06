@@ -50,16 +50,25 @@
  color:var(--exam-ink);overflow:auto;
 }
 .exam-fullscreen::backdrop{background:#1b1525bd}.exam-fullscreen:fullscreen{height:100vh}
+.exam-landscape{position:fixed;inset:0;overflow:hidden;pointer-events:none;color:var(--exam-accent)}
+.exam-landscape>svg{width:100%;height:100%;position:absolute;inset:0}
+.exam-art-sun{fill:var(--exam-glow);opacity:.2}.exam-art-mountain{fill:var(--exam-accent);opacity:.075}.exam-art-snow{fill:var(--exam-page);opacity:.75}.exam-art-hills{fill:var(--exam-accent);opacity:.055}.exam-art-waves{opacity:.12}.exam-art-torii{opacity:.16}.exam-art-branch{opacity:.16}.exam-art-blossom{fill:var(--exam-glow);opacity:.48}.exam-art-blossom circle{fill:var(--exam-accent)}
+.exam-art-calligraphy{position:absolute;right:4%;top:18%;font-family:serif;writing-mode:vertical-rl;font-size:clamp(36px,6vw,85px);letter-spacing:.2em;opacity:.1}
+.exam-art-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:.7rem;letter-spacing:.16em;color:var(--exam-muted)}.exam-art-caption>span{display:block;margin-top:5px;letter-spacing:.04em;font-size:.625rem}
+.exam-fullscreen-tools,.exam-fullscreen-content{position:relative;z-index:1}
+.exam-fullscreen-content{padding-bottom:95px}
+:root .exam-fullscreen .exam-timer-units>div{background:color-mix(in srgb,var(--exam-surface) 90%,transparent);border-radius:26px 26px 38px 26px;box-shadow:0 12px 35px #20152409,inset 0 4px 0 color-mix(in srgb,var(--exam-glow) 40%,transparent)}
+:root .exam-fullscreen .exam-fullscreen-content blockquote{padding:16px 28px;border-inline:1px solid var(--exam-line);border-radius:22px;background:color-mix(in srgb,var(--exam-page) 85%,transparent)}
 .exam-fullscreen-tools{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
 :root .exam-fullscreen .exam-fullscreen-tools>span{font-size:.75rem;letter-spacing:.12em;color:var(--exam-muted)}
 :root dialog.exam-fullscreen .exam-fullscreen-tools .button{background:var(--exam-surface);color:var(--exam-ink);border:1px solid var(--exam-line);box-shadow:none}
 :root dialog.exam-fullscreen .exam-fullscreen-tools .button:hover{border-color:var(--exam-accent)}
-.exam-fullscreen-content{min-height:calc(100% - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 0;box-sizing:border-box}
+.exam-fullscreen-content{min-height:calc(100% - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 0 95px;box-sizing:border-box}
 :root .exam-fullscreen .exam-fullscreen-content>.eyebrow{color:var(--exam-accent)}
 :root .exam-fullscreen .exam-fullscreen-content h2{font-size:clamp(1.8rem,4.5vw,4rem);line-height:1.25;max-width:1000px;margin:20px 0;color:var(--exam-ink)}
 :root .exam-fullscreen .exam-fullscreen-content>p{color:var(--exam-muted);line-height:1.8}
 .exam-timer-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,25px);width:min(100%,1000px);margin:28px 0}
-:root .exam-fullscreen .exam-timer-units>div{padding:clamp(15px,3vw,35px) 8px;border:1px solid var(--exam-line);background:var(--exam-surface);border-radius:22px;box-shadow:0 12px 35px #20152409}
+:root .exam-fullscreen .exam-timer-units>div{padding:clamp(15px,3vw,35px) 8px;border:1px solid var(--exam-line);background:color-mix(in srgb,var(--exam-surface) 90%,transparent);border-radius:26px 26px 38px 26px;box-shadow:0 12px 35px #20152409,inset 0 4px 0 color-mix(in srgb,var(--exam-glow) 40%,transparent)}
 :root .exam-fullscreen .exam-timer-units strong{display:block;font-size:clamp(2rem,9vw,7rem);font-weight:650;line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--exam-ink)}
 :root .exam-fullscreen .exam-timer-units span{display:block;font-size:clamp(.7rem,1.6vw,1rem);text-transform:uppercase;letter-spacing:.1em;margin-top:12px;color:var(--exam-accent)}
 :root .exam-fullscreen .exam-fullscreen-content blockquote{font-size:clamp(1rem,2.2vw,1.6rem);line-height:1.9;max-width:900px;margin:20px auto;white-space:pre-line;color:var(--exam-ink)}

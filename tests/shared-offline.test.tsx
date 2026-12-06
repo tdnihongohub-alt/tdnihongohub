@@ -45,9 +45,10 @@ describe('anonymous shared content offline',()=>{
   expect(publicCopy('lesson',lesson,note)?.note).toEqual(note);
  });
  it('supports multiple titled flashcard sets without sign-in or exposing sibling sets',async()=>{
-  const deck={id:'deck',published:true,publicShare:true,title:'Numbers',lessonId:'lesson',cards:[{id:'one',kanji:'一',hiragana:'いち',meaning:'එක'}]};
+  const deck={id:'deck',published:true,publicShare:true,title:'Numbers',lessonId:'lesson',cardType:'vocabulary',cards:[{id:'one',kanji:'一',hiragana:'いち',meaning:'එක'}]};
   await loadSharedCopy('flashcards','deck',async()=>deck,undefined,true);
   expect((await loadSharedCopy('flashcards','deck',vi.fn(),undefined,false)).copy?.record.cards).toEqual(deck.cards);
+  expect(readSharedCopy('flashcards','deck')?.record.cardType).toBe('vocabulary');
   expect(readSharedCopy('flashcards','sibling')).toBeNull();expect(publicCopy('flashcards',{...deck,published:false})).toBeNull();
  });
  it('discards corrupt cache entries and tolerates unavailable storage',async()=>{

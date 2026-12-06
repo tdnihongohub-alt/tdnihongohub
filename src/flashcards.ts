@@ -17,9 +17,15 @@ export function kanjiOptions(cards:KanjiCard[],target:KanjiCard,random=Math.rand
  const others=[...new Set(cards.filter(c=>c.kanji!==target.kanji&&(!prompt||c[prompt]!==target[prompt])).map(c=>c.kanji))];
  return shuffle([target.kanji,...shuffle(others,random).slice(0,3)],random);
 }
-export function practiceAnswer(target:KanjiCard,value:string|null,deadline:number,now:number){
+export function practiceAnswer(target:KanjiCard,value:string|null,deadline:number,now:number,field:'kanji'|'hiragana'|'meaning'='kanji'){
  const answer=deadline>0&&now>=deadline?null:value;
- return {card:target,answer,correct:answer===target.kanji};
+ return {card:target,answer,correct:answer===target[field],expected:target[field]};
+}
+export function vocabularyRound(cards:KanjiCard[],card:KanjiCard,mode:string,index=0,random=Math.random){
+ const field:'kanji'|'hiragana'|'meaning'=mode==='reading'?'hiragana':mode==='definition'?'meaning':'kanji';
+ const promptField=field!=='kanji'?'kanji':mode==='meaning'||mode==='mixed'&&index%2?'meaning':'hiragana';
+ const alternatives=[...new Set(cards.filter(c=>c[promptField]!==card[promptField]&&c[field]!==card[field]).map(c=>c[field]))];
+ return {field,promptField,prompt:card[promptField],expected:card[field],options:shuffle([card[field],...shuffle(alternatives,random).slice(0,3)],random)};
 }
 export function practiceSeconds(deadline:number,now:number){return Math.max(0,Math.ceil((deadline-now)/1000));}
 export function lessonFlashcardSets(data:Data,lesson:Row,teacher=false):Row[]{
@@ -40,9 +46,11 @@ export function flashcardPlan(data:Data,lesson:Row,values:Row):{table:Table;row:
  const seconds=Number(values.secondsPerCard||0);
  if(!Number.isInteger(seconds)||seconds<0||seconds>120)throw Error('Choose 0–120 seconds per question. Zero means no timer.');
  const title=String(values.title||current.title).trim();if(!title||title.length>160)throw Error('Enter a flashcard title up to 160 characters.');
+ const cardType=values.cardType||existing?.cardType||'kanji';
+ if(!['kanji','vocabulary'].includes(cardType))throw Error('Choose kanji or vocabulary flashcards.');
  const published=values.published===true,at=new Date().toISOString();
  const sets=[...lessonFlashcardSets(data,current,true).filter(d=>d.id!==id),{id,title,count:cards.length,published}];
- return [{table:'flashcardDecks',row:{...existing,id,lessonId:current.id,courseId:current.courseId,batchId:current.batchId||'',title,cards,secondsPerCard:seconds,published,updatedAt:at}},
+ return [{table:'flashcardDecks',row:{...existing,id,lessonId:current.id,courseId:current.courseId,batchId:current.batchId||'',title,cardType,cards,secondsPerCard:seconds,published,updatedAt:at}},
   {table:'lessons',row:{...current,...flashcardMetadata(sets),flashcardUpdatedAt:at}}];
 }
 export function copyFlashcards(data:Data,original:Row,copy:Row):{table:Table;row:Row}[]{

@@ -19,6 +19,7 @@ export function lessonContentPlan(data:Data,lesson:Row,newQuiz?:Row,note?:Row):{
  if(row.subtopics!==undefined&&(!Array.isArray(row.subtopics)||row.subtopics.length>50||row.subtopics.some((topic:unknown)=>typeof topic!=='string'||topic.length>300)))throw Error('Use up to 50 subtopics, with up to 300 characters each.');
  if(row.tutes&&(!Array.isArray(row.tutes)||row.tutes.length>20||row.tutes.some((t:any)=>!t.id||!String(t.title||'').trim()||!safeLink(t.url||''))))throw Error('Each tute needs a title and a valid worksheet link (up to 20 tutes).');
  if(row.batchId&&row.visibility==='public')throw Error('Batch-specific lessons must use the Enrolled students audience.');
+ if(row.inSyllabus!==undefined&&typeof row.inSyllabus!=='boolean')throw Error('Choose whether this topic belongs in the syllabus.');
  for(const [field,max] of [['syllabusReading',150],['syllabusRomaji',150],['syllabusMeaning',500]] as const)if(row[field]!==undefined&&(typeof row[field]!=='string'||row[field].length>max))throw Error(`Keep ${field} within ${max} characters.`);
  for(const field of ['syllabusNoteId','syllabusVideoId'])if(row[field]&&!linkedSyllabusLesson(row,field,[row,...data.lessons.filter(l=>l.id!==row.id)]))throw Error('Link syllabus resources from this course and module only.');
  if(row.syllabusQuizId&&!data.assignments.some(a=>a.id===row.syllabusQuizId&&a.kind==='form'&&a.courseId===row.courseId&&(!row.batchId?!a.batchId:assignmentAppliesToBatch(a,row.batchId))))throw Error('Choose a syllabus quiz for this course and module.');
