@@ -3,4 +3,4 @@ Source: https://github.com/KanjiVG/kanjivg
 Revision: 9b39713b8901dbd8ac7fc69d27935168e3e44553
 License: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
 https://creativecommons.org/licenses/by-sa/3.0/
-The 523 character files were extracted into JSON. Original stroke shapes and order are unchanged. Colours, grids, multi-character layouts and animation are added by TD Nihongo HUB. This adapted stroke data remains under CC BY-SA 3.0.
+The 524 character files were extracted into JSON. Original stroke shapes and order are unchanged. Colours, grids, multi-character layouts and animation are added by TD Nihongo HUB. This adapted stroke data remains under CC BY-SA 3.0.

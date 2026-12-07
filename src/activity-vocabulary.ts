@@ -1,4 +1,6 @@
-/** Readable vocabulary restored from the teacher's supplied activity scan, lessons 1–12. */
+import { alBookVocabulary,alVocabularyLessonTitles } from './al-book-vocabulary';
+import { alKanjiLessons } from './writing-al';
+/** All 26 book lessons, retaining stable IDs for the original activity cards. */
 export type ActivityWord={id:string;kanji:string;hiragana:string;meaning:string;english:string};
 export type ActivityVocabularyLesson={id:string;number:number;title:string;japanese:string;icon:string;words:ActivityWord[]};
 function lesson(number:number,title:string,japanese:string,icon:string,text:string):ActivityVocabularyLesson{
@@ -8,7 +10,7 @@ function lesson(number:number,title:string,japanese:string,icon:string,text:stri
   return {id:id+'-'+(index+1),kanji,hiragana,meaning,english};
  })};
 }
-export const activityVocabulary:ActivityVocabularyLesson[]=[
+const originalActivityVocabulary:ActivityVocabularyLesson[]=[
  lesson(1,'Numbers & counting','数字・数え方','🔢',`
 一|いち|එක|one
 二|に|දෙක|two
@@ -29,7 +31,7 @@ export const activityVocabulary:ActivityVocabularyLesson[]=[
 二人|ふたり|දෙදෙනෙක්|two people
 三人|さんにん|තිදෙනෙක්|three people
 四人|よにん|හතර දෙනෙක්|four people
-一日|ついたち|මාසයේ පළමුවැනිදා|first day of the month
+一日（日付）|ついたち|මාසයේ පළමුවැනිදා|first day of the month
 二日|ふつか|මාසයේ දෙවැනිදා; දින දෙකක්|second day; two days
 三日|みっか|මාසයේ තුන්වැනිදා; දින තුනක්|third day; three days
 五日|いつか|මාසයේ පස්වැනිදා; දින පහක්|fifth day; five days
@@ -674,6 +676,15 @@ export const activityVocabulary:ActivityVocabularyLesson[]=[
 風邪|かぜ|සෙම්ප්‍රතිශ්‍යාව|cold illness
 `),
 ];
+const lessonIcons=['📖','🗻','🍱','🏛️','🚉','👘','🚃','💭','🔢','🛠️','🌱','🎬','🗾','🎓'];
+export const activityVocabulary:ActivityVocabularyLesson[]=alKanjiLessons.map(source=>{
+ const original=originalActivityVocabulary.find(group=>group.number===source.number);
+ const [title,japanese]=alVocabularyLessonTitles[source.number-13]||['',''];
+ const extra=lesson(source.number,title,japanese,lessonIcons[source.number-13]||'🌸',alBookVocabulary[source.number]||'');
+ const words=original?[...original.words]:[];
+ for(const word of extra.words){if(!word.kanji||words.some(saved=>saved.kanji===word.kanji))continue;words.push({...word,id:'activity-'+source.number+'-'+(words.length+1)});}
+ return {...(original||extra),words};
+});
 export const activityWordCount=activityVocabulary.reduce((sum,group)=>sum+group.words.length,0);
 export function findActivityWords(group:ActivityVocabularyLesson,query:string){
  const term=query.trim().toLocaleLowerCase();

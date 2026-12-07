@@ -30,13 +30,18 @@ describe('public Japanese writing practice',()=>{
  });
  it('keeps all 26 A/L syllabus groups, readings and Sinhala meanings in a separate public set',()=>{
   expect(alKanjiLessons.map(lesson=>lesson.number)).toEqual(Array.from({length:26},(_,i)=>i+1));
-  const cards=writingCharacters.filter(c=>c.level==='al');expect(cards).toHaveLength(348);
+  const cards=writingCharacters.filter(c=>c.level==='al');expect(cards).toHaveLength(349);
   for(const lesson of alKanjiLessons)for(const character of lesson.characters.split(' ')){
    const card=cards.find(c=>c.character===character);expect(card?.categories).toContain(alLessonLabel(lesson));
    expect(card?.reading).toBeTruthy();expect(card?.meaning).toMatch(/[\u0d80-\u0dff]/);
   }
   expect(alKanjiLessons[0].characters.split(' ')).toContain('才');
-  expect(alKanjiLessons[25].characters.split(' ')).toEqual(['留','英','研','究','試','験','表','現','点','能','面','線','合']);
+  expect(alKanjiLessons[25].characters.split(' ')).toEqual(['留','英','研','究','試','験','表','現','点','能','面','練','合']);
+ });
+ it('opens a single shared book lesson with the matching vocabulary link',()=>{
+  const html=renderToStaticMarkup(<AppContext.Provider value={{data:emptyData(),identity:null} as any}><MemoryRouter initialEntries={['/writing?set=al&lesson=18']}><JapaneseWriting/></MemoryRouter></AppContext.Provider>);
+  expect(html.match(/class="writing-character-card /g)).toHaveLength(14);expect(html).toContain('/vocabulary?lesson=activity-18');
+  expect(alKanjiLessons[4].characters).toContain('来');expect(alKanjiLessons[17].characters).toContain('名 元 単');
  });
  it('retains every requested category and compound without duplicate cards within a set',()=>{
   expect(n5Categories).toHaveLength(7);
@@ -90,7 +95,7 @@ describe('public Japanese writing practice',()=>{
  });
  it('opens the shared A/L set directly without sign-in and offers all lesson groups',()=>{
   const html=renderToStaticMarkup(<AppContext.Provider value={{data:emptyData(),identity:null} as any}><MemoryRouter initialEntries={['/writing?set=al']}><JapaneseWriting/></MemoryRouter></AppContext.Provider>);
-  expect(html).toContain('A/L Kanji · 26 lessons');expect(html.match(/class="writing-character-card /g)).toHaveLength(348);
+  expect(html).toContain('A/L Kanji · 26 lessons');expect(html.match(/class="writing-character-card /g)).toHaveLength(349);
   expect(html).toContain('All 26 lessons');expect(html).toContain('Lesson 26 · 日本に留学したいです');expect(html).not.toContain('Teacher approval required');
  });
 });

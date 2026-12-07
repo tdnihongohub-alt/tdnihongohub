@@ -1,10 +1,10 @@
-// A/L lesson groups transcribed from the teacher's supplied syllabus image.
+// A/L lesson groups checked against the complete teacher-supplied Kanji book.
 export const alKanjiLessons=[
  {number:1,title:'なん才ですか',characters:'一 二 三 四 五 六 七 八 九 十 百 千 万 円 才'},
  {number:2,title:'クラスに男の子が何人いますか',characters:'両 親 友 人 男 女 性 何 先 生'},
- {number:3,title:'たん生日はいつですか',characters:'日 月 火 水 木 金 土 曜 毎 週 第 年 去'},
+ {number:3,title:'たん生日はいつですか',characters:'日 月 火 水 木 金 土 曜 毎 週 第 年'},
  {number:4,title:'どこへ旅行したいですか',characters:'左 右 上 下 中 内 外 間 東 西 南 北 側 方 旅 行'},
- {number:5,title:'家族は何人ですか',characters:'家 族 私 子 父 母 兄 姉 弟 妹 夫 帰'},
+ {number:5,title:'家族は何人ですか',characters:'家 族 私 子 父 母 兄 姉 弟 妹 来 帰'},
  {number:6,title:'昼ごはんは何時からですか',characters:'時 分 今 昔 半 午 前 後 朝 昼 晩 夜 夕 以 食'},
  {number:7,title:'白いTシャツをください',characters:'大 小 高 安 新 古 近 早 白 黒 赤 青 最'},
  {number:8,title:'明るくて若い人',characters:'明 暗 多 少 悪 長 主 忙 楽 重 太 若 正 好'},
@@ -12,12 +12,12 @@ export const alKanjiLessons=[
  {number:10,title:'馬が草を食べています',characters:'犬 馬 鳥 牛 草 果 林 森 竹 池 動 物 寝 見 歩'},
  {number:11,title:'歯が痛くて薬を飲みました',characters:'体 目 耳 口 歯 手 足 心 頭 顔 首 不 薬 飲 痛'},
  {number:12,title:'強い風がふいて雪がふるでしょう',characters:'天 気 雨 雪 春 夏 秋 冬 度 暑 寒 温 強 風 空 星'},
- {number:13,title:'外で遊んでいます',characters:'書 読 聞 話 言 走 出 入 遊 泳 立 起 勉'},
+ {number:13,title:'ラヒルさんは外で遊んでいます',characters:'書 読 聞 話 言 走 出 入 遊 泳 立 起 勉'},
  {number:14,title:'富士山にのぼりたいです',characters:'山 石 地 田 平 野 原 川 海 花 光 洋 広'},
  {number:15,title:'スーパーで何を買いますか',characters:'料 理 酒 茶 飯 米 肉 魚 味 油 無 屋 買 売 切'},
  {number:16,title:'水族館はどこですか',characters:'公 園 図 館 室 部 工 場 寺 所 全 的'},
  {number:17,title:'駅の売店で働いています',characters:'会 社 銀 駅 病 院 店 同 法 席 働 休'},
- {number:18,title:'何色の服が好きですか',characters:'色 有 緑 好 特 別 品 荷 糸 注 服 洗 着'},
+ {number:18,title:'何色の服が好きですか',characters:'色 有 名 元 単 特 別 品 荷 糸 注 服 洗 着'},
  {number:19,title:'電車で行きます',characters:'電 車 転 急 発 飛 乗 降 予 約 番 号 運 代 止'},
  {number:20,title:'覚えても忘れてしまいます',characters:'思 考 覚 忘 決 困 持 待 選 通 送 知'},
  {number:21,title:'数学の問題と答え',characters:'貸 借 返 作 数 問 答 反 対 量 計 当'},
@@ -25,7 +25,7 @@ export const alKanjiLessons=[
  {number:23,title:'私の一生',characters:'結 婚 卒 業 住 死 連 続 活 力 自 建'},
  {number:24,title:'どんな仕事をしたいですか',characters:'医 者 映 画 仕 事 員 歌 始 終 用'},
  {number:25,title:'北海道へ行ってみたいです',characters:'都 道 府 県 村 町 京 島 世 界 国 泊 写 真'},
- {number:26,title:'日本に留学したいです',characters:'留 英 研 究 試 験 表 現 点 能 面 線 合'},
+ {number:26,title:'日本に留学したいです',characters:'留 英 研 究 試 験 表 現 点 能 面 練 合'},
 ];
 export const alKanjiExtraVocabulary=`円|えん / まるい|යෙන් / වටකුරු
 才|さい|වයස / හැකියාව
@@ -143,4 +143,6 @@ export const alKanjiExtraVocabulary=`円|えん / まるい|යෙන් / ව�
 能|のう|හැකියාව
 面|おもて / めん|මුහුණත / මතුපිට
 線|せん|රේඛාව
+練|ねる / レン|පුහුණුව / අඹරනවා
+単|タン / ひとえ|තනි / සරල
 合|あう / ゴウ|ගැළපෙනවා / එක්වීම`;
