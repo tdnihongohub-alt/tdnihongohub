@@ -3,6 +3,7 @@ export const siteOrigin='https://tdnihongohub.com';
 export const publicPages:Record<string,{title:string;description:string}>={
  '/':{title:'Learn Japanese',description:'Learn Japanese with TD Nihongo HUB. Explore online classes, original learning guides, free lessons and guided practice.'},
  '/courses':{title:'Free Japanese courses and public recordings',description:'Browse free Japanese courses, notes, quizzes and public recordings at TD Nihongo HUB. Paid modules require teacher approval.'},
+ '/vocabulary':{title:'Japanese vocabulary practice',description:'Learn Japanese vocabulary with Hiragana readings, Sinhala meanings, colourful flashcards and timed practice. Twelve free lessons, available offline after your first visit.'},
  '/writing':{title:'Hiragana, Katakana and Kanji writing',description:'Practise Japanese writing with colour-coded stroke order, animated replay and finger or mouse tracing. Free Hiragana, Katakana and starter Kanji cards.'},
  '/learn':{title:'Japanese learning guides',description:'Read free Japanese guides with worked examples and practice answers. Study kana, introductions, particles and N5/N4 preparation.'},
  '/community':{title:'Our community',description:'Join TD Nihongo HUB on YouTube and WhatsApp. Find your Japanese learning squad and follow our latest community updates.'},

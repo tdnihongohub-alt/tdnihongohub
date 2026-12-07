@@ -8,7 +8,7 @@ export function sharedOfflinePlugin():Plugin{return {
  generateBundle(_options,bundle){
   const files=Object.keys(bundle).filter(name=>/^assets\/.+\.(js|css)$/.test(name)).sort();
   const publicCatalog=readFileSync(new URL('../public/published-learning/catalog.json',import.meta.url),'utf8');
-  const artwork=[generalHeroImage,...festivalDesigns.flatMap(design=>[design.image,design.thumbnail])];
+  const artwork=[generalHeroImage,'/brand/td-nihongo-hub-logo.jpg',...festivalDesigns.flatMap(design=>[design.image,design.thumbnail])];
   const hash=createHash('sha256').update(files.join('|')+publicCatalog);
   for(const asset of artwork)hash.update(readFileSync(new URL('../public'+asset,import.meta.url)));
   const version=hash.digest('hex').slice(0,14);
@@ -21,7 +21,7 @@ self.addEventListener('activate',event=>{event.waitUntil(Promise.all([self.clien
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==self.location.origin)return;
- if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||/^\\/courses\\/[^/]+\\/learn\\/?$/.test(url.pathname)||['/','/free-lessons','/writing','/courses','/community','/learn'].includes(url.pathname.endsWith('/')?url.pathname.slice(0,-1)||'/':url.pathname))){
+ if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||/^\\/courses\\/[^/]+\\/learn\\/?$/.test(url.pathname)||['/','/free-lessons','/writing','/vocabulary','/courses','/community','/learn'].includes(url.pathname.endsWith('/')?url.pathname.slice(0,-1)||'/':url.pathname))){
   event.respondWith(fetch(request).then(async response=>{if(response.ok)return response;return (await caches.match('/index.html',{cacheName:CACHE}))||response;}).catch(()=>caches.match('/index.html',{cacheName:CACHE})));return;
  }
  if(url.pathname==='/published-learning/catalog.json'){

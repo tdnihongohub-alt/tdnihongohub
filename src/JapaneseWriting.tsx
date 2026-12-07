@@ -1,6 +1,6 @@
 import { FestiveCorner } from './FestiveDecorations';
 import { useEffect,useRef,useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link,useSearchParams } from 'react-router-dom';
 import { alKanjiLessons } from './writing-al';
 import { alLessonLabel } from './writing-characters';
 import type { PointerEvent } from 'react';
@@ -11,6 +11,7 @@ import { writingCharacters,writingSystems,kanaGroups,n5Categories } from './writ
 import type { WritingCharacter,WritingSystem,KanaGroup,KanjiLevel } from './writing-characters';
 import drawingData from '../public/credits/kanjivg-strokes.json';
 import './japanese-writing.css';
+import './vocabulary-practice.css';
 
 type Drawing={paths:string[];labels:{x:number;y:number;number:number}[]};
 const drawings=drawingData.characters as Record<string,Drawing>;
@@ -56,6 +57,7 @@ export function JapaneseWriting(){
  const info=writingSystems.find(s=>s.id===system)!;
  function move(delta:number){if(!selected||!rows.length)return;setSelected(rows[(rows.findIndex(c=>c.character===selected.character)+delta+rows.length)%rows.length]);}
  return <PublicLayout><main className="container section japanese-writing-page"><header className="writing-welcome"><FestiveCorner/><span className="eyebrow">かく・おぼえる · WRITE A LITTLE, LEARN A LITTLE</span><h1>One character.<br/><em>A new beginning.</em></h1><p>Explore Hiragana, Katakana and Kanji. Watch the colours, follow the strokes, then try writing it yourself.</p><span className="writing-welcome-art" aria-hidden="true">あ ア 漢</span></header>
+  <aside className="writing-vocabulary-link"><div><strong>Learn the words, too.</strong><p>12 vocabulary lessons with Japanese readings, Sinhala meanings and colourful practice cards.</p></div><Link className="button" to="/vocabulary">Vocabulary practice<ArrowRight size={16}/></Link></aside>
   <nav className="writing-system-tabs" aria-label="Japanese writing systems">{writingSystems.map(item=><button type="button" key={item.id} aria-pressed={system===item.id} className={system===item.id?'active':''} onClick={()=>{setSystem(item.id);setSearch('');}}><span lang="ja">{item.jp}</span><strong>{item.title}</strong><small>{item.id==='kanji'?'N5 · N4 · A/L Kanji':'Basic · voiced · combinations'}</small></button>)}</nav>
   <div className="writing-library-heading"><div><h2>{info.title} writing cards</h2><p>{info.description}</p></div><label className="form-field">Find a character<input type="search" placeholder="あ, shi, ア, 山…" value={search} onChange={e=>setSearch(e.target.value)}/></label></div>
   {system==='kanji'?<div className="writing-filters"><div className="writing-set-buttons" aria-label="Kanji study set">{(['n5','n4','al'] as const).map(value=><button type="button" key={value} aria-pressed={level===value} className={level===value?'active':''} onClick={()=>{setLevel(value);setCategory('all');setSearch('');}}>{value==='n5'?'N5 · Your study set':value==='n4'?'N4 · From your Kanji list':'A/L Kanji · 26 lessons'}</button>)}</div>{level!=='n4'&&<label>{level==='al'?'Lesson':'Category'}<select aria-label="Kanji category" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">{level==='al'?'All 26 lessons':'All categories'}</option>{(level==='al'?alKanjiLessons.map(lesson=>({title:alLessonLabel(lesson)})):n5Categories).map(group=><option key={group.title} value={group.title}>{group.title}</option>)}</select></label>}<span className="writing-result-count" role="status">{rows.length} writing cards</span></div>:<div className="writing-filters"><label>Sounds<select aria-label="Kana sound group" value={kanaGroup} onChange={e=>{setKanaGroup(e.target.value as KanaGroup|'all');setSearch('');}}>{kanaGroups.map(group=><option key={group.id} value={group.id}>{system==='katakana'?group.label.replace(/[\u3041-\u3096]/g,c=>String.fromCodePoint(c.codePointAt(0)!+0x60)):group.label}</option>)}<option value="all">All sounds</option></select></label><span className="writing-result-count" role="status">{rows.length} writing cards</span></div>}

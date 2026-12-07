@@ -86,8 +86,8 @@ describe('offline application shell',()=>{
   const self={location:{origin:'https://tdnihongohub.com'},clients:{claim:vi.fn()},addEventListener:(name:string,handler:Function)=>{handlers[name]=handler;}};
   runInContext(source,createContext({self,caches,fetch,URL}));
   let install:Promise<unknown>|undefined;handlers.install({waitUntil:(promise:Promise<unknown>)=>{install=promise;}});await install;
-  expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js','/published-learning/catalog.json',generalHeroImage,...festivalDesigns.flatMap(design=>[design.image,design.thumbnail])]);
-  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons','/courses?access=Free','/courses?view=recordings','/writing','/writing/']){
+  expect(cache.addAll).toHaveBeenCalledWith(['/index.html','/assets/app-a.css','/assets/app-a.js','/published-learning/catalog.json',generalHeroImage,'/brand/td-nihongo-hub-logo.jpg',...festivalDesigns.flatMap(design=>[design.image,design.thumbnail])]);
+  for(const path of ['/share/quiz/q','/share/lesson/l','/share/flashcards/d','/free-lessons','/courses?access=Free','/courses?view=recordings','/writing','/writing/','/vocabulary?lesson=activity-4']){
    const respondWith=vi.fn();handlers.fetch({request:{url:self.location.origin+path,method:'GET',mode:'navigate'},respondWith});expect(await respondWith.mock.calls[0][0]).toBe('offline shell');
   }
   for(const path of ['/teacher/students','/student/payments','/login','https://firestore.googleapis.com/database']){
