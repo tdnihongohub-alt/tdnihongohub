@@ -10,6 +10,7 @@ import { autoQuizResult } from '../src/auto-quiz';
 import { InteractiveForm } from '../src/InteractiveForm';
 import { NoteContent } from '../src/ProtectedNotes';
 import { AppContext } from '../src/store';
+import { initialData } from '../src/seed';
 import { publicCopy } from '../src/shared-offline';
 import { validateSchedule } from '../src/assignment-scheduling';
 import { FormResponse } from '../src/ScheduledWork';
@@ -46,7 +47,7 @@ describe('vocabulary import',()=>{
   expect(()=>vocabularyQuestions([bank[0]],bank.slice(0,2),'meaning','x')).toThrow('Four distinct');
  });
  it('offers paste and text-file import without uploading to an external service',()=>{
-  for(const target of ['quiz','flashcards','notes'] as const){const html=renderToStaticMarkup(<VocabularyImport target={target} onImport={()=>{}}/>);expect(html).toContain('Paste / upload vocabulary');expect(html).toContain('Vocabulary text file');expect(html).toContain('Preview vocabulary');}
+  for(const target of ['quiz','flashcards','notes'] as const){const html=renderToStaticMarkup(<AppContext.Provider value={{data:initialData(true),identity:null,demo:true} as any}><VocabularyImport target={target} onImport={()=>{}}/></AppContext.Provider>);expect(html).toContain('Paste / upload vocabulary');expect(html).toContain('Vocabulary text file');expect(html).toContain('Preview vocabulary');}
  });
 });
 

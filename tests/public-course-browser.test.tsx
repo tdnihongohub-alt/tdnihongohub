@@ -29,7 +29,7 @@ describe('public course discovery',()=>{
  it('uses one free-course destination without a second overlapping lesson library',()=>{
   const html=renderToStaticMarkup(<MemoryRouter><CulturalHero/></MemoryRouter>);
   for(const item of publicNavigation){expect(html).toContain(`href="${item.to}"`);expect(html).toContain(item.label);}
-  expect(publicNavigation).toHaveLength(4);expect(html).toContain('Free courses');expect(html).not.toContain('/free-lessons');
+  expect(publicNavigation).toHaveLength(5);expect(html).toContain('Free courses');expect(html).toContain('href="/vocabulary"');expect(html).not.toContain('/free-lessons');
   expect(html).not.toContain('YOUR LEARNING TOOLKIT');expect(html).not.toContain('href="/student/');
  });
  it('keeps public recordings inside the course page while hiding paid and draft recordings',()=>{

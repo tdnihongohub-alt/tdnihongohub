@@ -27,6 +27,7 @@
 .hero-feature-cards>a{--feature-accent:#a44d36;--feature-wash:#fff1e8;border-left:3px solid var(--feature-accent);background:#fffdfa;padding:10px 9px;min-height:49px;box-shadow:0 3px 12px #4c2c1c0c}
 .hero-feature-cards>a.feature-recordings{--feature-accent:#536d8e;--feature-wash:#eff5fc}
 .hero-feature-cards>a.feature-quizzes{--feature-accent:#994a73;--feature-wash:#fff0f7}
+.hero-feature-cards>a.feature-vocabulary{--feature-accent:#8062aa;--feature-wash:#f3edfc}
 .hero-feature-cards>a.feature-progress{--feature-accent:#426f5e;--feature-wash:#edf7f1}
 .hero-feature-cards>a.feature-homework{--feature-accent:#75618d;--feature-wash:#f4effa}
 .hero-feature-cards .hero-feature-icon{background:var(--feature-wash);color:var(--feature-accent);width:27px;height:28px}
