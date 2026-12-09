@@ -54,9 +54,9 @@ describe('teacher-supplied activity vocabulary',()=>{
   expect(activityVocabulary[6].words.find(word=>word.kanji==='高い')?.english).toContain('expensive');
  });
  it('opens the public collection and a shared lesson without a student account',()=>{
-  const home=render();expect(home.match(/Open lesson/g)).toHaveLength(28);expect(home).toContain('い形容詞');expect(home).toContain('な形容詞');expect(home).not.toContain('Request class access');
+  const home=render();expect(home.match(/Open lesson/g)).toHaveLength(32);expect(home).toContain('い形容詞');expect(home).toContain('な形容詞');expect(home).toContain('N5 verbs');expect(home).not.toContain('Request class access');
   const lesson=render('/vocabulary?lesson=activity-4');expect(lesson).toContain('Directions &amp; travelling');expect(lesson).toContain('りょこう');expect(lesson).toContain('සංචාරය');expect(lesson).toContain('Flashcards &amp; practice');expect(lesson).toContain('Copy lesson link');
-  expect(render('/vocabulary?lesson=invalid')).toContain('All 28 sets');
+  expect(render('/vocabulary?lesson=invalid')).toContain('All 32 sets');
   expect(pageMetadata('/vocabulary').index).toBe(true);
  });
  it('loads only valid review ticks and tolerates corrupt or unavailable browser storage',()=>{

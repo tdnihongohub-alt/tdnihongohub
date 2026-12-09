@@ -3,6 +3,7 @@ import { activityVocabulary } from '../src/activity-vocabulary';
 import { adjectiveVocabulary,cacheCatalogRecords,catalogRecord,editedVocabulary,editedWritingCharacters,lessonKanji,publicVocabulary,readCatalogCache,validateCustomKanji,validateVocabularyWord,vocabularyDocumentId,writingDocumentId } from '../src/vocabulary-catalog';
 import { alKanjiLessons } from '../src/writing-al';
 import { alLessonLabel } from '../src/writing-characters';
+import { n5VerbVocabulary } from '../src/n5-vocabulary';
 afterEach(()=>vi.unstubAllGlobals());
 
 describe('teacher-managed public vocabulary',()=>{
@@ -11,7 +12,21 @@ describe('teacher-managed public vocabulary',()=>{
   expect(adjectiveVocabulary[0].words.find(word=>word.kanji==='温かい')?.hiragana).toBe('あたたかい');
   expect(adjectiveVocabulary[1].words.find(word=>word.kanji==='親切な')?.meaning).toContain('කරුණාවන්ත');
   expect(adjectiveVocabulary[0].words.some(word=>word.kanji==='親切な')).toBe(false);
-  expect(publicVocabulary).toHaveLength(28);
+  expect(publicVocabulary).toHaveLength(32);
+  expect(adjectiveVocabulary[0].words.find(word=>word.kanji==='黄色い')?.meaning).toContain('කහ');
+  expect(adjectiveVocabulary[1].words.find(word=>word.kanji==='明らかな')?.hiragana).toBe('あきらかな');
+  expect(adjectiveVocabulary[1].words.some(word=>word.kanji==='同じな'||word.kanji==='病気な')).toBe(false);
+ });
+ it('keeps verb groups complete and their Sinhala meanings readable',()=>{
+  expect(n5VerbVocabulary).toHaveLength(4);
+  for(const group of n5VerbVocabulary){
+   expect(group.words.length).toBeGreaterThan(10);
+   expect(group.words.length).toBeLessThanOrEqual(100);
+   for(const word of group.words){expect(word.meaning).toMatch(/[\u0d80-\u0dff]/);expect(word.hiragana).toMatch(/^[\u3040-\u309fー]+$/);}
+  }
+  expect(n5VerbVocabulary[0].words.find(word=>word.kanji==='並ぶ')?.meaning).toContain('පේළිය');
+  expect(n5VerbVocabulary[2].words.find(word=>word.kanji==='降りる')?.meaning).toContain('බැස');
+  expect(n5VerbVocabulary[3].words.find(word=>word.kanji==='勉強する')?.meaning).toContain('පාඩම්');
  });
  it('adds and removes words in one lesson without changing the supplied book',()=>{
   const group=activityVocabulary[0],custom={id:'VOC-added',kanji:'勉学',hiragana:'べんがく',meaning:'ඉගෙනීම',english:'study'};

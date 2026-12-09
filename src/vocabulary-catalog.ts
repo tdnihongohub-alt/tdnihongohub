@@ -1,4 +1,5 @@
 import { adjectiveWords } from './al-kanji-vocabulary';
+import { additionalIAdjectives,additionalNaAdjectives,n5VerbVocabulary } from './n5-vocabulary';
 import { activityVocabulary } from './activity-vocabulary';
 import type { ActivityVocabularyLesson,ActivityWord } from './activity-vocabulary';
 import type { Row } from './domain';
@@ -6,14 +7,14 @@ import { alKanjiLessons } from './writing-al';
 import { alLessonLabel,writingCharacters } from './writing-characters';
 import type { KanjiLevel,WritingCharacter } from './writing-characters';
 
-const adjectiveLesson=(id:string,number:number,title:string,japanese:string,icon:string,words:typeof adjectiveWords):ActivityVocabularyLesson=>({
- id,number,title,japanese,icon,words:words.map((word,index)=>({id:id+'-'+(index+1),kanji:word.word,hiragana:word.reading,meaning:word.meaning,english:word.family||''})),
+const adjectiveLesson=(id:string,number:number,title:string,japanese:string,icon:string,words:Array<{word:string;reading:string;meaning:string;family?:string;english?:string}>):ActivityVocabularyLesson=>({
+ id,number,title,japanese,icon,words:words.map((word,index)=>({id:id+'-'+(index+1),kanji:word.word,hiragana:word.reading,meaning:word.meaning,english:word.english||word.family||''})),
 });
 export const adjectiveVocabulary=[
- adjectiveLesson('adjective-i',27,'い形容詞 · Describing words','い形容詞','🌷',adjectiveWords.filter(word=>!word.word.endsWith('な')&&word.word!=='人気のある')),
- adjectiveLesson('adjective-na',28,'な形容詞 · Describing words','な形容詞','🌼',adjectiveWords.filter(word=>word.word.endsWith('な')||word.word==='人気のある')),
+ adjectiveLesson('adjective-i',27,'い形容詞 · Describing words','い形容詞','🌷',[...adjectiveWords.filter(word=>!word.word.endsWith('な')&&word.word!=='人気のある'),...additionalIAdjectives.filter(word=>!adjectiveWords.some(base=>base.word===word.word&&base.reading===word.reading))]),
+ adjectiveLesson('adjective-na',28,'な形容詞 · Describing words','な形容詞・関連表現','🌼',[...adjectiveWords.filter(word=>word.word.endsWith('な')||word.word==='人気のある'),...additionalNaAdjectives.filter(word=>!adjectiveWords.some(base=>base.word===word.word&&base.reading===word.reading))]),
 ];
-export const publicVocabulary=[...activityVocabulary,...adjectiveVocabulary];
+export const publicVocabulary=[...activityVocabulary,...adjectiveVocabulary,...n5VerbVocabulary];
 
 export type CustomKanji={character:string;reading:string;meaning:string};
 export type VocabularyCatalogRecord=Row&{addedWords?:ActivityWord[];hiddenWords?:string[];addedKanji?:CustomKanji[];hiddenKanji?:string[]};
