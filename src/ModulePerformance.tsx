@@ -1,11 +1,20 @@
 import { useEffect,useState } from 'react';
-import { Award,Sparkles } from 'lucide-react';
+import { Sparkles,Trophy } from 'lucide-react';
 import { bandName } from './module-performance';
 import type { ModulePerformance,PerformanceBand } from './module-performance';
 import './module-performance.css';
 
 export function PerformanceBadge({band,compact=false}:{band:PerformanceBand;compact?:boolean}){
- return <span className={`performance-badge performance-band-${band}${compact?' compact':''}`} aria-label={`Badge ${band}: ${bandName[band]}`}><Award size={compact?14:18}/><strong>{band}</strong>{!compact&&<span>{bandName[band]}</span>}</span>;
+ return <span className={`performance-badge performance-band-${band}${compact?' compact':''}`} aria-label={`Badge ${band}: ${bandName[band]}`}><Trophy size={compact?14:18}/><strong>{band}</strong>{!compact&&<span>{bandName[band]}</span>}</span>;
+}
+
+export function ModuleStatusCard({record}:{record:ModulePerformance|null}){
+ const earned=!!record?.hasEvidence;
+ const status=earned?`${record.band} · ${bandName[record.band]}`:record?'Ready to begin':'Profile pending';
+ return <div className={`module-status-card${earned?` module-status-${record.band}`:''}`} aria-label={`Current module status: ${status}`}>
+  <span className="module-status-trophy" aria-hidden="true"><Trophy size={22}/></span>
+  <span className="module-status-copy"><small>YOUR CURRENT STATUS</small><strong>{status}</strong><span>{earned?`${record.percent}% performance · ${record.nextBand?`${record.pointsToNext} points to ${record.nextBand}`:'highest badge reached'}`:record?'Your trophy starts with your first activity.':'Link your student profile to track your badge.'}</span></span>
+ </div>;
 }
 
 export function ModulePerformanceSummary({record,title,celebrate=false}:{record:ModulePerformance;title?:string;celebrate?:boolean}){
