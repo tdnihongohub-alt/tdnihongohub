@@ -1,5 +1,7 @@
 import { FestiveCorner } from './FestiveDecorations';
 import { learningTasks, taskDone } from './learning-tasks';
+import { modulePerformance } from './module-performance';
+import { PerformanceBadge } from './ModulePerformance';
 import { moduleColour, moduleColours } from './module-colour';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -37,11 +39,12 @@ export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; 
    const accessible = teacher || !module || canOpenModule(data,studentId,module);
    const tasks = accessible ? learningTasks(data, m.courseId, m.batchId, studentId, teacher) : [];
    const done = tasks.filter(t => taskDone(data, identity?.uid || '', studentId, t)).length;
+   const performance = !teacher && accessible && module ? modulePerformance(data,studentId,module.id) : null;
    const notices = [...data.announcements.filter(a => a.batchId === m.batchId).map(row => ({ row, kind: 'announcement' as const })), ...data.sessions.filter(s => s.batchId === m.batchId && s.date >= today()).map(row => ({ row, kind: 'session' as const }))].filter(n => !noticeRead(data, identity?.uid || '', n.row, n.kind));
    return <div className={`teaching-module-card module-tone-${i % 4}`} data-module-colour={m.batchId ? moduleColour(module) : moduleColours[i % moduleColours.length]} key={m.id}>
     <Link className="module-card-link" to={`${teacher ? '/teacher/modules/' : '/student/course/'}${m.courseId}${m.batchId ? `?batch=${m.batchId}` : ''}`}>
      <div className="module-cover"><FestiveCorner/><span>{m.category} · {courseId ? 'MODULE' : 'COURSE'}</span><FolderOpen size={23}/><h2>{m.title}</h2></div>
-     <div className="module-card-body"><strong>{m.title}</strong>{m.batchId && <small>{course?.title}</small>}{paid && <span className="module-paid-label"><LockKeyhole size={14}/> Paid {courseId ? 'module' : 'course'} · teacher assigned</span>}{!paid&&courseId&&<span className="module-free-label">Free for course followers</span>}{accessible?<span className="module-card-detail">{tasks.length} activities{teacher ? '' : ` · ${done} complete`}{!teacher && notices.length > 0 && <b className="module-count">{notices.length} new</b>}</span>:<span className="module-card-detail">{paid?'Lessons and activities unlock after your teacher assigns you.':'Save this free course to open lessons and activities.'}</span>}{!teacher && accessible && <progress aria-label={`${m.title} activity progress`} value={done} max={tasks.length || 1}/>}<span className="module-card-open">{accessible ? courseId ? 'Open module' : 'Open course' : paid?'View paid option':'Follow free course'}<ArrowUpRight size={16}/></span></div>
+     <div className="module-card-body"><strong>{m.title}</strong>{m.batchId && <small>{course?.title}</small>}{paid && <span className="module-paid-label"><LockKeyhole size={14}/> Paid {courseId ? 'module' : 'course'} · teacher assigned</span>}{!paid&&courseId&&<span className="module-free-label">Free for course followers</span>}{accessible?<span className="module-card-detail">{tasks.length} activities{teacher ? '' : ` · ${done} complete`}{!teacher && notices.length > 0 && <b className="module-count">{notices.length} new</b>}</span>:<span className="module-card-detail">{paid?'Lessons and activities unlock after your teacher assigns you.':'Save this free course to open lessons and activities.'}</span>}{!teacher && accessible && performance?.hasEvidence && <><span className="module-card-badge"><PerformanceBadge band={performance.band} compact/><small>{performance.percent}% module performance</small></span><progress className="performance-card-progress" aria-label={`${m.title} badge progress`} value={performance.percent} max={100}/></>}<span className="module-card-open">{accessible ? courseId ? 'Open module' : 'Open course' : paid?'View paid option':'Follow free course'}<ArrowUpRight size={16}/></span></div>
     </Link>
     {teacher && paid && module && <button type="button" className="module-assign-button" onClick={() => setAssignModuleId(module.id)}>Assign student to module</button>}
    </div>;

@@ -15,6 +15,8 @@ import { canOpenModule, paidModule } from './course-enrollment';
 import { openFreeCourse } from './free-squads';
 import { assignmentSection,cultureTopicGroups,moduleLessons,nextWeekNumber,noticeRead,noticeReceipt,sectionLabel,weekGroups } from './weekly-learning';
 import { learningTasks,sortLearning,taskDone } from './learning-tasks';
+import { modulePerformance } from './module-performance';
+import { ModulePerformanceSummary } from './ModulePerformance';
 import { topicPublicationStatus } from './topic-duplication';
 import { topicAssignments } from './topic-duplication';
 import type { LearningTask } from './learning-tasks';
@@ -73,6 +75,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const sorted=shown.slice().sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,undefined,{numeric:true}):sort==='newest'?String(b.row.createdAt||b.id).localeCompare(String(a.row.createdAt||a.id)):sort==='deadline'?Number(a.row.deadlineAt||Infinity)-Number(b.row.deadlineAt||Infinity):0);
  const nextWork=nextAssignment(tasks.filter(t=>t.kind==='assignment'&&!taskDone(data,identity?.uid||'',studentId,t)).map(t=>t.row),now);
  const done=tasks.filter(t=>taskDone(data,identity?.uid||'',studentId,t)).length;
+ const performance=!teacher&&batchId?modulePerformance(data,studentId,batchId,now):null;
  const timetable=(teacher?'/teacher/schedule':'/student/schedule')+'?course='+encodeURIComponent(id);
  const announcements=data.announcements.filter(a=>a.courseId===id&&(!a.batchId||a.batchId===batchId)).slice().reverse();
  const sessions=data.sessions.filter(s=>batchId&&s.batchId===batchId&&(showPast||s.date>=today())).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -119,6 +122,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    <Link className="button" to={timetable}>Course timetable</Link>
    {teacher&&<div className="actions"><button className="button" onClick={()=>{setNewSectionType('week');setSectionAnchor(undefined);setLessonEdit(undefined);}}><Plus size={15}/>Add {weekly?'week':'lesson'}</button><button className="button primary" onClick={()=>createWork()}>Create assignment</button><button className="button" onClick={()=>createWork('','form')}>Create quiz</button>{delivery&&<><button className="button" onClick={()=>setTransferModule(true)}>Transfer whole module</button><Link className="button" to={'/teacher/classes?view=batches&edit='+batchId}>Module layout & colour</Link></>}</div>}
   </header>
+  {!teacher&&performance?.hasEvidence&&<ModulePerformanceSummary record={performance} celebrate/>}
   {!teacher&&tasks.length>0&&<div className="weekly-progress"><div><strong>Your learning progress</strong><span>{done} of {tasks.length} tasks complete · {Math.round(done/tasks.length*100)}%</span></div><progress aria-label="Learning progress" value={done} max={tasks.length}/><small>Tick each recording, assignment, quiz or material as you complete it.</small></div>}
   <nav className="weekly-tabs" aria-label="Class module sections">{[['weeks',flat&&!cultureModule?'Activities':weekly?'Weekly lessons':'Lessons & materials'],['recordings','Lesson recordings'],['assignments','Assignments & homework'],['quizzes','Quizzes'],['tutes','Tutes & notes'],['syllabus','Syllabus'],['flashcards','Flashcards'],['announcements','Announcements'],['schedule','Class schedule'],['attendance','Attendance']].filter(([value])=>teacher||populated.includes(value)).map(([value,label])=><button key={value} className={tab===value?'active':''} onClick={()=>{const next=new URLSearchParams(params);next.set('tab',value);setParams(next);}}>{label}{!teacher&&['announcements','schedule'].includes(value)&&(()=>{const kind=value==='announcements'?'announcement':'session';const rows=kind==='announcement'?announcements:sessions;const count=rows.filter(row=>!noticeRead(data,identity!.uid,row,kind)).length;return count?<b className="module-count">{count}</b>:null;})()}</button>)}</nav>
   {!teacher&&tab==='weeks'&&nextWork&&<div className="module-update-alert" role="status"><Clock3 size={18}/><span><strong>Next {nextWork.kind==='form'?'quiz':'assignment'}:</strong> {nextWork.title} · {assignmentTimeLeft(nextWork,now)}{assignmentDeadline(nextWork)?` · Due ${scheduleLabel(assignmentDeadline(nextWork))}`:''}</span><button className="text-link" onClick={()=>{const next=new URLSearchParams(params);next.set('tab',nextWork.kind==='form'?'quizzes':'assignments');setParams(next);}}>View {nextWork.kind==='form'?'quizzes':'assignments'} →</button></div>}
