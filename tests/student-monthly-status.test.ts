@@ -11,4 +11,12 @@ describe('student monthly status',()=>{
   expect(studentMonthlyStatus(data,'s','2026-12')).toMatchObject([{batchId:'theory',present:1,absent:1,classes:2,total:5000,paid:2000,remaining:3000}]);
   expect(studentMonthlyStatus(data,'s','2027-01')).toEqual([]);
  });
+ it('shows assigned paid modules before monthly attendance and fees are recorded',()=>{
+  const data=emptyData();
+  data.students=[{id:'s',active:true}];
+  data.courses=[{id:'al',title:'A/L',active:true}];
+  data.batches=[{id:'theory',courseId:'al',name:'Theory',active:true,monthlyFee:5000}];
+  data.enrollments=[{id:'membership',studentId:'s',courseId:'al',batchId:'theory',status:'active'}];
+  expect(studentMonthlyStatus(data,'s','2026-12')).toMatchObject([{batchId:'theory',classes:0,feeCount:0,remaining:0}]);
+ });
 });

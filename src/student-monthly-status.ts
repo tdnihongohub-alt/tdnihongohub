@@ -1,10 +1,12 @@
 import { feeBalance } from './domain';
 import type { Data } from './domain';
+import { canOpenModule,paidModule } from './course-enrollment';
 
 export function studentMonthlyStatus(data:Data,studentId:string,month:string){
  const attendance=data.attendance.filter(row=>row.studentId===studentId&&String(row.date||'').startsWith(month));
  const fees=data.feeMonths.filter(row=>row.studentId===studentId&&row.month===month);
- const ids=[...new Set([...attendance.map(row=>row.batchId),...fees.map(row=>row.batchId)])];
+ const paidModules=data.batches.filter(module=>module.active!==false&&paidModule(data,module)&&canOpenModule(data,studentId,module));
+ const ids=[...new Set([...paidModules.map(module=>module.id),...attendance.map(row=>row.batchId),...fees.map(row=>row.batchId)])];
  return ids.map(batchId=>{
   const marked=attendance.filter(row=>row.batchId===batchId);
   const billed=fees.filter(row=>row.batchId===batchId);

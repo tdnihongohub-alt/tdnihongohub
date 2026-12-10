@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 950" role="img" aria-labelledby="title desc">
+  <title id="title">How to find and open a TD Nihongo HUB module</title>
+  <desc id="desc">Six steps: explore courses, find a paid module, sign in, wait for teacher approval and assignment, open the module, and follow the timetable and monthly status. Free modules open without sign-in.</desc>
+  <defs>
+    <linearGradient id="page" x2="1" y2="1"><stop stop-color="#fff9f8"/><stop offset="1" stop-color="#eef4ff"/></linearGradient>
+    <linearGradient id="hero" x2="1" y2="0"><stop stop-color="#fce6f0"/><stop offset="1" stop-color="#e5efff"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="12" flood-color="#3a345d" flood-opacity=".1"/></filter>
+    <style>
+      text{font-family:Inter,"Noto Sans",Arial,sans-serif;fill:#302c49}
+      .eyebrow{font-size:19px;font-weight:800;letter-spacing:3px;fill:#a64074}
+      .title{font-size:45px;font-weight:850;letter-spacing:-1.5px}
+      .subtitle{font-size:21px;fill:#665f7d}
+      .number{font-size:24px;font-weight:800;fill:#fff}
+      .cardtitle{font-size:27px;font-weight:800}
+      .body{font-size:18px;fill:#564f68}
+      .pill{font-size:14px;font-weight:800;letter-spacing:1px}
+      .foot{font-size:22px;font-weight:700;fill:#fff}
+      .foot2{font-size:17px;fill:#e7dfef}
+    </style>
+  </defs>
+  <rect width="1500" height="950" fill="url(#page)"/>
+  <rect x="35" y="28" width="1430" height="138" rx="29" fill="url(#hero)" stroke="#eddbe9"/>
+  <circle cx="1370" cy="95" r="48" fill="#fff" opacity=".55"/>
+  <text x="1370" y="110" text-anchor="middle" font-size="51" fill="#b472aa">学</text>
+  <text class="eyebrow" x="75" y="72">TD NIHONGO HUB · STUDENT GUIDE</text>
+  <text class="title" x="75" y="124">Find your course. Open your module.</text>
+  <text class="subtitle" x="75" y="153">One account for your Japanese learning journey</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="205" width="420" height="274" rx="24" fill="#fff" stroke="#edcedb" stroke-width="2"/>
+    <rect x="540" y="205" width="420" height="274" rx="24" fill="#fff" stroke="#d8d1f3" stroke-width="2"/>
+    <rect x="1020" y="205" width="420" height="274" rx="24" fill="#fff" stroke="#c9dcf1" stroke-width="2"/>
+    <rect x="60" y="510" width="420" height="274" rx="24" fill="#fff" stroke="#cee8dd" stroke-width="2"/>
+    <rect x="540" y="510" width="420" height="274" rx="24" fill="#fff" stroke="#edcedb" stroke-width="2"/>
+    <rect x="1020" y="510" width="420" height="274" rx="24" fill="#fff" stroke="#d8d1f3" stroke-width="2"/>
+  </g>
+
+  <circle cx="105" cy="252" r="29" fill="#b44378"/><text class="number" x="105" y="260" text-anchor="middle">1</text>
+  <text class="cardtitle" x="91" y="325">Explore courses</text>
+  <text class="body" x="91" y="367"><tspan x="91">Open tdnihongohub.com/courses.</tspan><tspan x="91" dy="30">Choose a course, then look at its</tspan><tspan x="91" dy="30">free and paid module options.</tspan></text>
+  <rect x="91" y="436" width="144" height="27" rx="14" fill="#fae5ef"/><text class="pill" x="163" y="455" text-anchor="middle" fill="#9c3469">START HERE</text>
+
+  <circle cx="585" cy="252" r="29" fill="#7955b1"/><text class="number" x="585" y="260" text-anchor="middle">2</text>
+  <text class="cardtitle" x="571" y="325">Choose a module</text>
+  <text class="body" x="571" y="367"><tspan x="571">Free lessons open immediately.</tspan><tspan x="571" dy="30">A locked paid module needs a</tspan><tspan x="571" dy="30">student account and teacher access.</tspan></text>
+  <rect x="571" y="436" width="169" height="27" rx="14" fill="#eee8fb"/><text class="pill" x="655" y="455" text-anchor="middle" fill="#6845a0">FREE OR PAID</text>
+
+  <circle cx="1065" cy="252" r="29" fill="#4079ba"/><text class="number" x="1065" y="260" text-anchor="middle">3</text>
+  <text class="cardtitle" x="1051" y="325">Sign in once</text>
+  <text class="body" x="1051" y="367"><tspan x="1051">Select Paid class login.</tspan><tspan x="1051" dy="30">Create an account or use Google.</tspan><tspan x="1051" dy="30">Verify email and save your profile.</tspan></text>
+  <rect x="1051" y="436" width="161" height="27" rx="14" fill="#e5f0fc"/><text class="pill" x="1131" y="455" text-anchor="middle" fill="#326ca8">ONE ACCOUNT</text>
+
+  <circle cx="105" cy="557" r="29" fill="#31866d"/><text class="number" x="105" y="565" text-anchor="middle">4</text>
+  <text class="cardtitle" x="91" y="630">Teacher confirms</text>
+  <text class="body" x="91" y="672"><tspan x="91">The teacher accepts your student</tspan><tspan x="91" dy="30">record and assigns each paid</tspan><tspan x="91" dy="30">module you may enter.</tspan></text>
+  <rect x="91" y="741" width="222" height="27" rx="14" fill="#e2f4ec"/><text class="pill" x="202" y="760" text-anchor="middle" fill="#28735d">PAID ACCESS CHECK</text>
+
+  <circle cx="585" cy="557" r="29" fill="#b44378"/><text class="number" x="585" y="565" text-anchor="middle">5</text>
+  <text class="cardtitle" x="571" y="630">Open your module</text>
+  <text class="body" x="571" y="672"><tspan x="571">Return to My courses, open the</tspan><tspan x="571" dy="30">course, then your unlocked module.</tspan><tspan x="571" dy="30">No second sign-in is needed.</tspan></text>
+  <rect x="571" y="741" width="168" height="27" rx="14" fill="#fae5ef"/><text class="pill" x="655" y="760" text-anchor="middle" fill="#9c3469">YOU ARE IN</text>
+
+  <circle cx="1065" cy="557" r="29" fill="#7955b1"/><text class="number" x="1065" y="565" text-anchor="middle">6</text>
+  <text class="cardtitle" x="1051" y="630">Keep track</text>
+  <text class="body" x="1051" y="672"><tspan x="1051">Schedule has live classes and quizzes.</tspan><tspan x="1051" dy="30">Open each in its own timetable.</tspan><tspan x="1051" dy="30">See monthly attendance and fees.</tspan></text>
+  <rect x="1051" y="741" width="204" height="27" rx="14" fill="#eee8fb"/><text class="pill" x="1153" y="760" text-anchor="middle" fill="#6845a0">LEARN &amp; GROW</text>
+
+  <path d="M490 343h38m-12-12 12 12-12 12M970 343h38m-12-12 12 12-12 12M490 648h38m-12-12 12 12-12 12M970 648h38m-12-12 12 12-12 12" fill="none" stroke="#bdaac2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="819" width="1430" height="103" rx="27" fill="#302c49"/>
+  <text class="foot" x="750" y="859" text-anchor="middle">Free modules: open without sign-in  ·  Paid modules: teacher assignment required</text>
+  <text class="foot2" x="750" y="893" text-anchor="middle">After approval, use your same account to see lessons, Zoom links, quizzes, attendance and payments.</text>
+</svg>

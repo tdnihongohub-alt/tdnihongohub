@@ -28,3 +28,15 @@ export function quizScheduleEntries(data:Data,slots:PracticeSlot[],options:{from
  });
  return [...recurring,...standalone].filter(matches).sort((a,b)=>(a.date+a.time+a.title).localeCompare(b.date+b.time+b.title));
 }
+
+export function anytimeQuizEntries(data:Data,options:{courseId:string;batchId:string;student:boolean;studentId:string;allowedCourses?:Set<string>;search?:string}):QuizScheduleEntry[]{
+ const search=(options.search||'').toLowerCase().trim();
+ return data.assignments.filter(assignment=>{
+  if(!assignment.published||Number(assignment.releaseAt||0)>0||assignment.practiceSeriesId)return false;
+  if(options.courseId&&assignment.courseId!==options.courseId)return false;
+  if(options.student&&(!options.allowedCourses?.has(assignment.courseId)||!assignmentForStudent(assignment,data,options.studentId)))return false;
+  const ids=assignmentBatchIds(assignment);
+  if(options.batchId&&assignmentBatchScoped(assignment)&&!ids.includes(options.batchId))return false;
+  return !search||[assignment.title,data.courses.find(course=>course.id===assignment.courseId)?.title||'',...ids.map(id=>data.batches.find(module=>module.id===id)?.name||'')].join(' ').toLowerCase().includes(search);
+ }).map(assignment=>({id:assignment.id,date:'',time:'',title:assignment.title,courseId:assignment.courseId,batchId:assignmentBatchIds(assignment).length===1?assignmentBatchIds(assignment)[0]:'',kind:assignment.kind||'assignment',status:'Published',assignment})).sort((a,b)=>a.title.localeCompare(b.title));
+}
