@@ -21,5 +21,7 @@ describe('teacher module enrolment',()=>{
   expect(render()).toContain('Paid modules with access (2)');
   expect(render()).toContain('Theory');
   expect(render()).toContain('Paper');
+  expect(render()).toContain('aria-label="Remove Theory membership"');
+  expect(render()).toContain('aria-label="Remove Paper membership"');
  });
 });
