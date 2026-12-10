@@ -57,22 +57,25 @@ describe('weekly timetable management',()=>{
   expect(create).toContain('<option value="al" selected="">A/L Japanese</option>');
   const edit=render(<Schedule/>,false,'/teacher/schedule?edit=one');expect(edit).toContain('Delete scheduled class');expect(edit).toContain('Apply date shift');
  });
- it('isolates classes and practice by course and denies an unapproved student course URL',()=>{
-  for(const student of [false,true]){
-   const html=render(<Schedule student={student}/>,student,'/student/schedule?course=al&date=2026-11-23');
-   expect(html).toContain('A/L Japanese timetable');
-   expect(html).toContain('Grammar');
-   expect(html).toContain('Theory Kaiwa');
-   expect(html).not.toContain('N4 class');
-   expect(html).not.toContain('N4 Kanji practice');
-   expect(html).not.toContain('December N4');
-  }
+ it('separates live classes from quiz preparation and protects other courses',()=>{
+  const live=render(<Schedule/> ,false,'/teacher/schedule?course=al&date=2026-11-23');
+  expect(live).toContain('A/L Japanese timetable');
+  expect(live).toContain('Grammar');
+  expect(live).not.toContain('Theory Kaiwa');
+  const quizzes=render(<Schedule/>,false,'/teacher/schedule?course=al&date=2026-11-23&lane=quizzes');
+  expect(quizzes).toContain('Theory Kaiwa');
+  expect(quizzes).toContain('Questions needed');
+  expect(quizzes).not.toContain('N4 Kanji practice');
+  expect(quizzes).not.toContain('N4 class');
+  const student=render(<Schedule student/>,true,'/student/schedule?course=al&date=2026-11-23&lane=quizzes');
+  expect(student).not.toContain('Theory Kaiwa');
   expect(render(<Schedule student/>,true,'/student/schedule?course=n4')).toContain('This course timetable is unavailable');
  });
- it('uses the module colour for both a class and its practice slot',()=>{
-  const html=render(<Schedule student/>,true,'/student/schedule?course=al&date=2026-11-23');
-  expect(html).toContain('timetable-session-row" data-module-colour="Teal"');
-  expect(html).toContain('practice-entry" data-module-colour="Teal"');
+ it('uses the module colour for both a class and its quiz slot',()=>{
+  const live=render(<Schedule student/>,true,'/student/schedule?course=al&date=2026-11-23');
+  const quizzes=render(<Schedule/>,false,'/teacher/schedule?course=al&date=2026-11-23&lane=quizzes');
+  expect(live).toContain('timetable-session-row" data-module-colour="Teal"');
+  expect(quizzes).toContain('practice-entry" data-module-colour="Teal"');
  });
  it('keeps student timetables read-only and previews exactly which sessions will be deleted',()=>{
   const student=render(<Schedule student/>,true,'/student/schedule?date=2026-11-23');

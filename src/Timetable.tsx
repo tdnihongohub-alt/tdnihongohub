@@ -4,7 +4,9 @@ import { ExamCountdowns } from './ExamCountdown';
 import { TimetableHomeworkEditor } from './TimetableHomeworkEditor';
 import { moduleColour } from './module-colour';
 import { AssignmentEditor } from './AssignmentEditor';
-import { PracticeEntry,PracticeSeriesEditor } from './PracticeTimetable';
+import { PracticeSeriesEditor } from './PracticeTimetable';
+import { QuizReleaseCalendar } from './QuizReleaseCalendar';
+import { quizScheduleEntries } from './quiz-schedule';
 import { teachingModules } from './weekly-learning';
 import { canOpenModule } from './course-enrollment';
 import { practiceSlots,practiceTemplate } from './practice-schedule';
@@ -41,6 +43,7 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
  const inCourse=(item:Row)=>(!student&&!courseId)||moduleIds.has(item.batchId);
  const initialEdit=data.sessions.find(s=>s.id===params.get('edit')&&inCourse(s));
  const [view,setView]=useState(['day','week','month',...(!student?['list']:[])].includes(params.get('view')||'')?params.get('view')!:'week');
+ const [lane,setLane]=useState(params.get('lane')==='quizzes'?'quizzes':'live');
  const [date,setDate]=useState(validDate(params.get('date')||'')?params.get('date')!:initialEdit?.date||today());
  const [edit,setEdit]=useState<Row|undefined|null>(student?null:initialEdit|| (params.get('new')==='1'?undefined:null));
  const [newDate,setNewDate]=useState(date);
@@ -48,6 +51,7 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
  const [search,setSearch]=useState('');
  const [management,setManagement]=useState<Management|null>(null);
  const [practiceEdit,setPracticeEdit]=useState<PracticeSlot|null>(null);
+ const [assignmentEdit,setAssignmentEdit]=useState<Row|undefined|null>(null);
  const [practiceManager,setPracticeManager]=useState(false);
  const [homework,setHomework]=useState<{source?:Row;reuse?:Row}|null>(null);
  const monday=weekStart(date),first=date.slice(0,7)+'-01',monthStart=weekStart(first);
@@ -55,9 +59,9 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
  const title=(s:Row)=>s.title||data.lessons.find(l=>l.id===s.lessonId)?.title||'Live class';
  const rows=data.sessions.filter(s=>inCourse(s)&&(!batchFilter||s.batchId===batchFilter)&&[title(s),batchName(data,s.batchId),s.date,s.time].join(' ').toLowerCase().includes(search.toLowerCase()));
  const recurring=(data.practiceSeries||[]).filter(r=>inCourse(r)&&(!batchFilter||r.batchId===batchFilter)&&[r.title,batchName(data,r.batchId)].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
- const slots=practiceSlots(recurring,data.assignments,dates[0],dates[dates.length-1]);
- const slotsOn=(day:string)=>slots.filter(slot=>slot.date===day);
- const practiceEntries=(day:string,compact=false)=>slotsOn(day).map(slot=><PracticeEntry key={slot.id} slot={slot} student={student} compact={compact} onEdit={()=>setPracticeEdit(slot)}/>);
+ const lastOfMonth=new Date(Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7)),0)).toISOString().slice(0,10);
+ const slots=practiceSlots(recurring,data.assignments,view==='list'?first:dates[0],view==='list'?lastOfMonth:dates[dates.length-1]);
+ const quizEntries=quizScheduleEntries(data,slots,{from:view==='list'?first:dates[0],to:view==='list'?lastOfMonth:dates[dates.length-1],courseId,batchId:batchFilter,student,studentId,allowedCourses:available||undefined,search});
  const weekRows=sessionsInWeek(rows,date);
  function shift(n:number){
   if(view==='month'){const value=new Date(date.slice(0,7)+'-15T12:00:00Z');value.setUTCMonth(value.getUTCMonth()+n);setDate(value.toISOString().slice(0,10));}
@@ -72,13 +76,15 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
  const controls=(s:Row)=><div className="actions"><button className="button small" aria-label="Edit session" onClick={()=>openEdit(s)}><Pencil size={14}/>Edit</button><button className="button small timetable-delete" aria-label={`Delete session on ${s.date} at ${s.time}`} onClick={()=>openDelete(s)}><Trash2 size={14}/>Delete</button></div>;
  function selectCourse(id:string){
   const next=new URLSearchParams({date,view});
+  if(lane==='quizzes')next.set('lane','quizzes');
   if(id)next.set('course',id);
   setParams(next);
  }
  if(courseId&&!course)return <Empty title="This course timetable is unavailable"><Link className="text-link" to={student?'/student/schedule':'/teacher/schedule'}>Back to timetable</Link></Empty>;
  return <>
   {course&&<Link className="text-link" to={(student?'/student/course/':'/teacher/modules/')+encodeURIComponent(course.id)}>Back to {course.title}</Link>}
-  <PageHead eyebrow={student?'YOUR LEARNING SPACE':undefined} title={course?course.title+' timetable':'Your timetable.'} description="Plan your classes and keep every date clear. Classes and practice releases use Sri Lanka time.">{!student&&<><AddButton onClick={()=>create()}>Schedule class</AddButton><button className="button" onClick={()=>setHomework({})}>Schedule homework</button><button className="button" onClick={()=>setPracticeManager(true)}>Recurring homework & quizzes</button></>}</PageHead>
+  <PageHead eyebrow={student?'YOUR LEARNING SPACE':undefined} title={course?course.title+' timetable':'Your timetable.'} description="See live classes and quiz releases separately. All times use Sri Lanka time.">{!student&&(lane==='live'?<AddButton onClick={()=>create()}>Schedule class</AddButton>:<><AddButton onClick={()=>setAssignmentEdit(undefined)}>Create quiz</AddButton><button className="button" onClick={()=>setHomework({})}>Schedule homework</button><button className="button" onClick={()=>setPracticeManager(true)}>Recurring homework & quizzes</button></>)}</PageHead>
+  <div className="timetable-kind-tabs" role="tablist" aria-label="Timetable type"><button type="button" role="tab" aria-selected={lane==='live'} className={lane==='live'?'active':''} onClick={()=>setLane('live')}>Live classes</button><button type="button" role="tab" aria-selected={lane==='quizzes'} className={lane==='quizzes'?'active':''} onClick={()=>setLane('quizzes')}>Quiz & homework releases{!student&&<span>{quizEntries.filter(entry=>entry.status==='Published').length} published · {quizEntries.filter(entry=>entry.status==='Draft'||entry.status==='Questions needed').length} to prepare</span>}</button></div>
   {(!course||/\b(?:a\/?l|advanced level)\b/i.test([course.category,course.title].join(' ')))&&<LearningRhythm date={date} onSelect={day=>{setDate(day);setView('day');setBatchFilter('');setSearch('');}}/>}
   <ExamCountdowns courses={course?[course]:courses}/>
   {course&&!student&&<Link className="button small section-gap" to={`/teacher/classes?edit=${encodeURIComponent(course.id)}`}>Set exam date & quote</Link>}
@@ -93,16 +99,16 @@ function CourseTimetable({student,courseId}:{student:boolean;courseId:string}){
    const label=<><i aria-hidden="true"/>{m.name}</>;
    return student?<span key={m.id} data-module-colour={colour(m.id)}>{label}</span>:<Link key={m.id} data-module-colour={colour(m.id)} title={`Edit colour for ${m.name}`} to={`/teacher/classes?view=batches&edit=${encodeURIComponent(m.id)}`}>{label}</Link>;
   })}</div>}
-  {!student&&<section className="timetable-week-tools" aria-label="Manage this week's timetable"><div><strong><CalendarDays size={18}/>Week of {readable(monday)} – {readable(addDays(monday,6))}</strong><p>{weekRows.length} {weekRows.length===1?'class':'classes'} matching your filters. Select classes to move or delete, or reschedule the whole week.</p></div><div className="actions"><button className="button" disabled={!weekRows.length} onClick={()=>setManagement({rows:weekRows,action:'delete'})}><Trash2 size={15}/>Manage / delete</button><button className="button primary" disabled={!weekRows.length} onClick={()=>setManagement({rows:weekRows,action:'move'})}>Reschedule week</button></div></section>}
-  <Panel className={view==='month'?'timetable-month-panel':''}>
+  {!student&&lane==='live'&&<section className="timetable-week-tools" aria-label="Manage this week's timetable"><div><strong><CalendarDays size={18}/>Week of {readable(monday)} – {readable(addDays(monday,6))}</strong><p>{weekRows.length} {weekRows.length===1?'class':'classes'} matching your filters. Select classes to move or delete, or reschedule the whole week.</p></div><div className="actions"><button className="button" disabled={!weekRows.length} onClick={()=>setManagement({rows:weekRows,action:'delete'})}><Trash2 size={15}/>Manage / delete</button><button className="button primary" disabled={!weekRows.length} onClick={()=>setManagement({rows:weekRows,action:'move'})}>Reschedule week</button></div></section>}
+  {lane==='quizzes'?<QuizReleaseCalendar data={data} entries={quizEntries} dates={dates} view={view} selectedDate={date} student={student} onEdit={entry=>entry.slot?setPracticeEdit(entry.slot):setAssignmentEdit(entry.assignment)}/>:<Panel className={view==='month'?'timetable-month-panel':''}>
    {view==='list'?<div className="table-wrap"><table><thead><tr><th>Date & time</th><th>Module</th><th>Session</th><th>Status</th><th>Actions</th></tr></thead><tbody>{rows.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(s=><tr key={s.id}><td>{readable(s.date)}<small>{s.time} · {s.duration} minutes</small></td><td><span className="timetable-module-label" data-module-colour={colour(s.batchId)}><i aria-hidden="true"/>{batchName(data,s.batchId)}</span></td><td>{title(s)}</td><td><Badge>{s.status==='cancelled'?'Cancelled':'Scheduled'}</Badge></td><td>{controls(s)}</td></tr>)}</tbody></table>{!rows.length&&<Empty title="No sessions found"/>}</div>
-   :view==='month'?<div className="month-grid">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day=><div className="weekday" key={day}>{day}</div>)}{dates.map(day=><div className={`calendar-cell ${day===today()?'today':''} ${day.slice(0,7)!==date.slice(0,7)?'dim':''}`} key={day}><div className="timetable-cell-date"><span>{Number(day.slice(-2))}</span>{!student&&<button className="icon-button" aria-label={`Schedule class on ${day}`} onClick={()=>create(day)}><Plus size={12}/></button>}</div>{rows.filter(s=>s.date===day).sort((a,b)=>a.time.localeCompare(b.time)).map(s=><button className={`calendar-event ${s.status==='cancelled'?'cancelled':''}`} key={s.id} data-module-colour={colour(s.batchId)} disabled={student} aria-label={student?undefined:`Edit session on ${s.date} at ${s.time}`} onClick={()=>openEdit(s)}>{!student&&<Pencil size={12}/>} {s.time} · {batchName(data,s.batchId)}{s.status==='cancelled'?' · cancelled':''}</button>)}{practiceEntries(day,true)}</div>)}</div>
-   :dates.map(day=><div key={day}><div className="agenda-day">{new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}{day===today()&&<Badge tone="green">Today</Badge>}{!student&&<button className="text-link" onClick={()=>create(day)}><Plus size={13}/>Add class</button>}</div>{rows.filter(s=>s.date===day).length?rows.filter(s=>s.date===day).sort((a,b)=>a.time.localeCompare(b.time)).map(s=><div className="list-row timetable-session-row" data-module-colour={colour(s.batchId)} key={s.id}><span className="time-chip">{s.time}</span><div><strong>{title(s)}</strong><small>{batchName(data,s.batchId)} · {s.duration} minutes</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink url={s.zoomUrl} className="button small">Join Zoom</OutLink>}{!student&&controls(s)}</div>):(!slotsOn(day).length&&<p className="agenda-empty">Nothing scheduled.</p>)}{practiceEntries(day)}</div>)}
-  </Panel>
-  {view==='list'&&slots.length>0&&<Panel title="Practice this week">{dates.filter(day=>slotsOn(day).length).map(day=><div key={day}><div className="agenda-day">{readable(day)}</div>{practiceEntries(day)}</div>)}</Panel>}
+   :view==='month'?<div className="month-grid">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day=><div className="weekday" key={day}>{day}</div>)}{dates.map(day=><div className={`calendar-cell ${day===today()?'today':''} ${day.slice(0,7)!==date.slice(0,7)?'dim':''}`} key={day}><div className="timetable-cell-date"><span>{Number(day.slice(-2))}</span>{!student&&<button className="icon-button" aria-label={`Schedule class on ${day}`} onClick={()=>create(day)}><Plus size={12}/></button>}</div>{rows.filter(s=>s.date===day).sort((a,b)=>a.time.localeCompare(b.time)).map(s=><button className={`calendar-event ${s.status==='cancelled'?'cancelled':''}`} key={s.id} data-module-colour={colour(s.batchId)} disabled={student} aria-label={student?undefined:`Edit session on ${s.date} at ${s.time}`} onClick={()=>openEdit(s)}>{!student&&<Pencil size={12}/>} {s.time} · {batchName(data,s.batchId)}{s.status==='cancelled'?' · cancelled':''}</button>)}</div>)}</div>
+   :dates.map(day=><div key={day}><div className="agenda-day">{new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}{day===today()&&<Badge tone="green">Today</Badge>}{!student&&<button className="text-link" onClick={()=>create(day)}><Plus size={13}/>Add class</button>}</div>{rows.filter(s=>s.date===day).length?rows.filter(s=>s.date===day).sort((a,b)=>a.time.localeCompare(b.time)).map(s=><div className="list-row timetable-session-row" data-module-colour={colour(s.batchId)} key={s.id}><span className="time-chip">{s.time}</span><div><strong>{title(s)}</strong><small>{batchName(data,s.batchId)} · {s.duration} minutes</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink url={s.zoomUrl} className="button small">Join Zoom</OutLink>}{!student&&controls(s)}</div>):<p className="agenda-empty">Nothing scheduled.</p>}</div>)}
+  </Panel>}
   {!student&&homework&&<TimetableHomeworkEditor source={homework.source} reuse={homework.reuse} date={date} batchId={batchFilter} courseId={courseId} onClose={()=>setHomework(null)}/>}
   {!student&&practiceManager&&<PracticeSeriesEditor date={date} batchId={batchFilter} courseId={courseId} onClose={()=>setPracticeManager(false)}/>}
   {!student&&practiceEdit&&<AssignmentEditor key={practiceEdit.id} row={practiceEdit.assignment} initialTemplate={practiceTemplate(practiceEdit)} onReuse={practiceEdit.assignment?.kind==='assignment'&&practiceEdit.assignment.formQuestions?.length===1&&practiceEdit.assignment.formQuestions[0].type==='long'?()=>{setHomework({reuse:practiceEdit.assignment});setPracticeEdit(null);}:undefined} onClose={()=>setPracticeEdit(null)}/>}
+  {!student&&assignmentEdit!==null&&<AssignmentEditor key={assignmentEdit?.id||'new-quiz'} row={assignmentEdit} initialCourseId={courseId} initialBatchId={batchFilter} initialKind="form" onClose={()=>setAssignmentEdit(null)}/>}
   {!student&&edit!==null&&<Modal title={edit?'Edit scheduled class':'Schedule a class'} onClose={()=>setEdit(null)}><SessionForm key={edit?.id||'new-'+newDate} row={edit} date={newDate} batchId={batchFilter} courseId={courseId} onClose={()=>setEdit(null)} onDelete={edit?()=>openDelete(edit):undefined} onConvert={edit?()=>{setEdit(null);setHomework({source:edit});}:undefined}/></Modal>}
   {!student&&management&&<TimetableManager {...management} onClose={()=>setManagement(null)} onMoved={day=>setDate(day)}/>}
  </>;
