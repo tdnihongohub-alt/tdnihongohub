@@ -23,5 +23,7 @@ describe('teacher module enrolment',()=>{
   expect(render()).toContain('Paper');
   expect(render()).toContain('aria-label="Remove Theory membership"');
   expect(render()).toContain('aria-label="Remove Paper membership"');
+  expect(render()).toContain('Remove this module');
+  expect(render()).toContain('module-membership-remove');
  });
 });
