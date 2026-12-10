@@ -13,7 +13,7 @@ export function ModuleStatusCard({record}:{record:ModulePerformance|null}){
  const status=earned?`${record.band} · ${bandName[record.band]}`:record?'Ready to begin':'Profile pending';
  return <div className={`module-status-card${earned?` module-status-${record.band}`:''}`} aria-label={`Current module status: ${status}`}>
   <span className="module-status-trophy" aria-hidden="true"><Trophy size={22}/></span>
-  <span className="module-status-copy"><small>YOUR CURRENT STATUS</small><strong>{status}</strong><span>{earned?`${record.percent}% performance · ${record.nextBand?`${record.pointsToNext} points to ${record.nextBand}`:'highest badge reached'}`:record?'Your trophy starts with your first activity.':'Link your student profile to track your badge.'}</span></span>
+  <span className="module-status-copy"><small>YOUR CURRENT STATUS</small><strong>{earned?<><span className="module-status-grade">{record.band}</span><span>{bandName[record.band]}</span></>:status}</strong><span>{earned?`${record.percent}% performance · ${record.nextBand?`${record.pointsToNext} points to ${record.nextBand}`:'highest badge reached'}`:record?'Your trophy starts with your first activity.':'Link your student profile to track your badge.'}</span></span>
  </div>;
 }
 
