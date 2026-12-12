@@ -5,6 +5,7 @@ export const publicPages:Record<string,{title:string;description:string}>={
  '/courses':{title:'Free Japanese courses and public recordings',description:'Browse free Japanese courses, notes, quizzes and public recordings at TD Nihongo HUB. Paid modules require teacher approval.'},
  '/vocabulary':{title:'Japanese vocabulary practice',description:'Learn Japanese vocabulary with Hiragana readings, Sinhala meanings, colourful flashcards and timed practice. Explore 26 A/L Kanji-book lessons, い形容詞, な形容詞 and N5 verbs; available offline after your first visit.'},
  '/writing':{title:'Hiragana, Katakana and Kanji writing',description:'Practise Japanese writing with colour-coded stroke order, animated replay and finger or mouse tracing. Free Hiragana, Katakana and starter Kanji cards.'},
+ '/interview':{title:'Japanese interview practice',description:'Listen and practise 100 Japanese job interview questions with example answers, Japanese voice playback and spoken answer practice.'},
  '/learn':{title:'Japanese learning guides',description:'Read free Japanese guides with worked examples and practice answers. Study kana, introductions, particles and N5/N4 preparation.'},
  '/community':{title:'Our community',description:'Join TD Nihongo HUB on YouTube and WhatsApp. Find your Japanese learning squad and follow our latest community updates.'},
  '/about':{title:'About TD Nihongo HUB',description:'Learn about the Japanese teaching approach at TD Nihongo HUB and explore live classes, recordings and guided practice.'},

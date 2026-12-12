@@ -4,6 +4,7 @@ export const publicNavigation=[
  {to:freeCoursesPath,label:'Free courses'},
  {to:'/writing',label:'Writing practice'},
  {to:'/vocabulary',label:'Vocabulary'},
+ {to:'/interview',label:'Interview practice'},
  {to:'/learn',label:'Learning guides'},
  {to:'/community',label:'Our community'},
 ] as const;

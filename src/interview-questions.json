@@ -1,0 +1,2002 @@
+[
+  {
+    "id": 101,
+    "section": "Getting to know you",
+    "ja": "おなまえは なんですか。",
+    "en": "What is your name?",
+    "samples": [
+      {
+        "ja": "わたしの なまえは ＿＿です。",
+        "en": "My name is ___."
+      },
+      {
+        "ja": "＿＿と もうします。",
+        "en": "My name is ___. (polite)"
+      },
+      {
+        "ja": "わたしは ＿＿です。よろしく おねがいします。",
+        "en": "I am ___. Nice to meet you."
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "section": "Getting to know you",
+    "ja": "なんさいですか。",
+    "en": "How old are you?",
+    "samples": [
+      {
+        "ja": "わたしは ＿＿さいです。",
+        "en": "I am ___ years old."
+      },
+      {
+        "ja": "いま ＿＿さいです。",
+        "en": "I am ___ years old now."
+      },
+      {
+        "ja": "ことし ＿＿さいに なりました。",
+        "en": "I turned ___ this year."
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "section": "Getting to know you",
+    "ja": "たんじょうびは いつですか。",
+    "en": "When is your birthday?",
+    "samples": [
+      {
+        "ja": "＿＿がつ ＿＿にちです。",
+        "en": "It is ___ month, ___ day."
+      },
+      {
+        "ja": "たんじょうびは ＿＿がつ ＿＿にちです。",
+        "en": "My birthday is ___ month, ___ day."
+      },
+      {
+        "ja": "＿＿ねん ＿＿がつ ＿＿にちに うまれました。",
+        "en": "I was born on ___ / ___ / ___."
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "section": "Getting to know you",
+    "ja": "きょうは なんがつ なんにちですか。",
+    "en": "What is today's date?",
+    "samples": [
+      {
+        "ja": "きょうは ＿＿がつ ＿＿にちです。",
+        "en": "Today is the ___ day of the ___ month."
+      },
+      {
+        "ja": "＿＿がつ ＿＿にちです。",
+        "en": "It is ___ month, ___ day."
+      },
+      {
+        "ja": "きょうの ひづけは ＿＿がつ ＿＿にちです。",
+        "en": "Today's date is ___ / ___."
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "section": "Getting to know you",
+    "ja": "きょうは なんようびですか。",
+    "en": "What day of the week is it today?",
+    "samples": [
+      {
+        "ja": "きょうは げつようびです。",
+        "en": "Today is Monday."
+      },
+      {
+        "ja": "きょうは ＿＿ようびです。",
+        "en": "Today is ___."
+      },
+      {
+        "ja": "＿＿ようびです。",
+        "en": "It is ___."
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "section": "Getting to know you",
+    "ja": "いま なんじですか。",
+    "en": "What time is it now?",
+    "samples": [
+      {
+        "ja": "いま ＿＿じです。",
+        "en": "It is ___ o'clock now."
+      },
+      {
+        "ja": "いま ＿＿じ ＿＿ぷんです。",
+        "en": "It is ___:___ now."
+      },
+      {
+        "ja": "スリランカの じかんで ＿＿じです。",
+        "en": "It is ___ o'clock in Sri Lanka."
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "section": "Getting to know you",
+    "ja": "まいあさ なんじに おきますか。",
+    "en": "What time do you wake up every morning?",
+    "samples": [
+      {
+        "ja": "まいあさ ＿＿じに おきます。",
+        "en": "I wake up at ___ every morning."
+      },
+      {
+        "ja": "へいじつは ＿＿じに おきます。",
+        "en": "I wake up at ___ on weekdays."
+      },
+      {
+        "ja": "しごとの ひは ＿＿じごろ おきます。",
+        "en": "I wake up around ___ on workdays."
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "section": "Getting to know you",
+    "ja": "まいばん なんじに ねますか。",
+    "en": "What time do you go to bed every night?",
+    "samples": [
+      {
+        "ja": "まいばん ＿＿じに ねます。",
+        "en": "I go to bed at ___ every night."
+      },
+      {
+        "ja": "だいたい ＿＿じごろ ねます。",
+        "en": "I usually go to bed around ___."
+      },
+      {
+        "ja": "しごとの まえの ひは はやく ねます。",
+        "en": "I go to bed early before a workday."
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "section": "Getting to know you",
+    "ja": "いえから しごとばまで どのくらい かかりますか。",
+    "en": "How long does it take to get from your home to your workplace?",
+    "samples": [
+      {
+        "ja": "＿＿ぷんぐらい かかります。",
+        "en": "It takes about ___ minutes."
+      },
+      {
+        "ja": "バスで ＿＿ぷんぐらいです。",
+        "en": "It takes about ___ minutes by bus."
+      },
+      {
+        "ja": "でんしゃと あるきで ＿＿ぷんです。",
+        "en": "It takes ___ minutes by train and on foot."
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "section": "Getting to know you",
+    "ja": "にほんごを どのくらい べんきょうしましたか。",
+    "en": "How long have you studied Japanese?",
+    "samples": [
+      {
+        "ja": "＿＿かげつ べんきょうしました。",
+        "en": "I studied for ___ months."
+      },
+      {
+        "ja": "＿＿ねんぐらい べんきょうして います。",
+        "en": "I have been studying for about ___ years."
+      },
+      {
+        "ja": "＿＿ねん ＿＿がつから べんきょうして います。",
+        "en": "I have been studying since ___ / ___."
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "section": "Getting to know you",
+    "ja": "いっしゅうかんに なんじかん にほんごを べんきょうしますか。",
+    "en": "How many hours a week do you study Japanese?",
+    "samples": [
+      {
+        "ja": "いっしゅうかんに ＿＿じかん べんきょうします。",
+        "en": "I study ___ hours a week."
+      },
+      {
+        "ja": "まいにち ＿＿じかんぐらい べんきょうします。",
+        "en": "I study for about ___ hours every day."
+      },
+      {
+        "ja": "しゅうまつを ふくめて ＿＿じかんです。",
+        "en": "It is ___ hours, including weekends."
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "section": "Getting to know you",
+    "ja": "かんじを いくつぐらい よめますか。",
+    "en": "About how many kanji can you read?",
+    "samples": [
+      {
+        "ja": "＿＿こぐらい よめます。",
+        "en": "I can read about ___ kanji."
+      },
+      {
+        "ja": "かんたんな かんじを ＿＿こぐらい よめます。",
+        "en": "I can read about ___ basic kanji."
+      },
+      {
+        "ja": "まだ すくないですが、まいにち おぼえて います。",
+        "en": "Not many yet, but I learn them every day."
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "section": "Getting to know you",
+    "ja": "にほんごの レベルは なんですか。",
+    "en": "What is your Japanese level?",
+    "samples": [
+      {
+        "ja": "＿＿の レベルです。",
+        "en": "My level is ___."
+      },
+      {
+        "ja": "＿＿に ごうかくしました。",
+        "en": "I passed ___."
+      },
+      {
+        "ja": "いま ＿＿の しけんを じゅんびして います。",
+        "en": "I am preparing for the ___ exam."
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "section": "Getting to know you",
+    "ja": "しんちょうは なんセンチですか。",
+    "en": "How tall are you?",
+    "samples": [
+      {
+        "ja": "しんちょうは ＿＿センチです。",
+        "en": "I am ___ centimetres tall."
+      },
+      {
+        "ja": "＿＿センチぐらいです。",
+        "en": "I am about ___ centimetres tall."
+      },
+      {
+        "ja": "けんこうしんだんでは ＿＿センチでした。",
+        "en": "My height was ___ cm at my health check."
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "section": "Getting to know you",
+    "ja": "たいじゅうは なんキロですか。",
+    "en": "How much do you weigh?",
+    "samples": [
+      {
+        "ja": "たいじゅうは ＿＿キロです。",
+        "en": "I weigh ___ kilograms."
+      },
+      {
+        "ja": "＿＿キロぐらいです。",
+        "en": "I weigh about ___ kilograms."
+      },
+      {
+        "ja": "けんこうしんだんでは ＿＿キロでした。",
+        "en": "My weight was ___ kg at my health check."
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "section": "Getting to know you",
+    "ja": "くつの サイズは いくつですか。",
+    "en": "What is your shoe size?",
+    "samples": [
+      {
+        "ja": "くつの サイズは ＿＿センチです。",
+        "en": "My shoe size is ___ cm."
+      },
+      {
+        "ja": "＿＿センチの くつを はきます。",
+        "en": "I wear ___ cm shoes."
+      },
+      {
+        "ja": "サイズは ＿＿です。",
+        "en": "My shoe size is ___."
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "section": "Getting to know you",
+    "ja": "おさけを のみますか。",
+    "en": "Do you drink alcohol?",
+    "samples": [
+      {
+        "ja": "いいえ、のみません。",
+        "en": "No, I do not."
+      },
+      {
+        "ja": "ときどき すこしだけ のみます。",
+        "en": "Sometimes, I drink only a little."
+      },
+      {
+        "ja": "はい、のみますが、しごとの まえは のみません。",
+        "en": "Yes, but I do not drink before work."
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "section": "Getting to know you",
+    "ja": "たばこを すいますか。",
+    "en": "Do you smoke?",
+    "samples": [
+      {
+        "ja": "いいえ、すいません。",
+        "en": "No, I do not."
+      },
+      {
+        "ja": "まえは すいましたが、いまは すいません。",
+        "en": "I used to smoke, but I do not now."
+      },
+      {
+        "ja": "はい、すいますが、かいしゃの ルールを まもります。",
+        "en": "Yes, but I follow company rules."
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "section": "Getting to know you",
+    "ja": "けんこうですか。",
+    "en": "Are you healthy?",
+    "samples": [
+      {
+        "ja": "はい、けんこうです。",
+        "en": "Yes, I am healthy."
+      },
+      {
+        "ja": "はい、まいにち げんきに せいかつして います。",
+        "en": "Yes, I live an active, healthy life."
+      },
+      {
+        "ja": "はい、しごとに もんだいは ありません。",
+        "en": "Yes, I have no health issues that affect work."
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "section": "Getting to know you",
+    "ja": "じこしょうかいを して ください。",
+    "en": "Please introduce yourself.",
+    "samples": [
+      {
+        "ja": "わたしは ＿＿です。スリランカから きました。",
+        "en": "I am ___. I am from Sri Lanka."
+      },
+      {
+        "ja": "＿＿と もうします。＿＿の けいけんが あります。",
+        "en": "My name is ___. I have experience in ___."
+      },
+      {
+        "ja": "わたしは まじめで、せきにんかんが あります。よろしく おねがいします。",
+        "en": "I am hardworking and responsible. Nice to meet you."
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "section": "Japan and the job",
+    "ja": "どうして にほんへ いきたいですか。",
+    "en": "Why do you want to go to Japan?",
+    "samples": [
+      {
+        "ja": "にほんで はたらきながら、ぎじゅつを まなびたいからです。",
+        "en": "Because I want to learn skills while working in Japan."
+      },
+      {
+        "ja": "にほんの しごとの しかたに きょうみが あるからです。",
+        "en": "Because I am interested in Japanese work practices."
+      },
+      {
+        "ja": "しょうらいに やくだつ けいけんを えたいからです。",
+        "en": "Because I want to gain useful experience for my future."
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "section": "Japan and the job",
+    "ja": "どうして にほんで はたらきたいですか。",
+    "en": "Why do you want to work in Japan?",
+    "samples": [
+      {
+        "ja": "にほんの ぎじゅつと しごとの ルールを まなびたいからです。",
+        "en": "Because I want to learn Japanese technology and workplace rules."
+      },
+      {
+        "ja": "にほんごを つかって せんもんけいけんを つみたいからです。",
+        "en": "Because I want to gain professional experience using Japanese."
+      },
+      {
+        "ja": "まじめな かんきょうで ながく はたらきたいからです。",
+        "en": "Because I want to work long-term in a disciplined environment."
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "section": "Japan and the job",
+    "ja": "どうして ほかの くにではなく、にほんですか。",
+    "en": "Why Japan instead of another country?",
+    "samples": [
+      {
+        "ja": "にほんの ぎじゅつが すすんでいるからです。",
+        "en": "Because Japan has advanced technology."
+      },
+      {
+        "ja": "にほんの しごとの ぶんかを まなびたいからです。",
+        "en": "Because I want to learn Japanese work culture."
+      },
+      {
+        "ja": "にほんごを べんきょうして、にほんで はたらくことが もくひょうだからです。",
+        "en": "Because my goal is to work in Japan after studying Japanese."
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "section": "Japan and the job",
+    "ja": "この しごとを えらんだ りゆうは なんですか。",
+    "en": "Why did you choose this job?",
+    "samples": [
+      {
+        "ja": "まえの けいけんを いかせるからです。",
+        "en": "Because I can use my previous experience."
+      },
+      {
+        "ja": "この しごとに きょうみが あるからです。",
+        "en": "Because I am interested in this job."
+      },
+      {
+        "ja": "あたらしい ぎじゅつを まなべるからです。",
+        "en": "Because I can learn new skills."
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "section": "Japan and the job",
+    "ja": "なぜ わたしたちの かいしゃに はいりたいですか。",
+    "en": "Why do you want to join our company?",
+    "samples": [
+      {
+        "ja": "かいしゃの しごとと わたしの けいけんが あうからです。",
+        "en": "Because the company's work matches my experience."
+      },
+      {
+        "ja": "きょういくと サポートが よいと おもったからです。",
+        "en": "Because I think the training and support are good."
+      },
+      {
+        "ja": "ながく はたらいて、かいしゃに こうけんしたいからです。",
+        "en": "Because I want to work long-term and contribute to the company."
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "section": "Japan and the job",
+    "ja": "この かいしゃについて なにを しって いますか。",
+    "en": "What do you know about this company?",
+    "samples": [
+      {
+        "ja": "＿＿を つくっている かいしゃだと しって います。",
+        "en": "I know it is a company that makes ___."
+      },
+      {
+        "ja": "＿＿の サービスを ていきょうしている かいしゃです。",
+        "en": "It is a company that provides ___ services."
+      },
+      {
+        "ja": "ホームページで しごとと かいしゃの もくひょうを しらべました。",
+        "en": "I researched the work and company goals on its website."
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "section": "Japan and the job",
+    "ja": "この かいしゃを どうやって しりましたか。",
+    "en": "How did you hear about this company?",
+    "samples": [
+      {
+        "ja": "インターネットで しりました。",
+        "en": "I found out online."
+      },
+      {
+        "ja": "しょうかいがいしゃから ききました。",
+        "en": "I heard about it from a recruitment agency."
+      },
+      {
+        "ja": "ともだちから きいて、じぶんでも しらべました。",
+        "en": "I heard from a friend and researched it myself."
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "section": "Japan and the job",
+    "ja": "この しごとで なにを まなびたいですか。",
+    "en": "What do you want to learn in this job?",
+    "samples": [
+      {
+        "ja": "あんぜんな しごとの しかたを まなびたいです。",
+        "en": "I want to learn safe working methods."
+      },
+      {
+        "ja": "にほんの ぎじゅつと ひんしつかんりを まなびたいです。",
+        "en": "I want to learn Japanese technology and quality control."
+      },
+      {
+        "ja": "チームで こうりつよく はたらく ほうほうを まなびたいです。",
+        "en": "I want to learn how to work efficiently as a team."
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "section": "Japan and the job",
+    "ja": "この しごとに きょうみを もった きっかけは なんですか。",
+    "en": "What made you interested in this job?",
+    "samples": [
+      {
+        "ja": "まえの しごとで けいけんしたからです。",
+        "en": "Because I experienced it in my previous job."
+      },
+      {
+        "ja": "がっこうで ＿＿を べんきょうしたからです。",
+        "en": "Because I studied ___ at school."
+      },
+      {
+        "ja": "かぞくが おなじ ぶんやで はたらいていたからです。",
+        "en": "Because a family member worked in the same field."
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "section": "Japan and the job",
+    "ja": "いつから はたらけますか。",
+    "en": "When can you start working?",
+    "samples": [
+      {
+        "ja": "＿＿がつ ＿＿にちから はたらけます。",
+        "en": "I can start on ___ / ___."
+      },
+      {
+        "ja": "ビザの てつづきが おわったら はたらけます。",
+        "en": "I can start after the visa procedures are complete."
+      },
+      {
+        "ja": "かいしゃが きめた ひから はたらけます。",
+        "en": "I can start on the date decided by the company."
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "section": "Previous work experience",
+    "ja": "まえの しごとは なんですか。",
+    "en": "What was your previous job?",
+    "samples": [
+      {
+        "ja": "まえは ＿＿の しごとを して いました。",
+        "en": "I previously worked as a ___."
+      },
+      {
+        "ja": "＿＿という かいしゃで はたらいて いました。",
+        "en": "I worked at a company called ___."
+      },
+      {
+        "ja": "しごとの けいけんは まだ ありません。",
+        "en": "I do not have work experience yet."
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "section": "Previous work experience",
+    "ja": "まえの かいしゃの なまえは なんですか。",
+    "en": "What was the name of your previous company?",
+    "samples": [
+      {
+        "ja": "まえの かいしゃは ＿＿です。",
+        "en": "My previous company was ___."
+      },
+      {
+        "ja": "＿＿という かいしゃです。",
+        "en": "It was a company called ___."
+      },
+      {
+        "ja": "はじめての しごとなので、まえの かいしゃは ありません。",
+        "en": "This is my first job, so I do not have a previous company."
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "section": "Previous work experience",
+    "ja": "まえの かいしゃで どのくらい はたらきましたか。",
+    "en": "How long did you work at your previous company?",
+    "samples": [
+      {
+        "ja": "＿＿ねん ＿＿かげつ はたらきました。",
+        "en": "I worked for ___ years and ___ months."
+      },
+      {
+        "ja": "＿＿ねんから ＿＿ねんまで はたらきました。",
+        "en": "I worked from ___ to ___."
+      },
+      {
+        "ja": "＿＿かげつぐらい はたらきました。",
+        "en": "I worked for about ___ months."
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "section": "Previous work experience",
+    "ja": "まえの しごとで なにを して いましたか。",
+    "en": "What did you do in your previous job?",
+    "samples": [
+      {
+        "ja": "＿＿を たんとうして いました。",
+        "en": "I was responsible for ___."
+      },
+      {
+        "ja": "きかいの そうさと てんけんを して いました。",
+        "en": "I operated and inspected machines."
+      },
+      {
+        "ja": "おきゃくさまの たいおうを して いました。",
+        "en": "I assisted customers."
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "section": "Previous work experience",
+    "ja": "まえの しごとを やめた りゆうは なんですか。",
+    "en": "Why did you leave your previous job?",
+    "samples": [
+      {
+        "ja": "もっと ぎじゅつを まなびたいと おもったからです。",
+        "en": "Because I wanted to learn more skills."
+      },
+      {
+        "ja": "けいやくが おわったからです。",
+        "en": "Because my contract ended."
+      },
+      {
+        "ja": "にほんで あたらしい けいけんを つみたいからです。",
+        "en": "Because I wanted to gain new experience in Japan."
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "section": "Previous work experience",
+    "ja": "しごとを して いない きかんは なにを して いましたか。",
+    "en": "What did you do during the period when you were not working?",
+    "samples": [
+      {
+        "ja": "にほんごを べんきょうして いました。",
+        "en": "I was studying Japanese."
+      },
+      {
+        "ja": "かぞくの しごとを てつだって いました。",
+        "en": "I was helping with the family business."
+      },
+      {
+        "ja": "＿＿の コースを べんきょうして いました。",
+        "en": "I was studying a ___ course."
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "section": "Previous work experience",
+    "ja": "まえの きゅうりょうは いくらでしたか。",
+    "en": "What was your previous salary?",
+    "samples": [
+      {
+        "ja": "つきに ＿＿ルピーでした。",
+        "en": "It was ___ rupees per month."
+      },
+      {
+        "ja": "やく ＿＿ルピーでした。",
+        "en": "It was about ___ rupees."
+      },
+      {
+        "ja": "きほんきゅうは ＿＿ルピーでした。",
+        "en": "My basic salary was ___ rupees."
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "section": "Previous work experience",
+    "ja": "どんな シフトで はたらいて いましたか。",
+    "en": "What kind of shifts did you work?",
+    "samples": [
+      {
+        "ja": "ひるの シフトで はたらいて いました。",
+        "en": "I worked the day shift."
+      },
+      {
+        "ja": "ひると よるの シフトが ありました。",
+        "en": "There were day and night shifts."
+      },
+      {
+        "ja": "こうたいせいで はたらいて いました。",
+        "en": "I worked on a rotating-shift schedule."
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "section": "Previous work experience",
+    "ja": "まえの しごとで いちばん たいへんだったことは なんですか。",
+    "en": "What was the most difficult thing in your previous job?",
+    "samples": [
+      {
+        "ja": "いそがしい ときの じかんかんりです。",
+        "en": "Managing time during busy periods."
+      },
+      {
+        "ja": "あたらしい きかいを おぼえることです。",
+        "en": "Learning to use new machines."
+      },
+      {
+        "ja": "おきゃくさまの もんだいを かいけつすることです。",
+        "en": "Solving customer problems."
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "section": "Previous work experience",
+    "ja": "まえの しごとで せいこうしたことは なんですか。",
+    "en": "What achievement are you proud of in your previous job?",
+    "samples": [
+      {
+        "ja": "さぎょうじかんを みじかく できました。",
+        "en": "I was able to reduce the time needed for tasks."
+      },
+      {
+        "ja": "ミスを へらすことが できました。",
+        "en": "I was able to reduce mistakes."
+      },
+      {
+        "ja": "チームの もくひょうを たっせいしました。",
+        "en": "I achieved the team's goal."
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "section": "Previous work experience",
+    "ja": "しごとで ミスを したことが ありますか。",
+    "en": "Have you ever made a mistake at work?",
+    "samples": [
+      {
+        "ja": "はい、あります。すぐに ほうこくして なおしました。",
+        "en": "Yes. I reported it immediately and corrected it."
+      },
+      {
+        "ja": "はい、そのあと チェックを ふやしました。",
+        "en": "Yes. After that, I increased my checks."
+      },
+      {
+        "ja": "おおきな ミスは ありませんが、いつも かくにんして います。",
+        "en": "I have not made a major mistake, but I always double-check."
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "section": "Previous work experience",
+    "ja": "あんぜんのために なにを して いましたか。",
+    "en": "What did you do to ensure safety?",
+    "samples": [
+      {
+        "ja": "さぎょうまえに きかいを てんけんしました。",
+        "en": "I inspected machines before starting work."
+      },
+      {
+        "ja": "あんぜんぐを かならず つかいました。",
+        "en": "I always used safety equipment."
+      },
+      {
+        "ja": "ルールを まもり、あぶないことを ほうこくしました。",
+        "en": "I followed rules and reported hazards."
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "section": "Previous work experience",
+    "ja": "どんな きかいや どうぐを つかえますか。",
+    "en": "What machines or tools can you use?",
+    "samples": [
+      {
+        "ja": "＿＿を つかえます。",
+        "en": "I can use ___."
+      },
+      {
+        "ja": "＿＿の きかいを そうさした けいけんが あります。",
+        "en": "I have experience operating ___ machines."
+      },
+      {
+        "ja": "まだ けいけんは ありませんが、はやく おぼえます。",
+        "en": "I do not have experience yet, but I learn quickly."
+      }
+    ]
+  },
+  {
+    "id": 144,
+    "section": "Previous work experience",
+    "ja": "おなじ しごとの けいけんが ありますか。",
+    "en": "Do you have experience in the same kind of work?",
+    "samples": [
+      {
+        "ja": "はい、＿＿ねんの けいけんが あります。",
+        "en": "Yes, I have ___ years of experience."
+      },
+      {
+        "ja": "すこし あります。＿＿を して いました。",
+        "en": "I have some experience. I used to do ___."
+      },
+      {
+        "ja": "いいえ、ありませんが、まじめに まなびます。",
+        "en": "No, but I will learn seriously."
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "section": "Previous work experience",
+    "ja": "しごとに かんけいする しかくが ありますか。",
+    "en": "Do you have any qualifications related to this job?",
+    "samples": [
+      {
+        "ja": "はい、＿＿の しかくが あります。",
+        "en": "Yes, I have a ___ qualification."
+      },
+      {
+        "ja": "＿＿の コースを しゅうりょうしました。",
+        "en": "I completed a ___ course."
+      },
+      {
+        "ja": "まだ ありませんが、ひつようなら とります。",
+        "en": "Not yet, but I will obtain one if needed."
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "section": "Previous work experience",
+    "ja": "コンピューターを つかえますか。",
+    "en": "Can you use a computer?",
+    "samples": [
+      {
+        "ja": "はい、ワードと エクセルを つかえます。",
+        "en": "Yes, I can use Word and Excel."
+      },
+      {
+        "ja": "はい、メールと データにゅうりょくが できます。",
+        "en": "Yes, I can use email and enter data."
+      },
+      {
+        "ja": "きほんてきな そうさが できます。",
+        "en": "I can do basic computer operations."
+      }
+    ]
+  },
+  {
+    "id": 147,
+    "section": "Previous work experience",
+    "ja": "うんてんめんきょを もって いますか。",
+    "en": "Do you have a driving licence?",
+    "samples": [
+      {
+        "ja": "はい、もって います。",
+        "en": "Yes, I do."
+      },
+      {
+        "ja": "はい、＿＿の めんきょが あります。",
+        "en": "Yes, I have a ___ licence."
+      },
+      {
+        "ja": "いいえ、もって いません。",
+        "en": "No, I do not."
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "section": "Previous work experience",
+    "ja": "なんの ことばを はなせますか。",
+    "en": "What languages can you speak?",
+    "samples": [
+      {
+        "ja": "シンハラごと えいごを はなせます。",
+        "en": "I can speak Sinhala and English."
+      },
+      {
+        "ja": "シンハラごと かんたんな にほんごを はなせます。",
+        "en": "I can speak Sinhala and basic Japanese."
+      },
+      {
+        "ja": "＿＿ごも はなせます。",
+        "en": "I can also speak ___."
+      }
+    ]
+  },
+  {
+    "id": 149,
+    "section": "Personality and teamwork",
+    "ja": "あなたの つよみは なんですか。",
+    "en": "What are your strengths?",
+    "samples": [
+      {
+        "ja": "まじめで、せきにんかんが あることです。",
+        "en": "I am hardworking and responsible."
+      },
+      {
+        "ja": "あたらしいことを はやく おぼえられることです。",
+        "en": "I can learn new things quickly."
+      },
+      {
+        "ja": "さいごまで あきらめないことです。",
+        "en": "I do not give up until the end."
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "section": "Personality and teamwork",
+    "ja": "あなたの よわみは なんですか。",
+    "en": "What are your weaknesses?",
+    "samples": [
+      {
+        "ja": "しんぱいしすぎる ところです。",
+        "en": "I sometimes worry too much."
+      },
+      {
+        "ja": "はじめは きんちょうしやすいです。",
+        "en": "I tend to feel nervous at first."
+      },
+      {
+        "ja": "ひとりで かんがえすぎる ところです。",
+        "en": "I sometimes overthink things on my own."
+      }
+    ]
+  },
+  {
+    "id": 151,
+    "section": "Personality and teamwork",
+    "ja": "よわみを どうやって なおして いますか。",
+    "en": "How are you improving your weakness?",
+    "samples": [
+      {
+        "ja": "じゅんびと かくにんを するように して います。",
+        "en": "I make sure to prepare and double-check."
+      },
+      {
+        "ja": "わからない ときは はやく そうだんします。",
+        "en": "I ask for advice quickly when I am unsure."
+      },
+      {
+        "ja": "まいにち すこしずつ れんしゅうして います。",
+        "en": "I practise a little every day."
+      }
+    ]
+  },
+  {
+    "id": 152,
+    "section": "Personality and teamwork",
+    "ja": "チームで はたらくことが できますか。",
+    "en": "Can you work in a team?",
+    "samples": [
+      {
+        "ja": "はい、できます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、まえの しごとでも チームで はたらきました。",
+        "en": "Yes, I also worked in a team in my previous job."
+      },
+      {
+        "ja": "はい、ほうこくと そうだんを たいせつに します。",
+        "en": "Yes, I value reporting and consultation."
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "section": "Personality and teamwork",
+    "ja": "チームでは どんな やくわりが おおいですか。",
+    "en": "What role do you usually take in a team?",
+    "samples": [
+      {
+        "ja": "みんなを サポートする やくわりです。",
+        "en": "I usually support everyone."
+      },
+      {
+        "ja": "しじを きいて、しっかり じっこうします。",
+        "en": "I listen to instructions and carry them out carefully."
+      },
+      {
+        "ja": "ひつような ときは リーダーを てつだいます。",
+        "en": "I help the leader when necessary."
+      }
+    ]
+  },
+  {
+    "id": 154,
+    "section": "Personality and teamwork",
+    "ja": "いけんが ちがう とき、どうしますか。",
+    "en": "What do you do when opinions differ?",
+    "samples": [
+      {
+        "ja": "まず あいての はなしを ききます。",
+        "en": "First, I listen to the other person's view."
+      },
+      {
+        "ja": "おちついて はなしあいます。",
+        "en": "I discuss the issue calmly."
+      },
+      {
+        "ja": "リーダーに そうだんして、よい ほうほうを えらびます。",
+        "en": "I consult the leader and choose a good solution."
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "section": "Personality and teamwork",
+    "ja": "いそがしい なかまを どうやって てつだいますか。",
+    "en": "How do you help a busy colleague?",
+    "samples": [
+      {
+        "ja": "じぶんの しごとを おえてから てつだいます。",
+        "en": "I finish my own work and then help."
+      },
+      {
+        "ja": "なにを てつだえば よいか ききます。",
+        "en": "I ask what help is needed."
+      },
+      {
+        "ja": "リーダーに かくにんしてから てつだいます。",
+        "en": "I check with the leader before helping."
+      }
+    ]
+  },
+  {
+    "id": 156,
+    "section": "Personality and teamwork",
+    "ja": "ちゅういされた とき、どうしますか。",
+    "en": "What do you do when someone corrects you?",
+    "samples": [
+      {
+        "ja": "すなおに きいて、すぐに なおします。",
+        "en": "I listen sincerely and correct it immediately."
+      },
+      {
+        "ja": "りゆうを かくにんして、つぎから きをつけます。",
+        "en": "I check the reason and take care next time."
+      },
+      {
+        "ja": "メモを とって、おなじ ミスを しないように します。",
+        "en": "I take notes to avoid making the same mistake."
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "section": "Personality and teamwork",
+    "ja": "リーダーの けいけんが ありますか。",
+    "en": "Do you have leadership experience?",
+    "samples": [
+      {
+        "ja": "はい、＿＿にんの チームを まとめました。",
+        "en": "Yes, I led a team of ___ people."
+      },
+      {
+        "ja": "すこし あります。シフトの かくにんを しました。",
+        "en": "A little. I checked the work shifts."
+      },
+      {
+        "ja": "いいえ、ありませんが、リーダーを サポートできます。",
+        "en": "No, but I can support the leader."
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "section": "Personality and teamwork",
+    "ja": "あたらしい しごとを はやく おぼえられますか。",
+    "en": "Can you learn a new job quickly?",
+    "samples": [
+      {
+        "ja": "はい、メモを とって れんしゅうします。",
+        "en": "Yes, I take notes and practise."
+      },
+      {
+        "ja": "はい、みて、きいて、じぶんで やって おぼえます。",
+        "en": "Yes, I learn by watching, listening and doing."
+      },
+      {
+        "ja": "はい、わからないことは すぐに しつもんします。",
+        "en": "Yes, I ask questions immediately when I do not understand."
+      }
+    ]
+  },
+  {
+    "id": 159,
+    "section": "Workplace skills",
+    "ja": "じかんを まもれますか。",
+    "en": "Can you be punctual?",
+    "samples": [
+      {
+        "ja": "はい、かならず まもります。",
+        "en": "Yes, I always arrive on time."
+      },
+      {
+        "ja": "はい、いつも はやめに とうちゃくします。",
+        "en": "Yes, I always arrive a little early."
+      },
+      {
+        "ja": "はい、おくれそうな ときは すぐに れんらくします。",
+        "en": "Yes, I contact the company immediately if I may be late."
+      }
+    ]
+  },
+  {
+    "id": 160,
+    "section": "Workplace skills",
+    "ja": "ざんぎょうが できますか。",
+    "en": "Can you work overtime?",
+    "samples": [
+      {
+        "ja": "はい、ひつような ときは できます。",
+        "en": "Yes, when necessary."
+      },
+      {
+        "ja": "はい、かいしゃの ルールに したがいます。",
+        "en": "Yes, I follow company rules."
+      },
+      {
+        "ja": "はい、まえも ざんぎょうを した けいけんが あります。",
+        "en": "Yes, I have worked overtime before."
+      }
+    ]
+  },
+  {
+    "id": 161,
+    "section": "Workplace skills",
+    "ja": "よるの シフトで はたらけますか。",
+    "en": "Can you work night shifts?",
+    "samples": [
+      {
+        "ja": "はい、できます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、こうたいせいでも だいじょうぶです。",
+        "en": "Yes, rotating shifts are also fine."
+      },
+      {
+        "ja": "はい、たいちょうを かんりして はたらきます。",
+        "en": "Yes, I will manage my health while working."
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "section": "Workplace skills",
+    "ja": "どようびや にちようびに はたらけますか。",
+    "en": "Can you work on Saturdays and Sundays?",
+    "samples": [
+      {
+        "ja": "はい、できます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、シフトに したがいます。",
+        "en": "Yes, I will follow the shift schedule."
+      },
+      {
+        "ja": "はい、ひつようなら はたらけます。",
+        "en": "Yes, I can work when needed."
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "section": "Workplace skills",
+    "ja": "ながい じかん たって はたらけますか。",
+    "en": "Can you work while standing for long hours?",
+    "samples": [
+      {
+        "ja": "はい、できます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、まえの しごとでも たって はたらきました。",
+        "en": "Yes, I also worked standing in my previous job."
+      },
+      {
+        "ja": "はい、けんこうに もんだいは ありません。",
+        "en": "Yes, I have no health problems that prevent it."
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "section": "Workplace skills",
+    "ja": "おもい ものを もてますか。",
+    "en": "Can you lift heavy objects?",
+    "samples": [
+      {
+        "ja": "はい、＿＿キロぐらい もてます。",
+        "en": "Yes, I can lift about ___ kg."
+      },
+      {
+        "ja": "はい、ただしい ほうほうで もちます。",
+        "en": "Yes, I use the correct lifting method."
+      },
+      {
+        "ja": "むりな ときは ひとりで もたず、てつだいを たのみます。",
+        "en": "If it is too heavy, I ask for help instead of lifting alone."
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "section": "Workplace skills",
+    "ja": "おなじ さぎょうを くりかえすことが できますか。",
+    "en": "Can you repeat the same task many times?",
+    "samples": [
+      {
+        "ja": "はい、しゅうちゅうして できます。",
+        "en": "Yes, I can stay focused."
+      },
+      {
+        "ja": "はい、ひんしつを かくにんしながら します。",
+        "en": "Yes, I check quality while working."
+      },
+      {
+        "ja": "はい、ミスが ないように ていねいに します。",
+        "en": "Yes, I work carefully to avoid mistakes."
+      }
+    ]
+  },
+  {
+    "id": 166,
+    "section": "Workplace skills",
+    "ja": "プレッシャーが ある とき、どうしますか。",
+    "en": "What do you do under pressure?",
+    "samples": [
+      {
+        "ja": "おちついて、じゅんばんに しごとを します。",
+        "en": "I stay calm and work step by step."
+      },
+      {
+        "ja": "たいせつな しごとから はじめます。",
+        "en": "I start with the most important tasks."
+      },
+      {
+        "ja": "ひつような ときは リーダーに そうだんします。",
+        "en": "I consult the leader when necessary."
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "section": "Workplace skills",
+    "ja": "いそがしい とき、どうやって しごとを しますか。",
+    "en": "How do you work when it is busy?",
+    "samples": [
+      {
+        "ja": "ゆうせんじゅんいを きめます。",
+        "en": "I set priorities."
+      },
+      {
+        "ja": "はやくても、あんぜんと ひんしつを まもります。",
+        "en": "Even when working quickly, I maintain safety and quality."
+      },
+      {
+        "ja": "チームと れんらくしながら すすめます。",
+        "en": "I keep in touch with the team as I work."
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "section": "Workplace skills",
+    "ja": "かいしゃの ルールを まもれますか。",
+    "en": "Can you follow company rules?",
+    "samples": [
+      {
+        "ja": "はい、かならず まもります。",
+        "en": "Yes, I always follow them."
+      },
+      {
+        "ja": "はい、わからない ルールは かくにんします。",
+        "en": "Yes, I check any rules I do not understand."
+      },
+      {
+        "ja": "はい、あんぜんと じかんの ルールを たいせつに します。",
+        "en": "Yes, I value safety and timekeeping rules."
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "section": "Workplace skills",
+    "ja": "ほうこく、れんらく、そうだんが できますか。",
+    "en": "Can you report, communicate and consult?",
+    "samples": [
+      {
+        "ja": "はい、できます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、もんだいが あれば すぐに ほうこくします。",
+        "en": "Yes, I report problems immediately."
+      },
+      {
+        "ja": "はい、じぶんで きめずに ひつような ときは そうだんします。",
+        "en": "Yes, I consult others when needed instead of deciding alone."
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "section": "Workplace skills",
+    "ja": "おきゃくさまから くじょうが あったら どうしますか。",
+    "en": "What would you do if a customer complained?",
+    "samples": [
+      {
+        "ja": "まず おきゃくさまの はなしを ききます。",
+        "en": "First, I listen to the customer."
+      },
+      {
+        "ja": "ていねいに あやまり、じょうしに ほうこくします。",
+        "en": "I apologize politely and report it to my supervisor."
+      },
+      {
+        "ja": "じぶんで むりに かいけつせず、たんとうしゃに つなぎます。",
+        "en": "I do not force a solution; I refer it to the person in charge."
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "section": "Workplace skills",
+    "ja": "しょくばで どうやって コミュニケーションを とりますか。",
+    "en": "How do you communicate at work?",
+    "samples": [
+      {
+        "ja": "あいさつと へんじを しっかり します。",
+        "en": "I greet people and respond clearly."
+      },
+      {
+        "ja": "わからないことは すぐに ききます。",
+        "en": "I ask immediately when I do not understand."
+      },
+      {
+        "ja": "みじかく わかりやすく ほうこくします。",
+        "en": "I give short and clear reports."
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "section": "Workplace skills",
+    "ja": "にほんごの しじを りかいできますか。",
+    "en": "Can you understand instructions in Japanese?",
+    "samples": [
+      {
+        "ja": "かんたんな しじは りかいできます。",
+        "en": "I can understand simple instructions."
+      },
+      {
+        "ja": "はい、わからない ときは もういちど ききます。",
+        "en": "Yes, I ask again if I do not understand."
+      },
+      {
+        "ja": "メモを とって かくにんします。",
+        "en": "I take notes and confirm."
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "section": "Workplace skills",
+    "ja": "しじが わからない とき、どうしますか。",
+    "en": "What do you do when you do not understand an instruction?",
+    "samples": [
+      {
+        "ja": "もういちど おねがいしますと いいます。",
+        "en": "I say, 'Could you please repeat that?'"
+      },
+      {
+        "ja": "ゆっくり せつめいして もらいます。",
+        "en": "I ask them to explain slowly."
+      },
+      {
+        "ja": "じぶんの ことばで くりかえして かくにんします。",
+        "en": "I repeat it in my own words to confirm."
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "section": "Workplace skills",
+    "ja": "しごとで じこが おきたら どうしますか。",
+    "en": "What would you do if an accident happened at work?",
+    "samples": [
+      {
+        "ja": "すぐに さぎょうを とめて ほうこくします。",
+        "en": "I stop the work immediately and report it."
+      },
+      {
+        "ja": "けがを した ひとの あんぜんを かくにんします。",
+        "en": "I check the safety of the injured person."
+      },
+      {
+        "ja": "かいしゃの きんきゅうてじゅんに したがいます。",
+        "en": "I follow the company's emergency procedures."
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "section": "Workplace skills",
+    "ja": "びょうきで やすむ とき、どうしますか。",
+    "en": "What do you do if you need time off because you are sick?",
+    "samples": [
+      {
+        "ja": "はやめに かいしゃへ れんらくします。",
+        "en": "I contact the company as early as possible."
+      },
+      {
+        "ja": "じょうしに じょうきょうを せつめいします。",
+        "en": "I explain the situation to my supervisor."
+      },
+      {
+        "ja": "ひつようなら びょういんへ いき、しょるいを だします。",
+        "en": "If necessary, I visit a hospital and submit the documents."
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "section": "Workplace skills",
+    "ja": "えいせいの ルールを まもれますか。",
+    "en": "Can you follow hygiene rules?",
+    "samples": [
+      {
+        "ja": "はい、てあらいと せいけつを たいせつに します。",
+        "en": "Yes, I value handwashing and cleanliness."
+      },
+      {
+        "ja": "はい、きめられた ふくそうを します。",
+        "en": "Yes, I wear the required clothing."
+      },
+      {
+        "ja": "はい、しょくばを いつも きれいに します。",
+        "en": "Yes, I always keep the workplace clean."
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "section": "Workplace skills",
+    "ja": "しごとの まえに おさけを のみませんか。",
+    "en": "Do you avoid drinking alcohol before work?",
+    "samples": [
+      {
+        "ja": "はい、ぜったいに のみません。",
+        "en": "Yes, I never drink before work."
+      },
+      {
+        "ja": "はい、しごとの まえと しごとの ひは のみません。",
+        "en": "Yes, I do not drink before or on workdays."
+      },
+      {
+        "ja": "はい、あんぜんのために のみません。",
+        "en": "Yes, I avoid it for safety."
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "section": "Company and future",
+    "ja": "あなたを やとう メリットは なんですか。",
+    "en": "What is the benefit of hiring you?",
+    "samples": [
+      {
+        "ja": "まじめに ながく はたらけます。",
+        "en": "I can work sincerely for the long term."
+      },
+      {
+        "ja": "けいけんを いかして、はやく しごとを おぼえます。",
+        "en": "I can use my experience and learn the job quickly."
+      },
+      {
+        "ja": "チームに きょうりょくして、せきにんを もって はたらきます。",
+        "en": "I cooperate with the team and work responsibly."
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "section": "Company and future",
+    "ja": "かいしゃに どう こうけんできますか。",
+    "en": "How can you contribute to the company?",
+    "samples": [
+      {
+        "ja": "ミスを へらし、ていねいに しごとを します。",
+        "en": "I work carefully and reduce mistakes."
+      },
+      {
+        "ja": "あんぜんと ひんしつを まもります。",
+        "en": "I maintain safety and quality."
+      },
+      {
+        "ja": "チームと きょうりょくして もくひょうを たっせいします。",
+        "en": "I work with the team to achieve goals."
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "section": "Company and future",
+    "ja": "ごねんご、どうなりたいですか。",
+    "en": "What do you want to be doing in five years?",
+    "samples": [
+      {
+        "ja": "しごとを しっかり おぼえて、しんらいされる ひとに なりたいです。",
+        "en": "I want to master my job and become someone people trust."
+      },
+      {
+        "ja": "にほんごと ぎじゅつを もっと じょうずに したいです。",
+        "en": "I want to improve my Japanese and technical skills."
+      },
+      {
+        "ja": "チームを サポートできる ひとに なりたいです。",
+        "en": "I want to become someone who can support the team."
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "section": "Company and future",
+    "ja": "しょうらいの もくひょうは なんですか。",
+    "en": "What is your future goal?",
+    "samples": [
+      {
+        "ja": "せんもんぎじゅつを みにつけることです。",
+        "en": "My goal is to acquire professional skills."
+      },
+      {
+        "ja": "にほんごを じょうずにして、しごとの はばを ひろげることです。",
+        "en": "My goal is to improve my Japanese and expand my work opportunities."
+      },
+      {
+        "ja": "まなんだことを しょうらい スリランカで いかすことです。",
+        "en": "My goal is to use what I learn in Sri Lanka in the future."
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "section": "Company and future",
+    "ja": "けんしゅうを うけることが できますか。",
+    "en": "Can you participate in training?",
+    "samples": [
+      {
+        "ja": "はい、すすんで うけます。",
+        "en": "Yes, I will participate willingly."
+      },
+      {
+        "ja": "はい、あたらしいことを まなびたいです。",
+        "en": "Yes, I want to learn new things."
+      },
+      {
+        "ja": "はい、メモを とって しっかり おぼえます。",
+        "en": "Yes, I will take notes and learn carefully."
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "section": "Company and future",
+    "ja": "きぼうする きゅうりょうは いくらですか。",
+    "en": "What salary do you expect?",
+    "samples": [
+      {
+        "ja": "かいしゃの きていに したがいます。",
+        "en": "I will follow the company's salary policy."
+      },
+      {
+        "ja": "しごとの ないようと けいけんに あう きゅうりょうを きぼうします。",
+        "en": "I hope for a salary that matches the job and my experience."
+      },
+      {
+        "ja": "めんせつで そうだんしたいです。",
+        "en": "I would like to discuss it during the interview."
+      }
+    ]
+  },
+  {
+    "id": 184,
+    "section": "Company and future",
+    "ja": "てんきんが ひつようなら だいじょうぶですか。",
+    "en": "Would you be able to transfer if required?",
+    "samples": [
+      {
+        "ja": "はい、だいじょうぶです。",
+        "en": "Yes, that is fine."
+      },
+      {
+        "ja": "はい、かいしゃの ひつように したがいます。",
+        "en": "Yes, I will follow the company's needs."
+      },
+      {
+        "ja": "かぞくと そうだんして、できるだけ たいおうします。",
+        "en": "I will discuss it with my family and accommodate it as much as possible."
+      }
+    ]
+  },
+  {
+    "id": 185,
+    "section": "Company and future",
+    "ja": "かいしゃの りょうに すめますか。",
+    "en": "Can you live in the company's dormitory?",
+    "samples": [
+      {
+        "ja": "はい、すめます。",
+        "en": "Yes, I can."
+      },
+      {
+        "ja": "はい、りょうの ルールを まもります。",
+        "en": "Yes, I will follow the dormitory rules."
+      },
+      {
+        "ja": "はい、ほかの ひとと きょうりょくして せいかつします。",
+        "en": "Yes, I will live cooperatively with others."
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "section": "Company and future",
+    "ja": "かぞくは にほんで はたらくことに さんせいして いますか。",
+    "en": "Does your family agree with you working in Japan?",
+    "samples": [
+      {
+        "ja": "はい、さんせいして います。",
+        "en": "Yes, they agree."
+      },
+      {
+        "ja": "はい、かぞくは わたしを おうえんして います。",
+        "en": "Yes, my family supports me."
+      },
+      {
+        "ja": "はい、あんぜんに がんばってくださいと いわれました。",
+        "en": "Yes, they told me to do my best and stay safe."
+      }
+    ]
+  },
+  {
+    "id": 187,
+    "section": "Company and future",
+    "ja": "スリランカへ おかねを おくりますか。",
+    "en": "Will you send money to Sri Lanka?",
+    "samples": [
+      {
+        "ja": "はい、せいかつに むりの ない はんいで おくります。",
+        "en": "Yes, I will send what I can afford without affecting my living costs."
+      },
+      {
+        "ja": "はい、まいつき ＿＿えんぐらい おくる よていです。",
+        "en": "Yes, I plan to send about ___ yen each month."
+      },
+      {
+        "ja": "まず にほんでの せいかつを あんていさせます。",
+        "en": "First, I will make my life in Japan stable."
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "section": "Company and future",
+    "ja": "しょうらい スリランカへ かえりますか。",
+    "en": "Do you plan to return to Sri Lanka in the future?",
+    "samples": [
+      {
+        "ja": "はい、けいやくと しょうらいの けいかくに したがって かえります。",
+        "en": "Yes, I will return according to my contract and future plans."
+      },
+      {
+        "ja": "はい、まなんだ ぎじゅつを スリランカで いかしたいです。",
+        "en": "Yes, I want to use the skills I learn in Sri Lanka."
+      },
+      {
+        "ja": "しょうらいは かぞくと そうだんして きめます。",
+        "en": "I will decide after discussing it with my family in the future."
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "section": "Contract and visa",
+    "ja": "けいやくの ないようを りかいして いますか。",
+    "en": "Do you understand the contents of your employment contract?",
+    "samples": [
+      {
+        "ja": "はい、りかいして います。",
+        "en": "Yes, I understand."
+      },
+      {
+        "ja": "はい、きゅうりょう、じかん、やすみを かくにんしました。",
+        "en": "Yes, I checked the salary, working hours and holidays."
+      },
+      {
+        "ja": "わからない ところは せつめいして もらいました。",
+        "en": "I asked them to explain the parts I did not understand."
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "section": "Contract and visa",
+    "ja": "あなたの ビザの しゅるいを しって いますか。",
+    "en": "Do you know your visa type?",
+    "samples": [
+      {
+        "ja": "はい、＿＿の ビザです。",
+        "en": "Yes, it is a ___ visa."
+      },
+      {
+        "ja": "はい、しごとに あう ざいりゅうしかくです。",
+        "en": "Yes, it is a status of residence suitable for my job."
+      },
+      {
+        "ja": "はい、しょるいで かくにんしました。",
+        "en": "Yes, I confirmed it in the documents."
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "section": "Contract and visa",
+    "ja": "きょかされて いない しごとを しますか。",
+    "en": "Will you do work that you are not permitted to do?",
+    "samples": [
+      {
+        "ja": "いいえ、しません。",
+        "en": "No, I will not."
+      },
+      {
+        "ja": "いいえ、ビザと けいやくの ルールを まもります。",
+        "en": "No, I will follow visa and contract rules."
+      },
+      {
+        "ja": "いいえ、わからない ときは かいしゃに かくにんします。",
+        "en": "No, I will check with the company if I am unsure."
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "section": "Contract and visa",
+    "ja": "かってに しごとを かえますか。",
+    "en": "Will you change jobs without permission or proper procedures?",
+    "samples": [
+      {
+        "ja": "いいえ、かってに かえません。",
+        "en": "No, I will not change jobs on my own."
+      },
+      {
+        "ja": "いいえ、けいやくと ルールに したがいます。",
+        "en": "No, I will follow the contract and rules."
+      },
+      {
+        "ja": "もんだいが あれば、まず かいしゃに そうだんします。",
+        "en": "If there is a problem, I will consult the company first."
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "section": "Contract and visa",
+    "ja": "にほんで なんねん はたらきたいですか。",
+    "en": "How many years would you like to work in Japan?",
+    "samples": [
+      {
+        "ja": "けいやくの きかん、しっかり はたらきたいです。",
+        "en": "I want to work sincerely for the full contract period."
+      },
+      {
+        "ja": "まず ＿＿ねん はたらく よていです。",
+        "en": "I plan to work for ___ years initially."
+      },
+      {
+        "ja": "ルールを まもり、できるだけ ながく はたらきたいです。",
+        "en": "I will follow the rules and hope to work as long as possible."
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "section": "Contract and visa",
+    "ja": "にほんの ぶんかに なれることが できますか。",
+    "en": "Can you adapt to Japanese culture?",
+    "samples": [
+      {
+        "ja": "はい、ルールと マナーを まなびます。",
+        "en": "Yes, I will learn the rules and manners."
+      },
+      {
+        "ja": "はい、ちがいを そんちょうします。",
+        "en": "Yes, I respect cultural differences."
+      },
+      {
+        "ja": "はい、わからないことは しつもんします。",
+        "en": "Yes, I ask questions when I do not understand."
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "section": "Contract and visa",
+    "ja": "きんきゅうれんらくさきは だれですか。",
+    "en": "Who is your emergency contact?",
+    "samples": [
+      {
+        "ja": "ちちの ＿＿です。",
+        "en": "It is my father's ___."
+      },
+      {
+        "ja": "ははの ＿＿です。",
+        "en": "It is my mother's ___."
+      },
+      {
+        "ja": "スリランカの かぞくと にほんの かいしゃです。",
+        "en": "It is my family in Sri Lanka and the company in Japan."
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "section": "Contract and visa",
+    "ja": "にほんで どこに すみますか。",
+    "en": "Where will you live in Japan?",
+    "samples": [
+      {
+        "ja": "かいしゃの りょうに すみます。",
+        "en": "I will live in the company dormitory."
+      },
+      {
+        "ja": "＿＿に ある アパートに すみます。",
+        "en": "I will live in an apartment in ___."
+      },
+      {
+        "ja": "かいしゃが しょうかいした へやに すみます。",
+        "en": "I will live in a room introduced by the company."
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "section": "Contract and visa",
+    "ja": "にほんでの せいかつひを どうしますか。",
+    "en": "How will you manage your living expenses in Japan?",
+    "samples": [
+      {
+        "ja": "きゅうりょうで けいかくてきに せいかつします。",
+        "en": "I will manage my life carefully with my salary."
+      },
+      {
+        "ja": "まいつき よさんを きめます。",
+        "en": "I will set a monthly budget."
+      },
+      {
+        "ja": "むだづかいを せず、ちょきんも します。",
+        "en": "I will avoid unnecessary spending and save money."
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "section": "Contract and visa",
+    "ja": "めんせつで しつもんしたいことは ありますか。",
+    "en": "Do you have any questions for us?",
+    "samples": [
+      {
+        "ja": "けんしゅうの ないようを おしえて ください。",
+        "en": "Please tell me about the training content."
+      },
+      {
+        "ja": "いちにちの しごとの ながれを おしえて ください。",
+        "en": "Please explain the daily work routine."
+      },
+      {
+        "ja": "りょうと つうきんについて おしえて ください。",
+        "en": "Please tell me about the dormitory and commuting."
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "section": "Contract and visa",
+    "ja": "さいごに つたえたいことは ありますか。",
+    "en": "Is there anything you would like to add?",
+    "samples": [
+      {
+        "ja": "この きかいを いただけたら、まじめに がんばります。",
+        "en": "If I receive this opportunity, I will work hard and sincerely."
+      },
+      {
+        "ja": "はやく しごとを おぼえて、かいしゃに こうけんします。",
+        "en": "I will learn the job quickly and contribute to the company."
+      },
+      {
+        "ja": "ながく はたらけるように、にほんごも べんきょうします。",
+        "en": "I will continue studying Japanese so I can work for the long term."
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "section": "Contract and visa",
+    "ja": "もし さいようされなかったら、どうしますか。",
+    "en": "What will you do if you are not selected?",
+    "samples": [
+      {
+        "ja": "りゆうを かんがえて、つぎの めんせつに いかします。",
+        "en": "I will think about the reason and use it to improve for my next interview."
+      },
+      {
+        "ja": "にほんごと ぎじゅつの べんきょうを つづけます。",
+        "en": "I will continue studying Japanese and technical skills."
+      },
+      {
+        "ja": "よわい ところを なおして、もういちど ちょうせんします。",
+        "en": "I will improve my weaknesses and try again."
+      }
+    ]
+  }
+]
