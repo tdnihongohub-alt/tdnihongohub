@@ -49,13 +49,13 @@ describe('removed registrations and historical financial corrections',()=>{
   expect(()=>paymentCorrectionChanges(data,{...payment,month:'2027-01'},payment)).toThrow('monthly fee first');
  });
  it('provides visible fee correction and deletion controls and keeps receipt controls for removed students',()=>{
-  const data=fixture(),fees=render(<Payments/>,data);
+  const data=fixture(),fees=render(<Payments/>,data,'/teacher/payments?archived=1');
   expect(fees).toContain('Edit monthly fee');expect(fees).toContain('Delete monthly fee');expect(fees).toContain('Payments →');
-  const history=render(<Payments/>,data,'/teacher/payments?view=history&student=s&batch=b&month=2026-11');expect(history).toContain('Edit payment');expect(history).toContain('>Delete</button>');expect(history).toContain('Removed Student');
+  const history=render(<Payments/>,data,'/teacher/payments?view=history&student=s&batch=b&month=2026-11&archived=1');expect(history).toContain('Edit payment');expect(history).toContain('>Delete</button>');expect(history).toContain('Removed Student');
   const editor=render(<MonthlyFeeEditor row={fee} onClose={()=>{}}/>,data);expect(editor).toContain('value="5000"');expect(editor).toContain('Save fee changes');expect(editor).not.toContain('<select');
  });
  it('does not mix payment history for students who share the same name',()=>{
   const data=fixture();data.students.push({id:'other',fullName:'Removed Student',active:true});data.payments.push({...payment,id:'other-payment',studentId:'other',reference:'Other student reference'});
-  const html=render(<Payments/>,data,'/teacher/payments?view=history&student=s');expect(html).toContain('Original reference');expect(html).not.toContain('Other student reference');
+  const html=render(<Payments/>,data,'/teacher/payments?view=history&student=s&archived=1');expect(html).toContain('Original reference');expect(html).not.toContain('Other student reference');
  });
 });

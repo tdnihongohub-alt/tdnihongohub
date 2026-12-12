@@ -15,13 +15,13 @@ export function reminderMessage({language,kind,name,group,month,lesson,extra}:Re
   const body=kind==='class'
    ?`${className} පිළිබඳ මතක් කිරීමකි. පන්ති කාලසටහන සහ Zoom සබැඳිය සඳහා ඔබගේ TD Nihongo HUB ශිෂ්‍ය පිටුව බලන්න.`
    :kind==='fees'
-    ?`${className} සඳහා ${sinhalaMonth(month)} මාසයේ ගාස්තු තත්ත්වය පරීක්ෂා කරන්න. ඔබ දැනටමත් ගෙවා ඇත්නම්, ඔබගේ රිසිට්පත සුපුරුදු WhatsApp සංවාදය හරහා එවා ගෙවීම් යොමු අංකය ශිෂ්‍ය පිටුවෙහි ඇතුළත් කරන්න.`
+    ?`${className} සඳහා ${sinhalaMonth(month)} මාසයේ ගාස්තු තත්ත්වය පරීක්ෂා කරන්න. ඔබ දැනටමත් ගෙවා ඇත්නම්, ඔබගේ රිසිට්පත සුපුරුදු WhatsApp සංවාදය හරහා එවා ගෙවීම් යොමු අංකය ශිෂ්‍ය පිටුවෙහි ඇතුළත් කරන්න. මාසයේ පළමු සති දෙකෙන් පසුව ගෙවීමට තවත් කාලයක් අවශ්‍ය නම් කරුණාකර ගුරුතුමිය/ගුරුතුමා අමතන්න.`
     :`${className} සඳහා ඔබගේ ශිෂ්‍ය පිටුවෙහි පැවරුම් සහ ගුරු ප්‍රතිචාර බලන්න. ඔබගේ මීළඟ අභ්‍යාසය එහි ඇත.`;
   return [greeting,body,lesson?`පාඩම: ${lesson}`:'',extra?.trim()||'','ස්තුතියි,\nTD Nihongo HUB'].filter(Boolean).join('\n\n');
  }
  const greeting=`Hi ${audience||'everyone'},`;
  const body=kind==='class'?`A reminder about ${className}. Please check your TD Nihongo HUB student space for the class schedule and Zoom link.`
-  :kind==='fees'?`A friendly reminder to check your ${readable(month)} fee status for ${className}. If you have already paid, please send your receipt through our usual WhatsApp conversation and submit the payment reference in your student portal.`
+  :kind==='fees'?`A friendly reminder to check your ${readable(month)} fee status for ${className}. If you have already paid, please send your receipt through our usual WhatsApp conversation and submit the payment reference in your student portal. If you need more time beyond the first two weeks of the month, please contact your teacher.`
    :`Please check the assignments in your ${className} student space. Your next practice task or teacher feedback is ready for you.`;
  return [greeting,body,lesson?`Lesson: ${lesson}`:'',extra?.trim()||'','Thank you,\nTD Nihongo HUB'].filter(Boolean).join('\n\n');
 }

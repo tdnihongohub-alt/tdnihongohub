@@ -26,9 +26,10 @@ describe('month-by-month payment details',()=>{
  });
  it('offers a readable monthly summary and a details action',()=>{
   const html=renderToStaticMarkup(<PaymentMonthOverview fees={fees} payments={payments} onSelect={()=>{}}/>);
-  expect(html).toContain('Month-by-month payments');
-  expect(html).toContain('Received that month');
+  expect(html).toContain('Monthly fee balance');
+  expect(html).toContain('Still due');
+  expect(html).not.toContain('Received that month');
   expect(html).toContain('Dec 2026');
-  expect((html.match(/View details/g)||[]).length).toBe(3);
+  expect((html.match(/View details/g)||[]).length).toBe(2);
  });
 });

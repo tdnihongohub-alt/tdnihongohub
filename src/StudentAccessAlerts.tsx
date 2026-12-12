@@ -3,19 +3,34 @@ import { Link } from 'react-router-dom';
 import { Bell,ShieldAlert } from 'lucide-react';
 import { useApp } from './store';
 import { batchName,lkr,readable } from './domain';
+import { feeBalance } from './domain';
+import { overdueStudentFees } from './payment-reminder';
 import { accessPolicy,policyDefaults,studentPolicyPlan } from './student-access-policy';
 import { runAccessPolicy } from './repository';
 import { Badge,Panel } from './ui';
 import './student-access-policy.css';
 
 export function StudentAccessAlerts(){
- const {data,studentId}=useApp();const rows=(data.studentAlerts||[]).filter(a=>a.studentId===studentId&&a.audience==='student'&&a.kind==='payment'&&a.state!=='resolved');
- if(!rows.length)return null;
- return <section className="access-alerts" aria-label="Payment and class access alerts">{[...new Set(rows.map(r=>r.batchId))].map(batchId=>{const alerts=rows.filter(r=>r.batchId===batchId),suspended=data.enrollments.some(e=>e.studentId===studentId&&e.batchId===batchId&&e.status==='suspended'&&e.autoPaymentSuspended),suspendOn=alerts.map(a=>a.suspendOn).sort()[0];return <div key={batchId} className={`access-alert ${suspended?'suspended':''}`} role="status"><ShieldAlert size={22}/><div><strong>{suspended?'Class access paused':'Payment reminder'} · {batchName(data,batchId)}</strong><p>{lkr(alerts.reduce((n,a)=>n+Number(a.remaining),0))} is outstanding.{suspended?' Submit your payment reference for your teacher to confirm. Access can return once the overdue balance is cleared.':` Please settle before ${readable(suspendOn)} to avoid a pause in this batch.`} Pending payment claims still need your teacher’s confirmation.</p></div><Link className="button small" to="/student/payments">View payments</Link></div>;})}</section>;
+ const {data,studentId}=useApp();
+ const overdue=overdueStudentFees(data,studentId);
+ const stored=(data.studentAlerts||[]).filter(a=>a.studentId===studentId&&a.audience==='student'&&a.kind==='payment'&&a.state!=='resolved');
+ const feeIds=new Set([...overdue.map(item=>item.fee.id),...stored.map(alert=>alert.feeId)]);
+ const unpaid=data.feeMonths.filter(fee=>fee.studentId===studentId&&feeIds.has(fee.id)&&feeBalance(fee,data.payments).pending>0);
+ const batches=[...new Set(unpaid.map(fee=>fee.batchId))];
+ if(!batches.length)return null;
+ return <section className="access-alerts" aria-label="Payment and class access alerts">{batches.map(batchId=>{
+  const fees=unpaid.filter(fee=>fee.batchId===batchId),alerts=stored.filter(alert=>alert.batchId===batchId);
+  const remaining=fees.reduce((sum,fee)=>sum+feeBalance(fee,data.payments).pending,0);
+  const suspended=data.enrollments.some(e=>e.studentId===studentId&&e.batchId===batchId&&e.status==='suspended'&&e.autoPaymentSuspended);
+  const twoWeeksPassed=fees.some(fee=>overdue.some(item=>item.fee.id===fee.id));
+  const claimPending=fees.some(fee=>overdue.some(item=>item.fee.id===fee.id&&item.claimPending));
+  const suspendOn=alerts.map(alert=>alert.suspendOn).filter(Boolean).sort()[0];
+  return <div key={batchId} className={`access-alert ${suspended?'suspended':''}`} role="status"><ShieldAlert size={22}/><div><strong>{suspended?'Class access paused':'Payment reminder'} · {batchName(data,batchId)}</strong><p>{lkr(remaining)} is still due. {suspended?'Your teacher can review your payment and restore access.':twoWeeksPassed?'The first two weeks have passed. Please contact your teacher if you need more time to pay.':suspendOn?`Please settle before ${readable(suspendOn)}. Contact your teacher if you need more time after the first two weeks.`:'Please contact your teacher if you need more time to pay.'} {claimPending?'Your submitted payment is awaiting teacher review.':''}</p></div><Link className="button small" to="/student/payments">View payments</Link><Link className="button small" to="/contact">Contact teacher</Link></div>;
+ })}</section>;
 }
 
 export function TeacherAccessAlerts({limit=5}:{limit?:number}){
- const {data,save,notify}=useApp();const rows=(data.studentAlerts||[]).filter(a=>a.state!=='resolved'&&!a.teacherHidden).sort((a,b)=>Number(b.state==='suspended')-Number(a.state==='suspended')||String(b.createdAt).localeCompare(String(a.createdAt)));const [busy,setBusy]=useState('');
+ const {data,save,notify}=useApp();const rows=(data.studentAlerts||[]).filter(a=>a.state!=='resolved'&&!a.teacherHidden&&!data.students.find(s=>s.id===a.studentId)?.deleted).sort((a,b)=>Number(b.state==='suspended')-Number(a.state==='suspended')||String(b.createdAt).localeCompare(String(a.createdAt)));const [busy,setBusy]=useState('');
  if(!rows.length)return null;
  return <Panel title={`Student alerts (${rows.length})`} className="access-alerts" action={<Link className="text-link" to="/teacher/settings#student-access">Access settings</Link>}>{rows.slice(0,limit).map(a=><article className="access-alert" key={a.id}><Bell size={20}/><div><strong>{data.students.find(s=>s.id===a.studentId)?.fullName||a.studentId} · {batchName(data,a.batchId)}</strong><p>{a.kind==='absence'?'Absent for both of the last two completed teaching weeks. Attendance warning only; access is unchanged.':`${lkr(a.remaining)} outstanding · ${readable(a.month)} · ${a.state==='suspended'?'Automatically suspended':`Payment warning; pause starts ${readable(a.suspendOn)}`}`}</p><Link className="text-link" to={a.kind==='absence'?`/teacher/attendance?batch=${encodeURIComponent(a.batchId)}`:`/teacher/payments?student=${encodeURIComponent(a.studentId)}&month=${a.month}`}>Review {a.kind==='absence'?'attendance':'payments'}</Link></div><button className="button small" disabled={busy===a.id} onClick={async()=>{setBusy(a.id);try{await save('studentAlerts',{...a,teacherHidden:true,teacherReviewedAt:new Date().toISOString()});notify('Alert reviewed. Financial and attendance records are unchanged.');}catch(e){notify((e as Error).message);}finally{setBusy('');}}}>Mark reviewed</button></article>)}{rows.length>limit&&<p className="pad"><Link className="text-link" to="/teacher/settings#student-access">View all {rows.length} alerts</Link></p>}</Panel>;
 }
