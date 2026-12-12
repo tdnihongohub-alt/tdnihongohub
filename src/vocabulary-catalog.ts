@@ -5,7 +5,7 @@ import type { ActivityVocabularyLesson,ActivityWord } from './activity-vocabular
 import type { Row } from './domain';
 import { alKanjiLessons } from './writing-al';
 import { alLessonLabel,writingCharacters } from './writing-characters';
-import type { KanjiLevel,WritingCharacter } from './writing-characters';
+import type { KanjiLevel,WritingCharacter,WritingSystem,KanaGroup } from './writing-characters';
 
 const adjectiveLesson=(id:string,number:number,title:string,japanese:string,icon:string,words:Array<{word:string;reading:string;meaning:string;family?:string;english?:string}>):ActivityVocabularyLesson=>({
  id,number,title,japanese,icon,words:words.map((word,index)=>({id:id+'-'+(index+1),kanji:word.word,hiragana:word.reading,meaning:word.meaning,english:word.english||word.family||''})),
@@ -17,9 +17,11 @@ export const adjectiveVocabulary=[
 export const publicVocabulary=[...activityVocabulary,...adjectiveVocabulary,...n5VerbVocabulary];
 
 export type CustomKanji={character:string;reading:string;meaning:string};
-export type VocabularyCatalogRecord=Row&{addedWords?:ActivityWord[];hiddenWords?:string[];addedKanji?:CustomKanji[];hiddenKanji?:string[]};
+export type CustomKana={character:string;reading:string;system:Exclude<WritingSystem,'kanji'>;kanaGroup:KanaGroup};
+export type VocabularyCatalogRecord=Row&{addedWords?:ActivityWord[];hiddenWords?:string[];addedKanji?:CustomKanji[];hiddenKanji?:string[];addedKana?:CustomKana[];hiddenKana?:string[]};
 export const vocabularyDocumentId=(lessonId:string)=>'vocabulary-'+lessonId;
-export const writingDocumentId=(level:'n4'|'n5')=>'vocabulary-kanji-'+level;
+export const writingDocumentId=(level:Exclude<KanjiLevel,'al'>)=>'vocabulary-kanji-'+level;
+export const kanaDocumentId=(system:'hiragana'|'katakana')=>'vocabulary-kana-'+system;
 export const catalogCacheKey='td-vocabulary-catalog-v1';
 export function readCatalogCache():VocabularyCatalogRecord[]{
  try{const saved=JSON.parse(localStorage.getItem(catalogCacheKey)||'[]');return Array.isArray(saved)?saved.filter(row=>row&&typeof row.id==='string'&&row.id.startsWith('vocabulary-')):[];}catch{return [];}
@@ -58,8 +60,12 @@ export function lessonKanji(group:ActivityVocabularyLesson,rows:Row[]):WritingCh
  return [...base,...added];
 }
 export function editedWritingCharacters(rows:Row[]):WritingCharacter[]{
- const base=writingCharacters.map(entry=>({...entry,categories:entry.categories?.slice()}));
- for(const level of ['n5','n4'] as const){const record=catalogRecord(rows,writingDocumentId(level)),hidden=new Set(record.hiddenKanji||[]);
+ const base:WritingCharacter[]=writingCharacters.map(entry=>({...entry,categories:entry.categories?.slice()}));
+ for(const system of ['hiragana','katakana'] as const){const record=catalogRecord(rows,kanaDocumentId(system)),hidden=new Set(record.hiddenKana||[]);
+  for(let i=base.length-1;i>=0;i--)if(base[i].system===system&&hidden.has(base[i].character))base.splice(i,1);
+  for(const added of record.addedKana||[])if(!hidden.has(added.character)&&!base.some(entry=>entry.system===system&&entry.character===added.character))base.push({...added});
+ }
+ for(const level of ['n5','n4','n3','n2','n1'] as const){const record=catalogRecord(rows,writingDocumentId(level)),hidden=new Set(record.hiddenKanji||[]);
   for(let i=base.length-1;i>=0;i--)if(base[i].level===level&&hidden.has(base[i].character))base.splice(i,1);
   for(const added of record.addedKanji||[])if(!hidden.has(added.character)&&!base.some(entry=>entry.level===level&&entry.character===added.character))base.push({...added,system:'kanji',level,categories:level==='n5'?['Teacher additions']:undefined});
  }

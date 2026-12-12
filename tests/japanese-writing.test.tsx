@@ -13,6 +13,13 @@ import { emptyData } from '../src/domain';
 import { pageMetadata } from '../src/search-metadata';
 
 describe('public Japanese writing practice',()=>{
+ it('includes separate advanced JLPT study sets with readings and meanings',()=>{
+  for(const [level,count] of [['n3',367],['n2',367],['n1',1232]] as const){
+   const entries=writingCharacters.filter(entry=>entry.level===level);
+   expect(entries).toHaveLength(count);expect(new Set(entries.map(entry=>entry.character)).size).toBe(count);
+   expect(entries.every(entry=>entry.reading&&entry.meaning)).toBe(true);
+  }
+ });
  it('has both full kana charts and separate teacher-selected N5 and N4 study sets',()=>{
   for(const system of ['hiragana','katakana']){
    expect(writingCharacters.filter(c=>c.system===system)).toHaveLength(114);
@@ -62,7 +69,7 @@ describe('public Japanese writing practice',()=>{
    const drawing=strokes.characters[character as keyof typeof strokes.characters];
    expect(drawing.paths.length).toBeGreaterThan(0);
    expect(drawing.labels.map(n=>n.number)).toEqual(drawing.paths.map((_,i)=>i+1));
-   for(const d of drawing.paths){expect(d).toMatch(/^M/);expect(d).not.toMatch(/[<>]/);}
+   for(const d of drawing.paths){expect(d).toMatch(/^[Mm]/);expect(d).not.toMatch(/[<>]/);}
   }
   expect(strokes.characters['あ'].paths).toHaveLength(3);
   expect(strokes.characters['ア'].paths).toHaveLength(2);

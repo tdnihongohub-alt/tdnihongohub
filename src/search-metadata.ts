@@ -1,6 +1,7 @@
 import { learningGuides } from './learning-guides';
 export const siteOrigin='https://tdnihongohub.com';
 export const publicPages:Record<string,{title:string;description:string}>={
+ '/irodori':{title:'Irodori lessons and listening',description:'Practise with Irodori Starter, Elementary 1, Elementary 2 and Pre-Intermediate lesson PDFs and listening audio.'},
  '/':{title:'Learn Japanese',description:'Learn Japanese with TD Nihongo HUB. Explore online classes, original learning guides, free lessons and guided practice.'},
  '/courses':{title:'Free Japanese courses and public recordings',description:'Browse free Japanese courses, notes, quizzes and public recordings at TD Nihongo HUB. Paid modules require teacher approval.'},
  '/vocabulary':{title:'Japanese vocabulary practice',description:'Learn Japanese vocabulary with Hiragana readings, Sinhala meanings, colourful flashcards and timed practice. Explore 26 A/L Kanji-book lessons, い形容詞, な形容詞 and N5 verbs; available offline after your first visit.'},

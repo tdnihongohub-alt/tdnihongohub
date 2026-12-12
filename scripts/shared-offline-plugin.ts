@@ -21,7 +21,7 @@ self.addEventListener('activate',event=>{event.waitUntil(Promise.all([self.clien
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==self.location.origin)return;
- if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||/^\\/courses\\/[^/]+\\/learn\\/?$/.test(url.pathname)||['/','/free-lessons','/writing','/vocabulary','/courses','/community','/learn'].includes(url.pathname.endsWith('/')?url.pathname.slice(0,-1)||'/':url.pathname))){
+ if(request.mode==='navigate'&&(/^\\/share\\/(lesson|quiz|flashcards)\\/[^/]+$/.test(url.pathname)||/^\\/courses\\/[^/]+\\/learn\\/?$/.test(url.pathname)||['/','/free-lessons','/writing','/vocabulary','/interview','/irodori','/courses','/community','/learn'].includes(url.pathname.endsWith('/')?url.pathname.slice(0,-1)||'/':url.pathname))){
   event.respondWith(fetch(request).then(async response=>{if(response.ok)return response;return (await caches.match('/index.html',{cacheName:CACHE}))||response;}).catch(()=>caches.match('/index.html',{cacheName:CACHE})));return;
  }
  if(url.pathname==='/published-learning/catalog.json'){
