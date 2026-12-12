@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "section": "Personal Details",
+    "ja": "おなまえは なんですか。",
+    "samples": [
+      {
+        "ja": "わたしの なまえは ＿＿です。"
+      },
+      {
+        "ja": "＿＿と もうします。"
+      },
+      {
+        "ja": "わたしは ＿＿です。よろしく おねがいします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 2,
+    "section": "Personal Details",
+    "ja": "なんさいですか。",
+    "samples": [
+      {
+        "ja": "わたしは ＿＿さいです。"
+      },
+      {
+        "ja": "いま ＿＿さいです。"
+      },
+      {
+        "ja": "ことし ＿＿さいに なりました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 3,
+    "section": "Personal Details",
+    "ja": "たんじょうびは いつですか。",
+    "samples": [
+      {
+        "ja": "たんじょうびは ＿＿がつ ＿＿にちです。"
+      },
+      {
+        "ja": "＿＿ねん ＿＿がつ ＿＿にちに うまれました。"
+      },
+      {
+        "ja": "わたしは ＿＿がつ ＿＿にちうまれです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 4,
+    "section": "Personal Details",
+    "ja": "しゅっしんは どこですか。",
+    "samples": [
+      {
+        "ja": "スリランカの ＿＿しゅっしんです。"
+      },
+      {
+        "ja": "わたしの しゅっしんは ＿＿です。"
+      },
+      {
+        "ja": "＿＿という ところから きました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 5,
+    "section": "Personal Details",
+    "ja": "あなたの むらの なまえは なんですか。",
+    "samples": [
+      {
+        "ja": "わたしの むらの なまえは ＿＿です。"
+      },
+      {
+        "ja": "＿＿という むらに すんでいます。"
+      },
+      {
+        "ja": "わたしの むらは ＿＿と いいます。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 6,
+    "section": "Personal Details",
+    "ja": "いま どこに すんでいますか。",
+    "samples": [
+      {
+        "ja": "いま ＿＿に すんでいます。"
+      },
+      {
+        "ja": "かぞくと いっしょに ＿＿に すんでいます。"
+      },
+      {
+        "ja": "げんざいの じゅうしょは ＿＿です。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 7,
+    "section": "Family",
+    "ja": "かぞくは なんにんですか。",
+    "samples": [
+      {
+        "ja": "かぞくは ＿＿にんです。"
+      },
+      {
+        "ja": "わたしを ふくめて ＿＿にんです。"
+      },
+      {
+        "ja": "ちちと ははと ＿＿と わたしの ＿＿にんです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 8,
+    "section": "Family",
+    "ja": "かぞくは だれですか。",
+    "samples": [
+      {
+        "ja": "ちちと ははと あにと わたしです。"
+      },
+      {
+        "ja": "ちちと ははと あねと おとうとと わたしです。"
+      },
+      {
+        "ja": "りょうしんと きょうだいが ふたりと わたしです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 9,
+    "section": "Family",
+    "ja": "おとうさんの おなまえは なんですか。",
+    "samples": [
+      {
+        "ja": "ちちの なまえは ＿＿です。"
+      },
+      {
+        "ja": "おとうさんの なまえは ＿＿です。"
+      },
+      {
+        "ja": "ちちは ＿＿と いいます。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 10,
+    "section": "Family",
+    "ja": "おとうさんは なにを して いますか。",
+    "samples": [
+      {
+        "ja": "ちちは かいしゃいんです。"
+      },
+      {
+        "ja": "ちちは じえいぎょうを して います。"
+      },
+      {
+        "ja": "ちちは のうぎょうを して います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 11,
+    "section": "Family",
+    "ja": "おとうさんは どこで はたらいて いますか。",
+    "samples": [
+      {
+        "ja": "ちちは ＿＿という かいしゃで はたらいて います。"
+      },
+      {
+        "ja": "ちちは ＿＿で じぶんの しごとを して います。"
+      },
+      {
+        "ja": "ちちは ＿＿に ある かいしゃで はたらいて います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 12,
+    "section": "Family",
+    "ja": "おとうさんの しゅうにゅうは いくらですか。",
+    "samples": [
+      {
+        "ja": "ちちの つきの しゅうにゅうは やく ＿＿ルピーです。"
+      },
+      {
+        "ja": "ちちの ねんかんの しゅうにゅうは やく ＿＿ルピーです。"
+      },
+      {
+        "ja": "しょるいに かいて ある とおり、やく ＿＿ルピーです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 13,
+    "section": "Family",
+    "ja": "おかあさんの おなまえは なんですか。",
+    "samples": [
+      {
+        "ja": "ははの なまえは ＿＿です。"
+      },
+      {
+        "ja": "おかあさんの なまえは ＿＿です。"
+      },
+      {
+        "ja": "ははは ＿＿と いいます。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 14,
+    "section": "Family",
+    "ja": "おかあさんは なにを して いますか。",
+    "samples": [
+      {
+        "ja": "ははは かいしゃいんです。"
+      },
+      {
+        "ja": "ははは しゅふです。"
+      },
+      {
+        "ja": "ははは じえいぎょうを して います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 15,
+    "section": "Family",
+    "ja": "きょうだいは いますか。",
+    "samples": [
+      {
+        "ja": "はい、あにが ひとり います。"
+      },
+      {
+        "ja": "はい、あねと おとうとが います。"
+      },
+      {
+        "ja": "いいえ、きょうだいは いません。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 16,
+    "section": "Family",
+    "ja": "ごかぞくは どこに すんで いますか。",
+    "samples": [
+      {
+        "ja": "かぞくは ＿＿に すんで います。"
+      },
+      {
+        "ja": "かぞくは スリランカの ＿＿に すんで います。"
+      },
+      {
+        "ja": "りょうしんは わたしの ふるさとに すんで います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 17,
+    "section": "Family",
+    "ja": "かぞくは にほんへの りゅうがくに さんせいして いますか。",
+    "samples": [
+      {
+        "ja": "はい、かぞくは さんせいして います。"
+      },
+      {
+        "ja": "はい、かぞくは わたしを おうえんして います。"
+      },
+      {
+        "ja": "はい、しょうらいのために がんばってくださいといわれました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 18,
+    "section": "Education & Work",
+    "ja": "さいしゅうがくれきは なんですか。",
+    "samples": [
+      {
+        "ja": "こうこうを そつぎょうしました。"
+      },
+      {
+        "ja": "だいがくを そつぎょうしました。"
+      },
+      {
+        "ja": "＿＿の コースを しゅうりょうしました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 19,
+    "section": "Education & Work",
+    "ja": "さいごに かよった がっこうの なまえは なんですか。",
+    "samples": [
+      {
+        "ja": "＿＿という がっこうです。"
+      },
+      {
+        "ja": "わたしの さいしゅうがっこうは ＿＿です。"
+      },
+      {
+        "ja": "＿＿に ある ＿＿がっこうです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 20,
+    "section": "Education & Work",
+    "ja": "いつ がっこうを そつぎょうしましたか。",
+    "samples": [
+      {
+        "ja": "＿＿ねん ＿＿がつに そつぎょうしました。"
+      },
+      {
+        "ja": "こうこうは ＿＿ねんに そつぎょうしました。"
+      },
+      {
+        "ja": "さいごの がっこうを ＿＿ねんに そつぎょうしました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 21,
+    "section": "Education & Work",
+    "ja": "がっこうで なにを べんきょうしましたか。",
+    "samples": [
+      {
+        "ja": "ビジネスを べんきょうしました。"
+      },
+      {
+        "ja": "コンピューターについて べんきょうしました。"
+      },
+      {
+        "ja": "＿＿を せんもんに べんきょうしました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 22,
+    "section": "Education & Work",
+    "ja": "いま はたらいて いますか。",
+    "samples": [
+      {
+        "ja": "はい、＿＿で はたらいて います。"
+      },
+      {
+        "ja": "いいえ、いまは にほんごを べんきょうして います。"
+      },
+      {
+        "ja": "はい、＿＿の しごとを して います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 23,
+    "section": "Education & Work",
+    "ja": "どんな しごとを して いますか。",
+    "samples": [
+      {
+        "ja": "かいしゃで じむの しごとを して います。"
+      },
+      {
+        "ja": "コンピューターに かんけいする しごとを して います。"
+      },
+      {
+        "ja": "＿＿の しごとを して います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 24,
+    "section": "Education & Work",
+    "ja": "そつぎょうしてから なにを しましたか。",
+    "samples": [
+      {
+        "ja": "かいしゃで はたらきました。"
+      },
+      {
+        "ja": "にほんごを べんきょうしました。"
+      },
+      {
+        "ja": "しごとを しながら、にほんごを べんきょうしました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 25,
+    "section": "Education & Work",
+    "ja": "がくれきに くうはくが ありますが、なにを して いましたか。",
+    "samples": [
+      {
+        "ja": "その あいだ、＿＿で はたらいて いました。"
+      },
+      {
+        "ja": "かぞくの しごとを てつだって いました。"
+      },
+      {
+        "ja": "＿＿の コースを べんきょうして いました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 26,
+    "section": "Education & Work",
+    "ja": "どうして いま りゅうがくしたいですか。",
+    "samples": [
+      {
+        "ja": "しょうらいのために、いま べんきょうが ひつようだからです。"
+      },
+      {
+        "ja": "しごとの けいけんから、もっと ちしきが ひつようだと おもったからです。"
+      },
+      {
+        "ja": "にほんごと せんもんちしきを みにつけたいからです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 27,
+    "section": "Japanese Language",
+    "ja": "どうして にほんごを べんきょうしたいですか。",
+    "samples": [
+      {
+        "ja": "しょうらい、にほんごを つかう しごとを したいからです。"
+      },
+      {
+        "ja": "にほんで せんもんの べんきょうを したいからです。"
+      },
+      {
+        "ja": "にほんの ぶんかと ぎじゅつに きょうみが あるからです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 28,
+    "section": "Japanese Language",
+    "ja": "にほんごを どのくらい べんきょうしましたか。",
+    "samples": [
+      {
+        "ja": "＿＿かげつぐらい べんきょうしました。"
+      },
+      {
+        "ja": "＿＿ねんぐらい べんきょうして います。"
+      },
+      {
+        "ja": "＿＿ねん ＿＿がつから べんきょうして います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 29,
+    "section": "Japanese Language",
+    "ja": "どこで にほんごを べんきょうしましたか。",
+    "samples": [
+      {
+        "ja": "＿＿という にほんごがっこうで べんきょうしました。"
+      },
+      {
+        "ja": "スリランカの ＿＿で べんきょうしました。"
+      },
+      {
+        "ja": "せんせいに ならいながら、じぶんでも べんきょうしました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 30,
+    "section": "Japanese Language",
+    "ja": "いっしゅうかんに なんじかん べんきょうしますか。",
+    "samples": [
+      {
+        "ja": "いっしゅうかんに ＿＿じかんぐらい べんきょうします。"
+      },
+      {
+        "ja": "まいにち ＿＿じかんぐらい べんきょうします。"
+      },
+      {
+        "ja": "へいじつは ＿＿じかん、しゅうまつは ＿＿じかんべんきょうします。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 31,
+    "section": "Japanese Language",
+    "ja": "どのように にほんごを べんきょうして いますか。",
+    "samples": [
+      {
+        "ja": "きょうかしょを つかって べんきょうして います。"
+      },
+      {
+        "ja": "がっこうの じゅぎょうと じしゅうで べんきょうして います。"
+      },
+      {
+        "ja": "まいにち きく、はなす、よむ、かく れんしゅうをして います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 32,
+    "section": "Japanese Language",
+    "ja": "にほんごの しけんを うけましたか。",
+    "samples": [
+      {
+        "ja": "はい、＿＿を うけて、ごうかくしました。"
+      },
+      {
+        "ja": "はい、＿＿を うけました。いま けっかを まって います。"
+      },
+      {
+        "ja": "まだ うけて いませんが、いま じゅんびして います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 33,
+    "section": "Japanese Language",
+    "ja": "にほんごの レベルは どのくらいですか。",
+    "samples": [
+      {
+        "ja": "かんたんな かいわが できます。"
+      },
+      {
+        "ja": "＿＿の レベルを べんきょうして います。"
+      },
+      {
+        "ja": "まだ しょきゅうですが、まいにち れんしゅうしています。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 34,
+    "section": "Japan & School",
+    "ja": "どうして にほんへ いきたいですか。",
+    "samples": [
+      {
+        "ja": "にほんごを もっと じょうずに なりたいからです。"
+      },
+      {
+        "ja": "にほんで せんもんの ちしきと ぎじゅつを まなびたいからです。"
+      },
+      {
+        "ja": "にほんの きょういくかんきょうが よいと おもったからです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 35,
+    "section": "Japan & School",
+    "ja": "どうして ほかの くにではなく、にほんですか。",
+    "samples": [
+      {
+        "ja": "にほんごと にほんの ぶんかに きょうみが あるからです。"
+      },
+      {
+        "ja": "わたしが べんきょうしたい ぶんやで、にほんは すすんでいるからです。"
+      },
+      {
+        "ja": "しょうらいの しごとに にほんごが ひつようだからです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 36,
+    "section": "Japan & School",
+    "ja": "にほんへ いったことが ありますか。",
+    "samples": [
+      {
+        "ja": "いいえ、まだ ありません。はじめてです。"
+      },
+      {
+        "ja": "はい、＿＿ねんに りょこうで いきました。"
+      },
+      {
+        "ja": "はい、＿＿のために ＿＿かげつ たいざいしました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 37,
+    "section": "Japan & School",
+    "ja": "にほんに しりあいが いますか。",
+    "samples": [
+      {
+        "ja": "いいえ、いません。"
+      },
+      {
+        "ja": "はい、ともだちが ひとり います。"
+      },
+      {
+        "ja": "はい、しんせきが ＿＿に すんで います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 38,
+    "section": "Japan & School",
+    "ja": "にほんに しんせきが いますか。",
+    "samples": [
+      {
+        "ja": "いいえ、にほんに しんせきは いません。"
+      },
+      {
+        "ja": "はい、＿＿が すんで います。"
+      },
+      {
+        "ja": "はい、＿＿に しんせきが ひとり います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 39,
+    "section": "Japan & School",
+    "ja": "どこの にほんごがっこうへ いきますか。",
+    "samples": [
+      {
+        "ja": "＿＿にほんごがっこうへ いきます。"
+      },
+      {
+        "ja": "＿＿という にほんごがっこうに にゅうがくします。"
+      },
+      {
+        "ja": "わたしが えらんだ がっこうは ＿＿です。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 40,
+    "section": "Japan & School",
+    "ja": "がっこうは どこに ありますか。",
+    "samples": [
+      {
+        "ja": "がっこうは ＿＿に あります。"
+      },
+      {
+        "ja": "＿＿けんの ＿＿しに あります。"
+      },
+      {
+        "ja": "がっこうの じゅうしょは ＿＿です。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 41,
+    "section": "Japan & School",
+    "ja": "どうして この がっこうを えらびましたか。",
+    "samples": [
+      {
+        "ja": "にほんごの きょういくが じゅうじつして いるからです。"
+      },
+      {
+        "ja": "しんがくの サポートが よいからです。"
+      },
+      {
+        "ja": "わたしの もくてきに あう コースが あるからです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 42,
+    "section": "Japan & School",
+    "ja": "この がっこうを どうやって しりましたか。",
+    "samples": [
+      {
+        "ja": "インターネットで しりました。"
+      },
+      {
+        "ja": "にほんごの せんせいから しょうかいして もらいました。"
+      },
+      {
+        "ja": "＿＿という りゅうがくセンターから しょうかいして もらいました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 43,
+    "section": "Japan & School",
+    "ja": "がっこうの ホームページを みましたか。",
+    "samples": [
+      {
+        "ja": "はい、なんども みました。"
+      },
+      {
+        "ja": "はい、コースや ばしょを かくにんしました。"
+      },
+      {
+        "ja": "はい、じゅぎょうりょうや しんがくサポートを しらべました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 44,
+    "section": "Japan & School",
+    "ja": "なんねんの コースですか。",
+    "samples": [
+      {
+        "ja": "＿＿ねんの コースです。"
+      },
+      {
+        "ja": "＿＿ねん ＿＿かげつの コースです。"
+      },
+      {
+        "ja": "＿＿かげつかん べんきょうする コースです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 45,
+    "section": "Japan & School",
+    "ja": "いつ にゅうがくしますか。",
+    "samples": [
+      {
+        "ja": "＿＿ねん ＿＿がつに にゅうがくします。"
+      },
+      {
+        "ja": "にゅうがくは ＿＿がつです。"
+      },
+      {
+        "ja": "＿＿ねん ＿＿がつの コースに にゅうがくします。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 46,
+    "section": "Japan & School",
+    "ja": "いつ にほんへ いきますか。",
+    "samples": [
+      {
+        "ja": "＿＿ねん ＿＿がつごろ いく よていです。"
+      },
+      {
+        "ja": "がっこうが はじまる まえに いく よていです。"
+      },
+      {
+        "ja": "ビザを もらったあと、＿＿がつに いく よていです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 47,
+    "section": "Japan & School",
+    "ja": "にほんで なにを べんきょうしますか。",
+    "samples": [
+      {
+        "ja": "まず、にほんごを べんきょうします。"
+      },
+      {
+        "ja": "にほんごの かいわ、ぶんぽう、よみかきを べんきょうします。"
+      },
+      {
+        "ja": "しんがくに ひつような にほんごを べんきょうします。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 48,
+    "section": "Japan & School",
+    "ja": "がっこうでの もくひょうは なんですか。",
+    "samples": [
+      {
+        "ja": "にほんごを じょうずに はなせるように なることです。"
+      },
+      {
+        "ja": "＿＿に ごうかくすることです。"
+      },
+      {
+        "ja": "せんもんがっこうや だいがくへ しんがくすることです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 49,
+    "section": "Japan & School",
+    "ja": "がっこうは いちにち なんじかんですか。",
+    "samples": [
+      {
+        "ja": "いちにち ＿＿じかんです。"
+      },
+      {
+        "ja": "ごぜん ＿＿じから ＿＿じまでです。"
+      },
+      {
+        "ja": "ごご ＿＿じから ＿＿じまでです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 50,
+    "section": "Japan & School",
+    "ja": "がっこうは いっしゅうかんに なんにち ありますか。",
+    "samples": [
+      {
+        "ja": "いっしゅうかんに ＿＿にち あります。"
+      },
+      {
+        "ja": "げつようびから きんようびまでです。"
+      },
+      {
+        "ja": "へいじつは まいにち あります。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 51,
+    "section": "Fees & Sponsorship",
+    "ja": "がくひは いくらですか。",
+    "samples": [
+      {
+        "ja": "いちねんかんの がくひは ＿＿えんです。"
+      },
+      {
+        "ja": "にゅうがくきんを ふくめて ＿＿えんです。"
+      },
+      {
+        "ja": "がっこうに はらう ひようは ごうけい ＿＿えんです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 52,
+    "section": "Fees & Sponsorship",
+    "ja": "がくひは だれが はらいますか。",
+    "samples": [
+      {
+        "ja": "ちちが はらいます。"
+      },
+      {
+        "ja": "りょうしんが はらいます。"
+      },
+      {
+        "ja": "わたしの ＿＿が けいひしべんしゃとして はらいます。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 53,
+    "section": "Fees & Sponsorship",
+    "ja": "けいひしべんしゃは だれですか。",
+    "samples": [
+      {
+        "ja": "けいひしべんしゃは ちちです。"
+      },
+      {
+        "ja": "けいひしべんしゃは ははです。"
+      },
+      {
+        "ja": "けいひしべんしゃは ＿＿です。わたしの ＿＿です。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 54,
+    "section": "Fees & Sponsorship",
+    "ja": "けいひしべんしゃと あなたの かんけいは なんですか。",
+    "samples": [
+      {
+        "ja": "わたしの ちちです。"
+      },
+      {
+        "ja": "わたしの ははです。"
+      },
+      {
+        "ja": "わたしの ＿＿です。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 55,
+    "section": "Fees & Sponsorship",
+    "ja": "けいひしべんしゃは なにを して いますか。",
+    "samples": [
+      {
+        "ja": "＿＿で かいしゃいんとして はたらいて います。"
+      },
+      {
+        "ja": "じぶんの しごとを して います。"
+      },
+      {
+        "ja": "＿＿の しごとを して います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 56,
+    "section": "Fees & Sponsorship",
+    "ja": "けいひしべんしゃの しゅうにゅうは いくらですか。",
+    "samples": [
+      {
+        "ja": "つきの しゅうにゅうは やく ＿＿ルピーです。"
+      },
+      {
+        "ja": "ねんかんの しゅうにゅうは やく ＿＿ルピーです。"
+      },
+      {
+        "ja": "しょるいに かいて ある とおり、やく ＿＿ルピーです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 57,
+    "section": "Fees & Sponsorship",
+    "ja": "どうして その ひとが おかねを だしますか。",
+    "samples": [
+      {
+        "ja": "ちちは わたしの しょうらいを おうえんして いるからです。"
+      },
+      {
+        "ja": "りょうしんは わたしの きょういくのために じゅんびして くれました。"
+      },
+      {
+        "ja": "＿＿は わたしの りゅうがくに さんせいして いるからです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 58,
+    "section": "Fees & Sponsorship",
+    "ja": "りゅうがくの おかねは どうやって じゅんびしましたか。",
+    "samples": [
+      {
+        "ja": "ちちが しごとで ためた おかねです。"
+      },
+      {
+        "ja": "りょうしんが なんねんも ためた おかねです。"
+      },
+      {
+        "ja": "けいひしべんしゃの しゅうにゅうと ちょきんからじゅんびしました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 59,
+    "section": "Fees & Sponsorship",
+    "ja": "がくひは もう はらいましたか。",
+    "samples": [
+      {
+        "ja": "はい、もう はらいました。"
+      },
+      {
+        "ja": "はい、＿＿えん はらいました。"
+      },
+      {
+        "ja": "まだです。がっこうの しじに したがって はらう よていです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 60,
+    "section": "Fees & Sponsorship",
+    "ja": "ぎんこうに いくら ありますか。",
+    "samples": [
+      {
+        "ja": "やく ＿＿ルピー あります。"
+      },
+      {
+        "ja": "やく ＿＿えんに そうとうする おかねが あります。"
+      },
+      {
+        "ja": "ぎんこうの ざんだかは しょるいに かいて ある とおりです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 61,
+    "section": "Fees & Sponsorship",
+    "ja": "にほんでの せいかつひは だれが はらいますか。",
+    "samples": [
+      {
+        "ja": "ちちが はらいます。"
+      },
+      {
+        "ja": "りょうしんが まいつき そうきんして くれます。"
+      },
+      {
+        "ja": "けいひしべんしゃが せいかつひを しえんします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 62,
+    "section": "Fees & Sponsorship",
+    "ja": "いっかげつの せいかつひは いくらですか。",
+    "samples": [
+      {
+        "ja": "いっかげつに やく ＿＿えんです。"
+      },
+      {
+        "ja": "やちんを ふくめて、やく ＿＿えんです。"
+      },
+      {
+        "ja": "しょくひ、やちん、こうつうひを あわせて、やく＿＿えんです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 63,
+    "section": "Fees & Sponsorship",
+    "ja": "まいつき いくら そうきんして もらいますか。",
+    "samples": [
+      {
+        "ja": "まいつき ＿＿えんぐらい そうきんして もらいます。"
+      },
+      {
+        "ja": "ひつような せいかつひとして ＿＿えんぐらいです。"
+      },
+      {
+        "ja": "がっこうと そうだんした よさんは まいつき ＿＿えんです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 64,
+    "section": "Fees & Sponsorship",
+    "ja": "おかねが たりなくなったら どうしますか。",
+    "samples": [
+      {
+        "ja": "けいひしべんしゃに そうだんします。"
+      },
+      {
+        "ja": "りょうしんが よびの おかねを じゅんびして います。"
+      },
+      {
+        "ja": "むだづかいを せず、よさんを まもって せいかつします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 65,
+    "section": "Fees & Sponsorship",
+    "ja": "しょうがくきんを もらいますか。",
+    "samples": [
+      {
+        "ja": "いいえ、もらいません。"
+      },
+      {
+        "ja": "はい、＿＿の しょうがくきんを もらいます。"
+      },
+      {
+        "ja": "いま しょうせいちゅうです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 66,
+    "section": "Fees & Sponsorship",
+    "ja": "りゅうがくのために おかねを かりましたか。",
+    "samples": [
+      {
+        "ja": "いいえ、かりて いません。"
+      },
+      {
+        "ja": "はい、＿＿から ＿＿ルピー かりました。"
+      },
+      {
+        "ja": "いちぶは ちょきんで、いちぶは ＿＿から かりました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 67,
+    "section": "Fees & Sponsorship",
+    "ja": "ほかに けいざいてきな しえんを する ひとは いますか。",
+    "samples": [
+      {
+        "ja": "いいえ、けいひしべんしゃだけです。"
+      },
+      {
+        "ja": "はい、ははも しえんします。"
+      },
+      {
+        "ja": "はい、りょうしんが いっしょに しえんします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 68,
+    "section": "Life In Japan",
+    "ja": "にほんで どこに すみますか。",
+    "samples": [
+      {
+        "ja": "がっこうの りょうに すみます。"
+      },
+      {
+        "ja": "＿＿に ある アパートに すみます。"
+      },
+      {
+        "ja": "がっこうが しょうかいした へやに すみます。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 69,
+    "section": "Life In Japan",
+    "ja": "だれと すみますか。",
+    "samples": [
+      {
+        "ja": "ひとりで すみます。"
+      },
+      {
+        "ja": "ほかの がくせいと いっしょに すみます。"
+      },
+      {
+        "ja": "＿＿にんの ルームメートと すみます。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 70,
+    "section": "Life In Japan",
+    "ja": "やちんは いくらですか。",
+    "samples": [
+      {
+        "ja": "いっかげつ ＿＿えんです。"
+      },
+      {
+        "ja": "こうねつひを べつにして、＿＿えんです。"
+      },
+      {
+        "ja": "りょうひは いっかげつ ＿＿えんぐらいです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 71,
+    "section": "Life In Japan",
+    "ja": "がっこうまで どうやって いきますか。",
+    "samples": [
+      {
+        "ja": "あるいて いきます。"
+      },
+      {
+        "ja": "でんしゃで いきます。"
+      },
+      {
+        "ja": "じてんしゃで いきます。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 72,
+    "section": "Life In Japan",
+    "ja": "がっこうまで どのくらい かかりますか。",
+    "samples": [
+      {
+        "ja": "あるいて ＿＿ぷんぐらいです。"
+      },
+      {
+        "ja": "でんしゃで ＿＿ぷんぐらいです。"
+      },
+      {
+        "ja": "りょうから がっこうまで ＿＿ぷんぐらい かかります。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 73,
+    "section": "Life In Japan",
+    "ja": "りょうりが できますか。",
+    "samples": [
+      {
+        "ja": "はい、かんたんな りょうりが できます。"
+      },
+      {
+        "ja": "はい、スリランカの りょうりが できます。"
+      },
+      {
+        "ja": "まだ じょうずでは ありませんが、いま れんしゅうして います。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 74,
+    "section": "Life In Japan",
+    "ja": "にほんの せいかつで しんぱいなことは ありますか。",
+    "samples": [
+      {
+        "ja": "はじめは ことばが すこし しんぱいですが、がんばります。"
+      },
+      {
+        "ja": "さむい きこうが すこし しんぱいですが、じゅんびします。"
+      },
+      {
+        "ja": "すこし しんぱいですが、がっこうに そうだんしながら せいかつします。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 75,
+    "section": "Life In Japan",
+    "ja": "にほんの ルールを まもれますか。",
+    "samples": [
+      {
+        "ja": "はい、かならず まもります。"
+      },
+      {
+        "ja": "はい、がっこうの ルールも にほんの ルールも まもります。"
+      },
+      {
+        "ja": "はい、わからないことは がっこうに かくにんします。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 76,
+    "section": "Life In Japan",
+    "ja": "にほんで びょうきに なったら どうしますか。",
+    "samples": [
+      {
+        "ja": "がっこうに れんらくして、びょういんへ いきます。"
+      },
+      {
+        "ja": "ほけんを つかって びょういんへ いきます。"
+      },
+      {
+        "ja": "せんせいに そうだんして、ひつような てつづきをします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 77,
+    "section": "Life In Japan",
+    "ja": "にほんで こまったとき、だれに そうだんしますか。",
+    "samples": [
+      {
+        "ja": "がっこうの せんせいに そうだんします。"
+      },
+      {
+        "ja": "がっこうの スタッフに そうだんします。"
+      },
+      {
+        "ja": "りょうの かんりにんと がっこうに れんらくします。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 78,
+    "section": "Part-Time Work",
+    "ja": "にほんで アルバイトを しますか。",
+    "samples": [
+      {
+        "ja": "べんきょうに なれてから、きょかを もらって アルバイトを したいです。"
+      },
+      {
+        "ja": "ひつようであれば、べんきょうに えいきょうしない はんいで します。"
+      },
+      {
+        "ja": "いまは べんきょうを いちばん たいせつに かんがえて います。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 79,
+    "section": "Part-Time Work",
+    "ja": "どうして アルバイトを したいですか。",
+    "samples": [
+      {
+        "ja": "にほんごの かいわを れんしゅうしたいからです。"
+      },
+      {
+        "ja": "にほんの しゃかいけいけんを えたいからです。"
+      },
+      {
+        "ja": "べんきょうに えいきょうしない はんいで、せいかつけいけんを つみたいからです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 80,
+    "section": "Part-Time Work",
+    "ja": "アルバイトだけで せいかつする つもりですか。",
+    "samples": [
+      {
+        "ja": "いいえ、アルバイトだけで せいかつする つもりはありません。"
+      },
+      {
+        "ja": "いいえ、せいかつひは けいひしべんしゃが しえんします。"
+      },
+      {
+        "ja": "いいえ、アルバイトの おかねは ほじょとして かんがえて います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 81,
+    "section": "Part-Time Work",
+    "ja": "いっしゅうかんに なんじかん アルバイトを しますか。",
+    "samples": [
+      {
+        "ja": "きょかされた じかんの はんいで はたらきます。"
+      },
+      {
+        "ja": "べんきょうに えいきょうしない じかんだけ はたらきます。"
+      },
+      {
+        "ja": "きょかを もらった ばあい、いっしゅうかんに にじゅうはちじかん いないで はたらきます。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 82,
+    "section": "Part-Time Work",
+    "ja": "アルバイトと べんきょうは どちらが たいせつですか。",
+    "samples": [
+      {
+        "ja": "べんきょうが いちばん たいせつです。"
+      },
+      {
+        "ja": "わたしの もくてきは べんきょうです。"
+      },
+      {
+        "ja": "アルバイトより じゅぎょうを ゆうせんします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 83,
+    "section": "Part-Time Work",
+    "ja": "どんな アルバイトを したいですか。",
+    "samples": [
+      {
+        "ja": "まだ きめて いません。まず べんきょうに なれたいです。"
+      },
+      {
+        "ja": "コンビニなどで はたらきたいですが、べんきょうを ゆうせんします。"
+      },
+      {
+        "ja": "にほんごを つかえる しごとを したいです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 84,
+    "section": "Future Plans",
+    "ja": "にほんごがっこうを そつぎょうしたら、どうしますか。",
+    "samples": [
+      {
+        "ja": "せんもんがっこうへ しんがくしたいです。"
+      },
+      {
+        "ja": "だいがくへ しんがくしたいです。"
+      },
+      {
+        "ja": "＿＿を べんきょうできる がっこうへ しんがくしたいです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 85,
+    "section": "Future Plans",
+    "ja": "せんもんがっこうで なにを べんきょうしたいですか。",
+    "samples": [
+      {
+        "ja": "じょうほうぎじゅつを べんきょうしたいです。"
+      },
+      {
+        "ja": "ビジネスを べんきょうしたいです。"
+      },
+      {
+        "ja": "＿＿について せんもんてきに べんきょうしたいです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 86,
+    "section": "Future Plans",
+    "ja": "どうして その ぶんやを べんきょうしたいですか。",
+    "samples": [
+      {
+        "ja": "しょうらい、その ぶんやで はたらきたいからです。"
+      },
+      {
+        "ja": "まえから ＿＿に きょうみが あるからです。"
+      },
+      {
+        "ja": "スリランカでも やくにたつ ちしきを まなびたいからです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 87,
+    "section": "Future Plans",
+    "ja": "しょうらい、なにに なりたいですか。",
+    "samples": [
+      {
+        "ja": "しょうらい、エンジニアに なりたいです。"
+      },
+      {
+        "ja": "しょうらい、ビジネスに かんけいする しごとを したいです。"
+      },
+      {
+        "ja": "にほんごと ＿＿の ちしきを つかう しごとを したいです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 88,
+    "section": "Future Plans",
+    "ja": "しょうらい、にほんで はたらきたいですか。",
+    "samples": [
+      {
+        "ja": "きかいが あれば、まなんだ ぶんやで はたらきたいです。"
+      },
+      {
+        "ja": "まず べんきょうを しっかり して、そのあと かんがえたいです。"
+      },
+      {
+        "ja": "ひつような しかくを とって、ルールに したがってはたらきたいです。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 89,
+    "section": "Future Plans",
+    "ja": "しょうらい、スリランカへ かえりますか。",
+    "samples": [
+      {
+        "ja": "はい、べんきょうしたあと、スリランカへ かえるよていです。"
+      },
+      {
+        "ja": "はい、まなんだ ちしきを スリランカで いかしたいです。"
+      },
+      {
+        "ja": "しょうらいは スリランカで ＿＿の しごとを したいです。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 90,
+    "section": "Future Plans",
+    "ja": "スリランカへ かえったら、なにを しますか。",
+    "samples": [
+      {
+        "ja": "にほんごを つかう かいしゃで はたらきたいです。"
+      },
+      {
+        "ja": "にほんで まなんだ ぎじゅつを つかって はたらきたいです。"
+      },
+      {
+        "ja": "しょうらい、じぶんの かいしゃを はじめたいです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 91,
+    "section": "Visa & Documents",
+    "ja": "ビザを しんせいしたことが ありますか。",
+    "samples": [
+      {
+        "ja": "いいえ、はじめてです。"
+      },
+      {
+        "ja": "はい、＿＿の ビザを しんせいしたことが あります。"
+      },
+      {
+        "ja": "はい、＿＿ねんに しんせいしました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 92,
+    "section": "Visa & Documents",
+    "ja": "ビザを きょひされたことが ありますか。",
+    "samples": [
+      {
+        "ja": "いいえ、ありません。"
+      },
+      {
+        "ja": "はい、＿＿ねんに いちど あります。"
+      },
+      {
+        "ja": "はい。そのあと、しょるいを かくにんして、もういちど じゅんびしました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 93,
+    "section": "Visa & Documents",
+    "ja": "ほかの くにへ いったことが ありますか。",
+    "samples": [
+      {
+        "ja": "いいえ、ありません。"
+      },
+      {
+        "ja": "はい、＿＿へ りょこうで いきました。"
+      },
+      {
+        "ja": "はい、＿＿で ＿＿かげつ はたらきました。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 94,
+    "section": "Visa & Documents",
+    "ja": "しょるいは じぶんで じゅんびしましたか。",
+    "samples": [
+      {
+        "ja": "はい、がっこうの せつめいを きいて、じぶんで かくにんしました。"
+      },
+      {
+        "ja": "がっこうと りゅうがくセンターに てつだって もらいました。"
+      },
+      {
+        "ja": "ひつような しょるいは じぶんと けいひしべんしゃで じゅんびしました。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 95,
+    "section": "Visa & Documents",
+    "ja": "しんせいしょの ないようを りかいして いますか。",
+    "samples": [
+      {
+        "ja": "はい、りかいして います。"
+      },
+      {
+        "ja": "はい、しんせいする まえに すべて かくにんしました。"
+      },
+      {
+        "ja": "はい、わからない ところは せつめいして もらいました。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 96,
+    "section": "Visa & Documents",
+    "ja": "ざいりゅうしかくにんていしょうめいしょを もって いますか。",
+    "samples": [
+      {
+        "ja": "はい、もって います。"
+      },
+      {
+        "ja": "はい、がっこうから うけとりました。"
+      },
+      {
+        "ja": "はい、コピーも じゅんびして あります。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 97,
+    "section": "Visa & Documents",
+    "ja": "パスポートは いつまで ゆうこうですか。",
+    "samples": [
+      {
+        "ja": "＿＿ねん ＿＿がつ ＿＿にちまでです。"
+      },
+      {
+        "ja": "あと ＿＿ねん ゆうこうです。"
+      },
+      {
+        "ja": "ゆうこうきげんは ＿＿です。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  },
+  {
+    "id": 98,
+    "section": "Visa & Documents",
+    "ja": "めんせつの ないようは しんせいしょと おなじですか。",
+    "samples": [
+      {
+        "ja": "はい、すべて おなじです。"
+      },
+      {
+        "ja": "はい、しんせいしょを かくにんして きました。"
+      },
+      {
+        "ja": "はい、ほんとうの ことを こたえて います。"
+      }
+    ],
+    "yourTurn": "Say your answer aloud without reading.",
+    "challenge": "Add one extra detail to make your answer stronger."
+  },
+  {
+    "id": 99,
+    "section": "Visa & Documents",
+    "ja": "にほんで たいざいする もくてきは なんですか。",
+    "samples": [
+      {
+        "ja": "にほんごを べんきょうすることです。"
+      },
+      {
+        "ja": "にほんごを まなんで、せんもんがっこうへ しんがくすることです。"
+      },
+      {
+        "ja": "しょうらいに ひつような ちしきと ぎじゅつを まなぶことです。"
+      }
+    ],
+    "yourTurn": "Ask a partner this question and listen.",
+    "challenge": "Speak naturally: eye contact + calm voice."
+  },
+  {
+    "id": 100,
+    "section": "Visa & Documents",
+    "ja": "もし ビザが もらえなかったら、どうしますか。",
+    "samples": [
+      {
+        "ja": "りゆうを かくにんして、がっこうと そうだんします。"
+      },
+      {
+        "ja": "にほんごの べんきょうを つづけます。"
+      },
+      {
+        "ja": "もんだいを なおして、もういちど じゅんびします。"
+      }
+    ],
+    "yourTurn": "Fill in the blanks with your real details.",
+    "challenge": "Answer in one clear sentence."
+  }
+]
