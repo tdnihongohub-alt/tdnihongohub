@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
 import { FestiveCorner } from './FestiveDecorations';
 import './modal-window.css';
+import './practice-window.css';
 
 let openWindows = 0;
 let originalOverflow = '';

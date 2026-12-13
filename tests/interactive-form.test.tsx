@@ -8,6 +8,9 @@ describe('in-site interactive activities',()=>{
  it('shows one question as native selectable answers and restores a saved draft',()=>{
   const html=renderToStaticMarkup(<InteractiveForm questions={questions} answers={{kana:'やま'}} onChange={()=>{}} onSubmit={()=>{}} busy={false}/>);
   expect(html).toContain('type="radio"');expect(html).toContain('checked=""');expect(html).toContain('1 / 2 answered');expect(html).toContain('Next question');expect(html).not.toContain('Write a Japanese sentence');expect(html).not.toContain('<iframe');expect(html).not.toContain('<select');expect(html).not.toContain('Submit to teacher');
+  const footer=html.slice(html.indexOf('<footer'));
+  expect(footer).toContain('Previous');expect(footer).toContain('Next question');
+  expect(footer).not.toContain('<fieldset');expect(footer).not.toContain('type="radio"');
  });
  it('counts actual answers and handles an activity without questions safely',()=>{
   expect(answered('  ')).toBe(false);expect(answered([])).toBe(false);expect(answered(['Kanji'])).toBe(true);expect(answered('こんにちは')).toBe(true);

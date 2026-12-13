@@ -1,4 +1,3 @@
-import { n4KanjiMaterials } from './n4-materials';
 import n4Records from './writing-n4.json';
 import jlptRecords from './writing-jlpt.json';
 import { alKanjiLessons,alKanjiExtraVocabulary } from './writing-al';
@@ -149,7 +148,7 @@ const n5Letters=[...new Set(n5Categories.flatMap(group=>group.characters.split('
 const existingCharacters:WritingCharacter[]=[
  ...kana('hiragana'),...kana('katakana'),
  ...n5Letters.map(character=>({character,...n5Metadata.get(character)!,system:'kanji' as const,level:'n5' as const,categories:n5Categories.filter(group=>group.characters.split(' ').includes(character)).map(group=>group.title)})),
- ...n4Records.map(row=>({character:row.character,reading:[row.on,row.kun].filter(value=>value!=='—').join(' / '),meaning:row.meaning,system:'kanji' as const,level:'n4' as const,categories:[n4KanjiMaterials.find(entry=>entry.character===row.character)?.month||'Teacher additions']})),
+ ...n4Records.map(row=>({character:row.character,reading:[row.on,row.kun].filter(value=>value!=='—').join(' / '),meaning:row.meaning,system:'kanji' as const,level:'n4' as const,categories:['N4 Kanji']})),
  ...jlptRecords.map(row=>({...row,system:'kanji' as const,level:row.level as KanjiLevel})),
 ];
 const alMetadata=new Map(existingCharacters.filter(entry=>entry.level==='n4'||entry.level==='n5').map(entry=>[entry.character,{reading:entry.reading,meaning:entry.meaning}]));

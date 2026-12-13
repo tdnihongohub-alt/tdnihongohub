@@ -9,6 +9,8 @@ import {studySchedule} from '../src/study-plan';
 import {emptyData} from '../src/domain';
 import {AppContext} from '../src/store';
 import {VocabularyPractice} from '../src/VocabularyPractice';
+import {JapaneseWriting,WritingPractice} from '../src/JapaneseWriting';
+import {writingCharacters} from '../src/writing-characters';
 
 describe('N4 supplied vocabulary and Kanji documents',()=>{
  it('covers the actual Word table and all five examples for every Kanji',()=>{
@@ -41,5 +43,18 @@ describe('N4 supplied vocabulary and Kanji documents',()=>{
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,identity:null,demo:true,notify:()=>{}} as any}><MemoryRouter initialEntries={['/vocabulary?level=n4&words='+ids]}><VocabularyPractice/></MemoryRouter></AppContext.Provider>);
   expect(html).toContain('Your study-plan words');expect((html.match(/aria-label="Reviewed /g)||[])).toHaveLength(2);
   expect(html).toContain('Flashcards &amp; practice');expect(html).not.toContain('Reviewed 赤ちゃん');
+ });
+ it('shows numbered N4 collections and all Kanji without month assignments',()=>{
+  const render=(child:React.ReactNode,url:string)=>renderToStaticMarkup(<AppContext.Provider value={{data:emptyData(),identity:null,demo:true,notify:()=>{}} as any}><MemoryRouter initialEntries={[url]}>{child}</MemoryRouter></AppContext.Provider>);
+  const vocabulary=render(<VocabularyPractice/>,'/vocabulary?level=n4');
+  expect(vocabulary).toContain('N4 Kanji examples · Set 1');expect(vocabulary).toContain('N4 Kanji examples · Set 3');
+  const writing=render(<JapaneseWriting/>,'/writing?set=n4');
+  expect(writing.match(/class="writing-character-card /g)).toHaveLength(166);
+  for(const html of [vocabulary,writing])for(const month of ['September','October','November'])expect(html).not.toContain(month);
+  expect(writing).not.toContain('aria-label="Kanji category"');
+  const entry=writingCharacters.find(entry=>entry.level==='n4'&&entry.character===n4KanjiMaterials[0].character)!;
+  const practice=render(<WritingPractice entry={entry} onClose={()=>{}} onPrevious={()=>{}} onNext={()=>{}}/>,'/writing?set=n4');
+  expect(practice).toContain('Five example words');
+  expect(practice).toContain('words='+n4KanjiMaterials[0].examples.map(word=>word.id).join(','));
  });
 });

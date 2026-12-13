@@ -52,7 +52,7 @@ export function validateCustomKanji(entry:CustomKanji,existing:WritingCharacter[
  if(existing.some(item=>item.character===entry.character))throw Error('This Kanji is already in the selected lesson or study set.');
 }
 export function lessonKanji(group:ActivityVocabularyLesson,rows:Row[]):WritingCharacter[]{
- if(group.level==='n4')return n4KanjiMaterials.filter(entry=>group.kind==='kanji-examples'?group.id==='n4-kanji-'+entry.month.toLowerCase():entry.examples.some(word=>group.words.some(item=>item.id===word.id))).map(entry=>({character:entry.character,reading:[entry.on,entry.kun].filter(value=>value!=='—').join(' / '),meaning:entry.meaning,system:'kanji' as const,level:'n4' as const,categories:[entry.month]}));
+ if(group.level==='n4')return n4KanjiMaterials.filter(entry=>group.kind==='kanji-examples'?group.id==='n4-kanji-'+entry.month.toLowerCase():entry.examples.some(word=>group.words.some(item=>item.id===word.id))).map(entry=>({character:entry.character,reading:[entry.on,entry.kun].filter(value=>value!=='—').join(' / '),meaning:entry.meaning,system:'kanji' as const,level:'n4' as const,categories:['N4 Kanji']}));
  if(group.number>26)return [];
  const source=alKanjiLessons.find(lesson=>lesson.number===group.number);
  if(!source)return [];

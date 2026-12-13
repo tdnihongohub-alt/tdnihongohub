@@ -1,0 +1,87 @@
+/* Practice uses the space left by the window header. Navigation never scrolls
+   away; long passages and unusually long answers retain their own scroll area. */
+:root .modal-window:has(:is(.flashcard-practice[data-active=true],.interactive-work)) .modal-window-heading{min-height:68px;padding-block:10px}
+:root .modal-window:has(:is(.flashcard-practice[data-active=true],.interactive-work)) .modal-window-brand{margin-bottom:3px}
+:root .modal-window:has(:is(.flashcard-practice[data-active=true],.interactive-work)) .modal-window-heading h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(.9rem,1.5vw,1.2rem);line-height:1.4}
+:root .modal-window-content:has(>.flashcard-practice[data-active=true]){display:flex;flex-direction:column;overflow:hidden;scrollbar-gutter:auto}
+:root .modal-window-content:has(:is(>.flashcard-practice[data-active=true],.interactive-work)):after{display:none}
+:root .modal-window-content:has(>.flashcard-practice[data-active=true])>.pad{flex:none;padding:6px 18px}
+:root .modal-window-content .flashcard-practice[data-active=true]{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 7px minmax(0,1fr) auto;gap:8px;width:100%;max-width:1200px;min-height:0;flex:1;padding:10px clamp(12px,3vw,36px) max(12px,env(safe-area-inset-bottom))}
+:root .modal-window-content .flashcard-practice[data-active=true]>:is(.flashcard-practice-heading,.flashcard-session-bar,progress,.flashcard-stage,.flashcard-footer){grid-column:1/-1;margin:0;min-width:0}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-practice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:root .modal-window-content .flashcard-practice[data-active=true] .learning-sound-toggle{margin:0;min-height:34px}
+:root .modal-window-content .flashcard-practice[data-active=true] progress{height:5px}
+.flashcard-stage{min-width:0}
+.flashcard-footer{margin-top:16px}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-stage{display:grid;grid-template-rows:minmax(0,1fr);min-height:0;overflow:auto;padding:4px 4px 12px;overscroll-behavior:contain}
+:root .modal-window-content .flashcard-practice[data-active=true]:not([data-mode=flip]) .flashcard-stage{grid-template-rows:minmax(0,1fr) minmax(100px,1fr);gap:12px}
+:root .modal-window-content .flashcard-practice[data-active=true] .kanji-flashcard{grid-column:auto;align-self:stretch;box-sizing:border-box;height:100%;width:min(100%,600px);min-height:0;max-height:none;aspect-ratio:auto;margin:0 auto;gap:8px;padding:clamp(12px,2.5vh,24px);border-radius:24px;flex-shrink:1}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-choices{grid-column:auto;grid-template-rows:repeat(2,minmax(44px,1fr));gap:8px;margin:0;min-height:0;overflow:auto;align-self:stretch}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-choices button{min-height:44px;min-width:0;padding:10px;font-size:clamp(1rem,2.8dvh,1.65rem);line-height:1.5;overflow:auto}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-choices button[lang=si]{font-size:clamp(.9rem,2.1dvh,1.2rem);line-height:1.7}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-footer{display:flex;align-items:center;justify-content:center;gap:16px;max-height:24dvh;min-height:48px;overflow:hidden;padding-top:4px}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback{flex:1;min-width:0;max-height:24dvh;overflow:auto;padding:10px 14px;text-align:left}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback p{font-size:.95rem;line-height:1.65;margin:4px 0 0}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback .learning-reward{margin:0 0 6px;padding:5px 8px;border:0}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback .learning-reward>div>span{display:none}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback .learning-reward strong{font-size:.95rem}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-navigation{margin:0;flex-shrink:0;gap:10px}
+:root .modal-window-content .flashcard-practice[data-active=true] .flashcard-navigation .button{min-height:44px}
+
+/* Class quizzes: instructions and the reading reference stay accessible beside
+   the question, with the question body scrolling independently of its controls. */
+.quiz-context>summary{cursor:pointer;padding:12px 24px;font-size:.85rem;font-weight:600;color:var(--window-accent)}
+:root .modal-window-content:has(.interactive-work){display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;scrollbar-gutter:auto}
+:root .modal-window-content:has(.interactive-work)>.quiz-context{max-height:30dvh;overflow:auto;border-bottom:1px solid var(--window-line)}
+:root .modal-window-content:has(.interactive-work)>.quiz-context>summary{position:sticky;top:0;background:var(--window-paper);z-index:1}
+:root .modal-window-content:has(.interactive-work) .quiz-workspace{height:100%;min-height:0;min-width:0;padding:10px 20px;align-items:stretch}
+:root .modal-window-content:has(.interactive-work) .quiz-workspace>form{height:100%;min-height:0;display:flex;flex-direction:column;max-width:1200px;margin-inline:auto}
+:root .modal-window-content:has(.interactive-work) .quiz-workspace>form>.form-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px}
+:root .modal-window-content:has(.interactive-work) .quiz-workspace .form-grid{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}
+:root .modal-window-content:has(.interactive-work) .quiz-workspace .form-footer{flex:none;padding:6px 12px;margin:0;border:0}
+:root .modal-window-content:has(.interactive-work) .reading-reference{position:static;max-height:none;min-height:0;overflow:auto;margin:0}
+:root .modal-window-content .timed-quiz:has(.interactive-work){display:flex;flex-direction:column;flex:1;min-height:0}
+:root .modal-window-content .timed-quiz .quiz-clock{position:static;flex:none;padding:6px 12px;margin:0 0 6px}
+:root .modal-window-content .timed-quiz .quiz-clock strong{font-size:1.3rem}
+:root .modal-window-content .timed-quiz .quiz-clock span{font-size:.75rem}
+:root .modal-window-content .interactive-work{display:flex;flex-direction:column;flex:1;height:100%;min-height:0;overflow:hidden}
+.interactive-work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.interactive-work-toolbar .interactive-work-head{flex:1;margin:0}
+:root .modal-window-content .interactive-work-toolbar{flex:none;margin-bottom:5px}
+:root .modal-window-content .interactive-work-toolbar .learning-sound-toggle{margin:0;min-height:32px}
+:root .modal-window-content .interactive-work>progress{flex:none;margin:4px 0}
+:root .modal-window-content .interactive-question-nav{flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:5px 0 8px;padding:2px 2px 5px;scrollbar-width:thin}
+:root .modal-window-content .interactive-question-nav button{flex-shrink:0;min-height:32px;min-width:34px}
+:root .modal-window-content .interactive-work-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px}
+:root .modal-window-content .interactive-question{margin:0 0 8px}
+:root .modal-window-content .interactive-question legend{gap:6px;margin-bottom:12px}
+:root .modal-window-content .interactive-question legend>span{font-size:clamp(1.05rem,2.5dvh,1.4rem);line-height:1.6}
+:root .modal-window-content .interactive-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root .modal-window-content .interactive-options>.form-note{grid-column:1/-1;margin:0}
+:root .modal-window-content .interactive-option{min-height:48px;padding:12px;line-height:1.6;font-size:1rem}
+:root .modal-window-content .interactive-question .inline-learning-images img{max-height:25dvh;width:auto;object-fit:contain}
+:root .modal-window-content .interactive-work-footer{flex:none;padding:10px 0 max(6px,env(safe-area-inset-bottom));background:var(--window-paper);border-top:1px solid var(--window-line)}
+:root .modal-window-content .interactive-work-footer .interactive-controls{margin:0}
+:root .modal-window-content .interactive-work-footer .error{margin:0 0 6px;max-height:12dvh;overflow:auto}
+:root .modal-window-content .interactive-work-footer .button{min-height:44px}
+@media(min-width:800px),(orientation:landscape){
+ :root .modal-window-content .flashcard-practice[data-active=true]:not([data-mode=flip]) .flashcard-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:24px}
+}
+@media(max-width:750px){
+ :root .modal-window-content:has(.interactive-work) .quiz-workspace{padding:6px 8px}
+ :root .modal-window-content:has(.interactive-work) .quiz-workspace.comprehension-work{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ :root .modal-window-content:has(.interactive-work) .reading-reference{display:none}
+ :root .modal-window-content:has(.interactive-work) .reading-reference-mobile{display:block}
+ :root .modal-window-content .flashcard-practice[data-active=true] .flashcard-practice-heading .eyebrow{font-size:.6rem}
+ :root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback{padding:7px 10px}
+ :root .modal-window-content .flashcard-practice[data-active=true] .flashcard-footer{gap:8px}
+ .interactive-work-toolbar .interactive-work-head>span{display:none}
+}
+@media(max-height:540px){
+ :root .modal-window:has(:is(.flashcard-practice[data-active=true],.interactive-work)) .modal-window-brand{display:none}
+ :root .modal-window:has(:is(.flashcard-practice[data-active=true],.interactive-work)) .modal-window-heading{min-height:48px;padding-block:4px}
+ :root .modal-window-content .flashcard-practice[data-active=true]{gap:4px;padding-block:4px}
+ :root .modal-window-content .flashcard-practice[data-active=true] .flashcard-practice-heading .eyebrow{display:none}
+ :root .modal-window-content .flashcard-practice[data-active=true] .flashcard-feedback .learning-reward{display:none}
+ :root .modal-window-content .flashcard-practice[data-active=true] .kanji-flashcard>small{font-size:.65rem}
+}
