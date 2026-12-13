@@ -1,10 +1,11 @@
+import { syllabusQuizIds } from './syllabus-resources';
 import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import type { Data,Row,Table } from './domain';
 import { uid } from './domain';
 import { assignmentAppliesToBatch,assignmentAudienceFields } from './assignment-audience';
 import { isRecordingRemoved } from './recording-removal';
 export function topicAssignments(data:Data,lessons:Row[],sourceBatchId:string){
- const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.map(l=>l.quizId).filter(Boolean));
+ const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.flatMap(syllabusQuizIds));
  return data.assignments.filter(a=>a.courseId===lessons[0]?.courseId&&assignmentAppliesToBatch(a,sourceBatchId)&&(ids.has(a.lessonId)||quizzes.has(a.id)));
 }
 export function topicDuplicateConflict(data:Data,lessons:Row[],destinationId:string,number:number){

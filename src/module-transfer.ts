@@ -1,12 +1,13 @@
+import { syllabusQuizIds,syllabusDependencyLessons } from './syllabus-resources';
 import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import { assignmentAudienceFields,assignmentBatchIds } from './assignment-audience';
 import { uid,type Data,type Row,type Table } from './domain';
 import { isRecordingRemoved } from './recording-removal';
 
 export function moduleTeachingContent(data:Data,source:Row){
- const lessons=data.lessons.filter(l=>l.courseId===source.courseId&&l.batchId===source.id);
+ const lessons=syllabusDependencyLessons(data,data.lessons.filter(l=>l.courseId===source.courseId&&l.batchId===source.id),source.id);
  const lessonIds=new Set(lessons.map(l=>l.id));
- const quizIds=new Set(lessons.map(l=>l.quizId).filter(Boolean));
+ const quizIds=new Set(lessons.flatMap(syllabusQuizIds));
  const assignments=data.assignments.filter(a=>a.courseId===source.courseId&&(assignmentBatchIds(a).includes(source.id)||lessonIds.has(a.lessonId)||quizIds.has(a.id)));
  return {lessons,assignments};
 }

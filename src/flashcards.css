@@ -22,3 +22,5 @@ button.kanji-flashcard{cursor:pointer}button.kanji-flashcard:hover{transform:tra
 .flashcard-practice-heading h2{overflow-wrap:anywhere;max-width:100%}
 
 .syllabus-arrange-list{list-style:none;padding:0;display:grid;gap:10px}.syllabus-arrange-list li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px;border:1px solid var(--line,#e7cedd);border-radius:14px;background:var(--paper,#fff)}.syllabus-arrange-list strong{min-width:0;overflow-wrap:anywhere}.syllabus-arrange-list small{display:block;font-weight:400;font-size:.8rem;margin-top:5px}.syllabus-arrange-list label{display:grid;gap:4px;font-size:.75rem}.syllabus-arrange-list input{width:75px}.syllabus-arrange-list .actions{flex-shrink:0}@media(max-width:600px){.syllabus-arrange-list li{align-items:start;flex-direction:column}}
+
+.syllabus-resource-editor h3{font-size:1rem;margin:20px 0 10px}.syllabus-recording-editor{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#e1cad9);border-radius:14px;margin-bottom:12px;background:var(--paper,#fff)}.syllabus-recording-editor .button{justify-self:start}

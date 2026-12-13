@@ -56,7 +56,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const [watching,setWatching]=useState<Row|null>(null),[announcementEdit,setAnnouncementEdit]=useState<Row|undefined|null>(null);
  const [topicCopy,setTopicCopy]=useState<Row[]|null>(null),[topicPublish,setTopicPublish]=useState<Row[]|null>(null);
  const [copy,setCopy]=useState<{row:Row;table:'lessons'|'assignments'}|null>(null);
- const [transferModule,setTransferModule]=useState(false);
+ const [transferModule,setTransferModule]=useState(false);const [syllabusTransfer,setSyllabusTransfer]=useState<Row[]|null>(null);
  const [flashcardEdit,setFlashcardEdit]=useState<{lesson:Row;deckId?:string}|null>(null),[flashcardPlay,setFlashcardPlay]=useState<{lesson:Row;deckId?:string}|null>(null),[newSectionType,setNewSectionType]=useState('week');
  const [selectedLessonIds,setSelectedLessonIds]=useState<Set<string>>(()=>new Set());
  const [bulkAction,setBulkAction]=useState<BulkLessonAction|null>(null);
@@ -157,7 +157,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {!sorted.length&&!teacher&&<Empty title="No published activities yet"/>}
   </>}
   {tab==='study'&&<StudyPlanner teacher={teacher} batchId={batchId}/>}
-  {tab==='syllabus'&&<Syllabus courseId={id} lessons={lessons} teacher={teacher} batchId={batchId} onCreate={()=>{setNewSectionType('topic');setSectionAnchor(undefined);setLessonEdit(undefined);}} onEdit={l=>{setSectionAnchor(undefined);setLessonEdit(l);}} onQuiz={setWorkEdit} onFlashcards={(lesson,deckId)=>setFlashcardPlay({lesson,deckId})}/>}
+  {tab==='syllabus'&&<Syllabus onTransfer={row=>setCopy({row,table:'lessons'})} onTransferAll={setSyllabusTransfer} courseId={id} lessons={lessons} teacher={teacher} batchId={batchId} onCreate={()=>{setNewSectionType('topic');setSectionAnchor(undefined);setLessonEdit(undefined);}} onEdit={l=>{setSectionAnchor(undefined);setLessonEdit(l);}} onQuiz={setWorkEdit} onFlashcards={(lesson,deckId)=>setFlashcardPlay({lesson,deckId})}/>}
   {tab==='flashcards'&&<section className="weekly-notice-panel"><h2>Lesson flashcard sets</h2><p>Each set has its own title, practice session and completion tick.</p>{lessons.filter(l=>teacher||tasks.some(t=>t.kind==='flashcards'&&t.lessonId===l.id)).map(l=><section className="lesson-flashcard-sets" key={l.id}><div className="weekly-section-heading"><h3>{l.title}</h3>{teacher&&<button className="button small" onClick={()=>setFlashcardEdit({lesson:l})}>Add flashcard set</button>}</div>{tasks.filter(t=>t.kind==='flashcards'&&t.lessonId===l.id).map(taskRow)}</section>)}{!teacher&&!tasks.some(t=>t.kind==='flashcards')&&<p className="muted">No published flashcards yet.</p>}</section>}
   {tab==='announcements'&&<section className="weekly-notice-panel"><h2>Announcements</h2>{teacher&&<button className="button" onClick={()=>setAnnouncementEdit(undefined)}>Add announcement</button>}{announcements.map(a=><article className="module-announcement" key={a.id}><h3>{a.title}</h3><p className="preserve-lines">{a.body}</p>{teacher&&<button className="text-link" onClick={()=>setAnnouncementEdit(a)}>Edit</button>}</article>)}</section>}
   {tab==='schedule'&&<section className="weekly-notice-panel"><h2>Class schedule</h2>{teacher&&batchId&&<Link className="button" to={'/teacher/schedule?new=1&batch='+batchId}>Schedule class</Link>}<label className="check-line"><input type="checkbox" checked={showPast} onChange={e=>setShowPast(e.target.checked)}/>Show past classes</label>{sessions.map(s=><div className="weekly-resource" key={s.id}><CalendarDays size={20}/><div><strong>{s.title||data.lessons.find(l=>l.id===s.lessonId)?.title||delivery?.name}</strong><small>{readable(s.date)} · {s.time} · {s.duration} minutes · Sri Lanka time</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink className="button" url={s.zoomUrl}>Join class</OutLink>}{teacher&&<Link to={'/teacher/schedule?edit='+s.id}>Edit</Link>}</div>)}</section>}
@@ -170,6 +170,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
   {announcementEdit!==null&&<Editor table="announcements" row={announcementEdit||{id:uid('ANN-'),courseId:id,batchId,title:'',body:''}} isNew={!announcementEdit} onClose={()=>setAnnouncementEdit(null)}/>}
   {topicCopy&&<DuplicateTopic lessons={topicCopy} sourceBatchId={batchId} onClose={()=>setTopicCopy(null)}/>}
   {topicPublish&&<PublishTopic lessons={topicPublish} sourceBatchId={batchId} onClose={()=>setTopicPublish(null)}/>}
+  {syllabusTransfer&&<TransferActivity row={syllabusTransfer[0]} syllabusRows={syllabusTransfer} table="lessons" sourceBatchId={batchId} onClose={()=>setSyllabusTransfer(null)}/>}
   {copy&&<TransferActivity {...copy} sourceBatchId={batchId} onClose={()=>setCopy(null)}/>}
   {transferModule&&delivery&&<TransferModule module={delivery} onClose={()=>setTransferModule(false)}/>}
   {bulkAction&&selectedLessons.length>0&&<BulkLessonDialog action={bulkAction} lessons={selectedLessons} sourceBatchId={batchId} onClose={()=>setBulkAction(null)} onFinished={()=>{setBulkAction(null);setSelectedLessonIds(new Set());}}/>}

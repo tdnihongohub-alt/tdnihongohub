@@ -1,8 +1,9 @@
+import { syllabusDependencyLessons } from './syllabus-resources';
 import { useState } from 'react';
 import { useApp } from './store';
 import { assignmentAudienceFields } from './assignment-audience';
 import { quizCopyPlan } from './quiz-transfer';
-import { lessonCopyPlan } from './lesson-copy';
+import { lessonCopyPlan,lessonCopyConflicts } from './lesson-copy';
 import { prepareTransferDocuments } from './transfer-document-copies';
 import { copyStoredDocument } from './document-storage';
 import { transferPublicationPlan } from './transfer-publication';
@@ -14,7 +15,7 @@ import { uid } from './domain';
 import type { Row } from './domain';
 import './transfer-activity.css';
 
-export function TransferActivity({row,table,onClose,sourceBatchId}:{row:Row;table:'lessons'|'assignments';onClose:()=>void;sourceBatchId?:string}){
+export function TransferActivity({row,table,onClose,sourceBatchId,syllabusRows}:{row:Row;table:'lessons'|'assignments';onClose:()=>void;sourceBatchId?:string;syllabusRows?:Row[]}){
  const {data,batch,readLessonNote,notify,moveActivity}=useApp();
  const [course,setCourse]=useState(row.courseId);
  const [mode,setMode]=useState<'copy'|'move'>('copy');
@@ -24,12 +25,13 @@ export function TransferActivity({row,table,onClose,sourceBatchId}:{row:Row;tabl
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const toggle=(destination:QuizDestination)=>setSelected(previous=>previous.some(item=>item.courseId===destination.courseId&&item.batchId===destination.batchId)?previous.filter(item=>item.courseId!==destination.courseId||item.batchId!==destination.batchId):[...previous.filter(item=>item.courseId!==destination.courseId||!!item.batchId===!!destination.batchId),destination]);
+ const roots=syllabusRows?syllabusRows.map((item,index)=>({...item,syllabusOrder:index+1})):[row];
  const multi=mode==='copy';
- return <Modal title={multi?'Copy to courses and modules':'Move draft to course / module'} onClose={()=>{if(!busy)onClose();}}>
+ return <Modal title={multi?(syllabusRows?'Transfer syllabus · '+roots.length+' topics':'Copy to courses and modules'):'Move draft to course / module'} onClose={()=>{if(!busy)onClose();}}>
   <div className="pad"><p>{multi?'Choose several destinations, then publish now or keep drafts. Quizzes and assignments can also be scheduled. Lesson copies include recordings, materials, saved notes and linked activities. Student attempts and feedback stay with the original.':'Move this unpublished draft to another class.'}</p>
-   <label className="form-field">Action<select value={mode} onChange={e=>setMode(e.target.value as 'copy'|'move')}><option value="copy">Create draft copies</option>{!row.published&&!row.practiceSeriesId&&!(table==='lessons'&&data.flashcardDecks?.some(d=>d.lessonId===row.id||d.id===row.id))&&<option value="move">Move this draft</option>}</select></label>
+   <label className="form-field">Action<select value={mode} onChange={e=>setMode(e.target.value as 'copy'|'move')}><option value="copy">Create copies</option>{!row.inSyllabus&&!row.published&&!row.practiceSeriesId&&!(table==='lessons'&&data.flashcardDecks?.some(d=>d.lessonId===row.id||d.id===row.id))&&<option value="move">Move this draft</option>}</select></label>
   </div>
-  {multi?<form onSubmit={async event=>{event.preventDefault();setError('');setBusy(true);try{const note=table==='lessons'&&row.hasManagedNotes?await readLessonNote(row.id):null;const changes=table==='assignments'?quizCopyPlan(row,data,selected,()=>uid('ASN-')):lessonCopyPlan(row,data,note,selected,()=>uid('LES-'),()=>uid('ASN-'),sourceBatchId);const publication=transferPublicationPlan(changes,data,table,release,parseSriLanka(releaseTime),note);const fileCache=new Map<string,Blob>();const ready=await prepareTransferDocuments(publication,(url,scope)=>copyStoredDocument(url,scope,fileCache));await batch(ready);notify(`${selected.length} ${table==='lessons'?'lesson':row.kind==='form'?'quiz':'assignment'} ${selected.length===1?'copy':'copies'} ${release==='draft'?'saved as drafts':release==='schedule'?'scheduled':'published'}.`);onClose();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>
+  {multi?<form onSubmit={async event=>{event.preventDefault();setError('');setBusy(true);try{const conflicts=table==='lessons'?roots.flatMap(root=>lessonCopyConflicts(root,data,selected)):[];if(conflicts.length&&!confirm('This topic already exists in a selected destination. Do you want to create another copy?'))return;const note=table==='lessons'?await Promise.all(syllabusDependencyLessons(data,roots,sourceBatchId||row.batchId||'').filter(item=>item.hasManagedNotes).map(async item=>{const saved=await readLessonNote(item.id);if(!saved)throw Error('Saved topic notes could not be loaded.');return saved;})):null;const changes=table==='assignments'?quizCopyPlan(row,data,selected,()=>uid('ASN-')):lessonCopyPlan(row,data,note,selected,()=>uid('LES-'),()=>uid('ASN-'),sourceBatchId,undefined,conflicts.length>0,roots);const publication=transferPublicationPlan(changes,data,table,release,parseSriLanka(releaseTime),note);const fileCache=new Map<string,Blob>();const ready=await prepareTransferDocuments(publication,(url,scope)=>copyStoredDocument(url,scope,fileCache));await batch(ready);notify(`${selected.length} ${table==='lessons'?'lesson':row.kind==='form'?'quiz':'assignment'} ${selected.length===1?'copy':'copies'} ${release==='draft'?'saved as drafts':release==='schedule'?'scheduled':'published'}.`);onClose();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>
    <div className="form-body transfer-destinations"><label className="form-field">After copying<select value={release} onChange={event=>setRelease(event.target.value as TransferRelease)}><option value="publish">Publish now</option>{table==='assignments'&&<option value="schedule">Schedule release</option>}<option value="draft">Keep as drafts</option></select></label>{release==='schedule'&&<label className="form-field">Release date and time (Sri Lanka) *<input type="datetime-local" required value={releaseTime} onChange={event=>setReleaseTime(event.target.value)}/></label>}<p className="form-note">Copied quizzes and assignments start with no deadline. Linked activities that are drafts in the original stay drafts. Select “All course students” or one or more modules; originals stay in place.</p>
     {data.courses.filter(c=>c.active!==false).map(c=>{const modules=data.batches.filter(b=>b.courseId===c.id&&b.active);return <fieldset key={c.id} className="transfer-course"><legend>{c.title}</legend><label><input type="checkbox" checked={selected.some(item=>item.courseId===c.id&&!item.batchId)} onChange={()=>toggle({courseId:c.id,batchId:''})}/> All course students</label>{modules.map(b=><label key={b.id}><input type="checkbox" checked={selected.some(item=>item.courseId===c.id&&item.batchId===b.id)} onChange={()=>toggle({courseId:c.id,batchId:b.id})}/> {b.name}</label>)}</fieldset>;})}
     {error&&<div className="error" role="alert">{error}</div>}

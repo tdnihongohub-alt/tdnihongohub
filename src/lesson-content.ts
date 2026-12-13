@@ -1,3 +1,4 @@
+import { validateSyllabusResources } from './syllabus-resources';
 import { sectionTypes } from './weekly-learning';
 import { assignmentAppliesToBatch } from './assignment-audience';
 import { safeLink, validate, youtubeId } from './domain';
@@ -19,10 +20,11 @@ export function lessonContentPlan(data:Data,lesson:Row,newQuiz?:Row,note?:Row):{
  if(row.subtopics!==undefined&&(!Array.isArray(row.subtopics)||row.subtopics.length>50||row.subtopics.some((topic:unknown)=>typeof topic!=='string'||topic.length>300)))throw Error('Use up to 50 subtopics, with up to 300 characters each.');
  if(row.tutes&&(!Array.isArray(row.tutes)||row.tutes.length>20||row.tutes.some((t:any)=>!t.id||!String(t.title||'').trim()||!safeLink(t.url||''))))throw Error('Each tute needs a title and a valid worksheet link (up to 20 tutes).');
  if(row.batchId&&row.visibility==='public')throw Error('Batch-specific lessons must use the Enrolled students audience.');
+ validateSyllabusResources(row);
  if(row.inSyllabus!==undefined&&typeof row.inSyllabus!=='boolean')throw Error('Choose whether this topic belongs in the syllabus.');
  for(const [field,max] of [['syllabusReading',150],['syllabusRomaji',150],['syllabusMeaning',500],['syllabusMeaningEnglish',500]] as const)if(row[field]!==undefined&&(typeof row[field]!=='string'||row[field].length>max))throw Error(`Keep ${field} within ${max} characters.`);
  for(const field of ['syllabusNoteId','syllabusVideoId'])if(row[field]&&!linkedSyllabusLesson(row,field,[row,...data.lessons.filter(l=>l.id!==row.id)]))throw Error('Link syllabus resources from this course and module only.');
- if(row.syllabusQuizId&&!data.assignments.some(a=>a.id===row.syllabusQuizId&&a.kind==='form'&&a.courseId===row.courseId&&(!row.batchId?!a.batchId:assignmentAppliesToBatch(a,row.batchId))))throw Error('Choose a syllabus quiz for this course and module.');
+ for(const quizId of [...(row.syllabusQuizId?[row.syllabusQuizId]:[]),...(row.syllabusQuizIds||[])])if(!data.assignments.some(a=>a.id===quizId&&a.kind==='form'&&a.courseId===row.courseId&&(!row.batchId?!a.batchId:assignmentAppliesToBatch(a,row.batchId))))throw Error('Choose a syllabus quiz for this course and module.');
  if(row.recordingUrl&&!youtubeId(row.recordingUrl))throw Error('Paste a valid YouTube recording link, or leave it empty for Coming soon.');
  if(row.thumbnailUrl&&(!safeLink(row.thumbnailUrl)||!row.thumbnailUrl.startsWith('https://')))throw Error('Use an HTTPS image link for a custom thumbnail.');
  const changes:{table:Table;row:Row}[]=[];
