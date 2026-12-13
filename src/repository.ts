@@ -77,7 +77,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
  }
  const tasks=(['communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table,()=>{incomplete=true;})));
  if(identity?.verified){
-  for(const table of ['taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
+  for(const table of ['studyProgress','taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
   if(studentId){
    for(const table of ['submissionVersions','submissions','attendance','feeMonths','paymentClaims','payments'] as const)tasks.push(load(table,()=>readRows(table,where('studentId','==',studentId))));
    tasks.push(load('studentAlerts',()=>readRows('studentAlerts',where('studentId','==',studentId),where('audience','==','student'))));
@@ -94,6 +94,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
   if(activeStudent)tasks.push(load('communityLinks',()=>readRows('communityLinks',where('active','==',true),where('visibility','==','students'),where('batchId','==',''))));
   for(const module of data.batches.filter(b=>canOpenModule(data,studentId,b))){
    const batch=where('batchId','==',module.id),course=where('courseId','==',module.courseId);
+   tasks.push(load('studyPlans',()=>readRows('studyPlans',course,batch,where('published','==',true))));
    if(courseIds.has(module.courseId)){
     tasks.push(load('lessons',()=>readRows('lessons',course,batch,visible)));
     tasks.push(load('assignments',()=>readRows('assignments',course,batch,visible,released)));
@@ -114,7 +115,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
  if(incomplete)onIncomplete?.();
  return data;
 }
-const learningTables=new Set<Table>(['lessons','assignments','questions','courses','batches','enrollments','courseAccess','studentLinks','students','sessions','practiceSeries','announcements','payments','feeMonths','attendance','studentAlerts']);
+const learningTables=new Set<Table>(['studyPlans','lessons','assignments','questions','courses','batches','enrollments','courseAccess','studentLinks','students','sessions','practiceSeries','announcements','payments','feeMonths','attendance','studentAlerts']);
 const learningRevision=()=>({updatedAt:Date.now(),revision:uid()});
 export function subscribeLearningUpdates(onChange:()=>void,onError:(error:Error)=>void){
  if(!db)return ()=>{};

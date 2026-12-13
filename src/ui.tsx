@@ -4,9 +4,9 @@ import { changeFormField,teachingSelectionFields,teachingSelectionInitial,valida
 import { moduleColours } from './module-colour';
 import { openStoredDocument, storageBucket, uploadError } from './document-storage';
 import { storageFilePath } from './document-files';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { X, Plus, ArrowUpRight, Search, Check, ExternalLink } from 'lucide-react';
+import { Plus, ArrowUpRight, Search, Check, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useApp } from './store';
 import { safeLink, today, uid } from './domain';
@@ -19,7 +19,8 @@ export function Panel({title,description,action,children,className=''}:{title?:s
 export function Stat({label,value,detail,icon}:{label:string;value:ReactNode;detail?:string;icon?:ReactNode}){return <div className="stat"><div><span>{label}</span>{icon}</div><strong>{value}</strong>{detail&&<small>{detail}</small>}</div>;}
 export function OutLink({url,children,className='text-link'}:{url?:string;children:ReactNode;className?:string}){const {notify}=useApp();const href=safeLink(url||'');return href?<a className={className} href={href} target="_blank" rel="noopener noreferrer" onClick={e=>{if(storageFilePath(href,storageBucket)){e.preventDefault();void openStoredDocument(href).catch(err=>notify(uploadError(err)));}}}>{children}<ExternalLink size={13}/></a>:null;}
 export function SearchBox({value,onChange,placeholder='Search…'}:{value:string;onChange:(s:string)=>void;placeholder?:string}){return <label className="search-box"><Search size={16}/><input aria-label={placeholder} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></label>;}
-export function Modal({title,children,onClose}:{title:string;children:ReactNode;onClose:()=>void}){const dialog=useRef<HTMLDialogElement>(null);useEffect(()=>{dialog.current?.showModal();},[]);return <dialog ref={dialog} className="modal" onCancel={onClose} onClick={e=>{if(e.target===dialog.current)onClose();}}><div className="modal-heading"><h2>{title}</h2><button type="button" className="icon-button" onClick={onClose} aria-label="Close dialog"><X size={20}/></button></div>{children}</dialog>;}
+export { Modal } from './ModalWindow';
+import { Modal } from './ModalWindow';
 export type Field={name:string;label:string;type?:string;required?:boolean;options?:{value:string;label:string}[];wide?:boolean;help?:string;min?:number;max?:number;placeholder?:string;visible?:(values:Record<string,any>)=>boolean;choices?:(values:Record<string,any>)=>{value:string;label:string}[];disabled?:(values:Record<string,any>)=>boolean;reset?:string[]};
 const opts=(rows:Row[],label='title')=>[{value:'',label:'Select…'},...rows.map(r=>({value:r.id,label:r[label]||r.id}))];
 export function fieldsFor(table:Table,data:Data):Field[]{const course=opts(activeCourses(data));const batches=opts(['payments','feeMonths'].includes(table)?data.batches:activeModules(data),'name');const lessons=opts(data.lessons);const student=opts(data.students,'fullName');const select=(name:string,label:string,options:Field['options'],required=true):Field=>({name,label,type:'select',options,required});const bool=(name:string,label:string):Field=>({name,label,type:'checkbox'});const area=(name:string,label:string):Field=>({name,label,type:'textarea',wide:true});const text=(name:string,label:string,required=true,type='text'):Field=>({name,label,required,type});

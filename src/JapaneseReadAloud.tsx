@@ -5,7 +5,7 @@ import './japanese-read-aloud.css';
 export function japaneseSpeechLines(text:string){
  return text.split(/\n+/).map(line=>line.trim()).filter(line=>/[\u3040-\u30ff\u3400-\u9fff]/u.test(line)&&line.length>2);
 }
-export function JapaneseReadAloud({text}:{text:string}){
+export function JapaneseReadAloud({text,hideTranscript=false}:{text:string;hideTranscript?:boolean}){
  const [rate,setRate]=useState(.85),[message,setMessage]=useState(''),[active,setActive]=useState(-1);
  const lines=japaneseSpeechLines(text);
  useEffect(()=>()=>{window.speechSynthesis?.cancel();},[]);
@@ -25,5 +25,5 @@ export function JapaneseReadAloud({text}:{text:string}){
    window.speechSynthesis.speak(utterance);
   }
  }
- return <div className="japanese-read-aloud"><div className="actions"><button type="button" className="button small" onClick={()=>speak(0,true)}><Volume2 size={16}/>Listen in Japanese</button><button type="button" className="button small" onClick={stop}><Square size={14}/>Stop</button><label>Speed<select aria-label="Japanese reading speed" value={rate} onChange={event=>setRate(Number(event.target.value))}><option value={.65}>Slow</option><option value={.85}>Natural</option><option value={1}>Fast</option></select></label></div><details><summary>Listen to a line · {lines.length} lines</summary><div className="japanese-speech-lines">{lines.map((line,index)=><button className={active===index?'active':''} type="button" key={index} onClick={()=>speak(index)}><Volume2 size={14}/><span lang="ja">{line}</span></button>)}</div></details>{message&&<p role="status">{message}</p>}<small>Computer-read Japanese · voices depend on your device.</small></div>;
+ return <div className="japanese-read-aloud"><div className="actions"><button type="button" className="button small" onClick={()=>speak(0,true)}><Volume2 size={16}/>Listen in Japanese</button><button type="button" className="button small" onClick={stop}><Square size={14}/>Stop</button><label>Speed<select aria-label="Japanese reading speed" value={rate} onChange={event=>setRate(Number(event.target.value))}><option value={.65}>Slow</option><option value={.85}>Natural</option><option value={1}>Fast</option></select></label></div>{!hideTranscript&&<details><summary>Listen to a line · {lines.length} lines</summary><div className="japanese-speech-lines">{lines.map((line,index)=><button className={active===index?'active':''} type="button" key={index} onClick={()=>speak(index)}><Volume2 size={14}/><span lang="ja">{line}</span></button>)}</div></details>}{message&&<p role="status">{message}</p>}<small>Computer-read Japanese · voices depend on your device.</small></div>;
 }

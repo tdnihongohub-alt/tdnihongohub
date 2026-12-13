@@ -1,7 +1,7 @@
 import type { Row } from './domain';
 import { validateInlineImages } from './inline-images';
 import type { InlineImage } from './inline-images';
-export type FormQuestion={id:string;label:string;type:'short'|'long'|'choice'|'checkbox';required:boolean;options:string[];correctOption?:number;explanation?:string;images?:InlineImage[]};
+export type FormQuestion={id:string;label:string;type:'short'|'long'|'choice'|'checkbox';required:boolean;options:string[];correctOption?:number;explanation?:string;images?:InlineImage[];audioText?:string};
 export const usesQuestionResponses=(a:Row)=>a.kind==='form'||a.responseMode==='questions';
 export const sriLankaInput=(ms?:number)=>ms?new Date(ms+19800000).toISOString().slice(0,16):'';
 export const parseSriLanka=(value:string)=>value?Date.parse(`${value}:00+05:30`):0;
@@ -10,6 +10,7 @@ export const assignmentReleased=(a:Row,now=Date.now())=>!!a.published&&Number(a.
 export const assignmentClosed=(a:Row,now=Date.now())=>!!assignmentDeadline(a)&&now>assignmentDeadline(a)&&a.allowLate===false;
 export const scheduleLabel=(ms:number)=>ms?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(ms)):'Available anytime';
 export function validateSchedule(a:Row){
+ if((a.formQuestions||[]).some((question:FormQuestion)=>question.audioText!==undefined&&(typeof question.audioText!=='string'||question.audioText.length>3000)))throw Error('Keep listening text within 3,000 characters.');
  validateInlineImages([...(a.passageImages||[]),...(Array.isArray(a.formQuestions)?a.formQuestions.flatMap((q:FormQuestion)=>q.images||[]):[])]);
  if(!Number.isFinite(a.releaseAt)||a.releaseAt<0||!Number.isFinite(a.deadlineAt)||a.deadlineAt<0)throw Error('Choose a valid deadline and release time.');
  if(a.deadlineAt&&a.releaseAt&&a.deadlineAt<=a.releaseAt)throw Error('The deadline must be after the scheduled release.');

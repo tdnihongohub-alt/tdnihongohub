@@ -212,6 +212,26 @@ service cloud.firestore {
    allow list,write: if teacher();
   }
   match /practiceSeries/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
+  match /studyPlans/{id} {
+   allow read: if teacher() || (resource.data.published == true && (publicContent(resource.data) || (courseAllowed(resource.data.courseId) && batchAllowed(resource.data.batchId))));
+   allow write: if teacher();
+  }
+  match /studyProgress/{id} {
+   allow read: if teacher() || (verified() && resource.data.uid == request.auth.uid);
+   function validStudyProgress(){
+    let d=request.resource.data;
+    let plan=get(/databases/$(database)/documents/studyPlans/$(d.planId)).data;
+    return verified() && d.uid == request.auth.uid && id == d.uid + '_' + d.planId + '_' + d.date
+     && d.keys().hasOnly(['uid','planId','batchId','courseId','date','completed','updatedAt'])
+     && shortString(d.planId,200) && d.date is string && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+     && d.date >= plan.startDate && d.date < plan.examDate
+     && d.completed is list && d.completed.size() <= 5 && d.completed.hasOnly(['kanji','vocabulary','grammar','lessons','revision'])
+     && plan.batchId == d.batchId && plan.courseId == d.courseId && plan.published == true
+     && (publicContent(plan) || (courseAllowed(plan.courseId) && batchAllowed(plan.batchId)));
+   }
+   allow create,update: if validStudyProgress();
+   allow delete: if teacher();
+  }
   match /sessions/{id} { allow read: if teacher() || batchAllowed(resource.data.batchId); allow write: if teacher(); }
   match /assignments/{id} {
    allow get: if teacher() || (assignmentOpen(resource.data) && (publicContent(resource.data) || (assignmentAudience(resource.data) && courseAllowed(resource.data.courseId))));

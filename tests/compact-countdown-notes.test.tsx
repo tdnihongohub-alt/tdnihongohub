@@ -17,9 +17,9 @@ describe('compact countdown detail',()=>{
   expect(examTimer('2027-07-04',undefined,Date.parse('2027-07-03T23:59:00+05:30'))).toMatchObject({days:0,hours:0,minutes:1});
   expect(examTimer('2027-07-04','10:30',Date.parse('2027-07-04T10:31:00+05:30')).total).toBe(0);
  });
- it('offers browser full screen and close controls with all four time units',()=>{
+ it('offers full-screen window controls with all four time units',()=>{
   const html=renderToStaticMarkup(<ExamFullScreen exam={{id:'exam',title:'JLPT',examDate:'2027-07-04',examTime:'10:30'}} onClose={()=>{}}/>);
-  for(const text of ['Full screen','Close','days','hours','minutes','seconds','Sri Lanka time'])expect(html).toContain(text);
+  for(const text of ['Restore smaller window','Minimise window','Close','days','hours','minutes','seconds','Sri Lanka time'])expect(html).toContain(text);
  });
 });
 
