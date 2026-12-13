@@ -1,8 +1,8 @@
 import { alBookVocabulary,alVocabularyLessonTitles } from './al-book-vocabulary';
 import { alKanjiLessons } from './writing-al';
 /** All 26 book lessons, retaining stable IDs for the original activity cards. */
-export type ActivityWord={id:string;kanji:string;hiragana:string;meaning:string;english:string};
-export type ActivityVocabularyLesson={id:string;number:number;title:string;japanese:string;icon:string;words:ActivityWord[]};
+export type ActivityWord={id:string;kanji:string;hiragana:string;meaning:string;english:string;meaningLanguage?:string};
+export type ActivityVocabularyLesson={id:string;number:number;title:string;japanese:string;icon:string;words:ActivityWord[];level?:'n4'|'n5'|'al';kind?:'core'|'kanji-examples'};
 function lesson(number:number,title:string,japanese:string,icon:string,text:string):ActivityVocabularyLesson{
  const id='activity-'+number;
  return {id,number,title,japanese,icon,words:text.trim().split('\n').map((line,index)=>{

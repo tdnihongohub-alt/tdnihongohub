@@ -1,3 +1,4 @@
+import { n4Vocabulary,n4KanjiMaterials } from './n4-materials';
 import { adjectiveWords } from './al-kanji-vocabulary';
 import { additionalIAdjectives,additionalNaAdjectives,n5VerbVocabulary } from './n5-vocabulary';
 import { activityVocabulary } from './activity-vocabulary';
@@ -14,7 +15,7 @@ export const adjectiveVocabulary=[
  adjectiveLesson('adjective-i',27,'い形容詞 · Describing words','い形容詞','🌷',[...adjectiveWords.filter(word=>!word.word.endsWith('な')&&word.word!=='人気のある'),...additionalIAdjectives.filter(word=>!adjectiveWords.some(base=>base.word===word.word&&base.reading===word.reading))]),
  adjectiveLesson('adjective-na',28,'な形容詞 · Describing words','な形容詞・関連表現','🌼',[...adjectiveWords.filter(word=>word.word.endsWith('な')||word.word==='人気のある'),...additionalNaAdjectives.filter(word=>!adjectiveWords.some(base=>base.word===word.word&&base.reading===word.reading))]),
 ];
-export const publicVocabulary=[...activityVocabulary,...adjectiveVocabulary,...n5VerbVocabulary];
+export const publicVocabulary=[...activityVocabulary,...adjectiveVocabulary,...n5VerbVocabulary,...n4Vocabulary];
 
 export type CustomKanji={character:string;reading:string;meaning:string};
 export type CustomKana={character:string;reading:string;system:Exclude<WritingSystem,'kanji'>;kanaGroup:KanaGroup};
@@ -51,6 +52,7 @@ export function validateCustomKanji(entry:CustomKanji,existing:WritingCharacter[
  if(existing.some(item=>item.character===entry.character))throw Error('This Kanji is already in the selected lesson or study set.');
 }
 export function lessonKanji(group:ActivityVocabularyLesson,rows:Row[]):WritingCharacter[]{
+ if(group.level==='n4')return n4KanjiMaterials.filter(entry=>group.kind==='kanji-examples'?group.id==='n4-kanji-'+entry.month.toLowerCase():entry.examples.some(word=>group.words.some(item=>item.id===word.id))).map(entry=>({character:entry.character,reading:[entry.on,entry.kun].filter(value=>value!=='—').join(' / '),meaning:entry.meaning,system:'kanji' as const,level:'n4' as const,categories:[entry.month]}));
  if(group.number>26)return [];
  const source=alKanjiLessons.find(lesson=>lesson.number===group.number);
  if(!source)return [];

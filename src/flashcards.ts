@@ -1,5 +1,5 @@
 import type { Data,Row,Table } from './domain';
-export type KanjiCard={id:string;kanji:string;hiragana:string;meaning:string};
+export type KanjiCard={id:string;kanji:string;hiragana:string;meaning:string;meaningLanguage?:string};
 export const numberCards:KanjiCard[]=[['一','いち','එක'],['二','に','දෙක'],['三','さん','තුන'],['四','よん','හතර'],['五','ご','පහ'],['六','ろく','හය'],['七','なな','හත'],['八','はち','අට'],['九','きゅう','නවය'],['十','じゅう','දහය']].map(([kanji,hiragana,meaning],i)=>({id:'number-'+i,kanji,hiragana,meaning}));
 export function validateCards(cards:KanjiCard[],draft=false){
  if(!Array.isArray(cards)||!draft&&!cards.length||cards.length>100)throw Error('Add between 1 and 100 flashcards.');

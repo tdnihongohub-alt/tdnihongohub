@@ -12,7 +12,7 @@ describe('teacher-managed public vocabulary',()=>{
   expect(adjectiveVocabulary[0].words.find(word=>word.kanji==='温かい')?.hiragana).toBe('あたたかい');
   expect(adjectiveVocabulary[1].words.find(word=>word.kanji==='親切な')?.meaning).toContain('කරුණාවන්ත');
   expect(adjectiveVocabulary[0].words.some(word=>word.kanji==='親切な')).toBe(false);
-  expect(publicVocabulary).toHaveLength(32);
+  expect(publicVocabulary).toHaveLength(42);
   expect(adjectiveVocabulary[0].words.find(word=>word.kanji==='黄色い')?.meaning).toContain('කහ');
   expect(adjectiveVocabulary[1].words.find(word=>word.kanji==='明らかな')?.hiragana).toBe('あきらかな');
   expect(adjectiveVocabulary[1].words.some(word=>word.kanji==='同じな'||word.kanji==='病気な')).toBe(false);

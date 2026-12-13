@@ -10,7 +10,7 @@ export type StudyPlan=Row&{
  title:string;courseId:string;batchId:string;level:'N4'|'N5';examDate:string;expectedDate:boolean;
  startDate:string;revisionDays:number;studyDays:number[];kanji:string[];vocabulary:string[];grammar:string[];lessonIds:string[];
  targets:StudyTotals;covered:StudyTotals;practice:{listening:number;reading:number;grammar:number;kanji:number};practiceDay:number;
- published:boolean;weeklyNotes:Record<string,string>;resources:Record<string,string[]>;
+ vocabularyIds?:string[];vocabularySet?:string;published:boolean;weeklyNotes:Record<string,string>;resources:Record<string,string[]>;
 };
 export const zeroStudyTotals=():StudyTotals=>({kanji:0,vocabulary:0,grammar:0,lessons:0});
 export function studyWords(value:string){return [...new Set(value.split(/[\n,、\s]+/u).map(word=>word.trim()).filter(Boolean))];}
@@ -24,6 +24,7 @@ export function validateStudyPlan(plan:StudyPlan){
  if(!plan.studyDays.length||plan.studyDays.some(day=>!Number.isInteger(day)||day<0||day>6))throw Error('Choose at least one study day.');
  for(const key of studyMetrics)if(!Number.isInteger(plan.targets[key])||plan.targets[key]<0||plan.targets[key]>10000||!Number.isInteger(plan.covered[key])||plan.covered[key]<0||plan.covered[key]>plan.targets[key])throw Error('Use whole syllabus totals up to 10,000 and covered amounts within each total.');
  for(const key of ['listening','reading','grammar','kanji'] as const)if(!Number.isInteger(plan.practice[key])||plan.practice[key]<0||plan.practice[key]>100)throw Error('Use weekly practice targets from 0 to 100.');
+ if(plan.vocabularyIds?.length&&(plan.vocabularyIds.length!==plan.vocabulary.length||plan.targets.vocabulary>plan.vocabulary.length))throw Error('The linked vocabulary target must fit its word collection. Use the collection button again or edit the vocabulary list.');
  if(plan.kanji.length>10000||plan.vocabulary.length>10000||plan.grammar.length>10000||plan.lessonIds.length>1000)throw Error('Split this syllabus into smaller plans.');
  if(!plan.studyDays.includes(plan.practiceDay))throw Error('Choose a practice day that is also a study day.');
  if(studySchedule(plan).length===0)throw Error('There are no selected study days before revision starts.');
