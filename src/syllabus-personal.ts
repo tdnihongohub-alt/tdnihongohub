@@ -1,0 +1,2 @@
+export function syllabusPersonalKey(uid:string,courseId:string,batchId:string){return 'td-syllabus-personal-'+JSON.stringify([uid||'visitor',courseId,batchId]);}
+export function readSyllabusPersonal(key:string):{saved:string[];last:string}{try{const row=JSON.parse(localStorage.getItem(key)||'null');return {saved:Array.isArray(row?.saved)?row.saved.filter((id:unknown)=>typeof id==='string'):[],last:typeof row?.last==='string'?row.last:''};}catch{return {saved:[],last:''};}}
