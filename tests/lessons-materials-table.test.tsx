@@ -4,12 +4,13 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {MemoryRouter,Routes,Route} from 'react-router-dom';
 import {WeeklyClass} from '../src/WeeklyClass';
 import {AppContext} from '../src/store';
-import {emptyData} from '../src/domain';
-function render(teacher=false,uid='u',paidLocked=false){
+import {emptyData,type Data} from '../src/domain';
+function render(teacher=false,uid='u',paidLocked=false,prepare?:(data:Data)=>void){
  const data=emptyData();data.courses=[{id:'al',title:'A/L',active:true,published:true,access:'free'}];data.batches=[{id:'module',name:'This class',courseId:'al',active:true,access:'paid'}];data.students=[{id:'s',active:true}];data.enrollments=paidLocked?[]:[{id:'s_module',studentId:'s',batchId:'module',courseId:'al',status:'active'}];data.courseAccess=[{id:'access',studentId:'s',courseId:'al',active:true}];
  data.lessons=[{id:'lesson',title:'First lesson',courseId:'al',batchId:'module',module:'Grammar',weekNumber:1,notes:'Read this',published:true,tutes:[{id:'pdf',title:'Worksheet',url:'https://example.com/file.pdf'}]},{id:'other',courseId:'al',batchId:'private',title:'Another class secret',published:true}];
  data.taskProgress=[{id:'tick',uid:'u',batchId:'module',taskId:'notes:lesson',complete:true}];
  data.assignments=[{id:'q',courseId:'al',batchId:'module',lessonId:'lesson',kind:'form',title:'Related quiz',published:true,releaseAt:0},{id:'draft',courseId:'al',batchId:'module',lessonId:'lesson',kind:'form',title:'Teacher draft',published:false}];
+ prepare?.(data);
  return renderToStaticMarkup(<AppContext.Provider value={{data,identity:{uid,teacher,verified:true},studentId:'s',notify:()=>{},batch:async()=>{}} as any}><MemoryRouter initialEntries={['/student/course/al?batch=module']}><Routes><Route path="/student/course/:id" element={<WeeklyClass teacher={teacher}/>}/></Routes></MemoryRouter></AppContext.Provider>);
 }
 describe('Lessons and materials table',()=>{
@@ -23,5 +24,29 @@ describe('Lessons and materials table',()=>{
  });
  it('keeps the paid module locked before rendering the table',()=>{
   const html=render(false,'u',true);expect(html).toContain('PAID MODULE · TEACHER ASSIGNED');expect(html).not.toContain('Lessons and materials table');expect(html).not.toContain('First lesson');
+ });
+ it('merges a week into one row with all its resources, unique quizzes and combined progress',()=>{
+  const html=render(false,'u',false,data=>{
+   data.lessons.push(...[
+    {id:'anchor',title:'New Year topic',weekTitle:'Culture festivals',quizId:'new-year-quiz'},
+    {id:'video',title:'New Year recording',recordingUrl:'https://youtu.be/abcdefghijk'},
+    {id:'note',title:'New Year notes',notes:'Notes for New Year'},
+   ].map(row=>({...row,courseId:'al',batchId:'module',weekNumber:2,published:true})));
+   data.taskProgress.push({id:'new-year-tick',uid:'u',batchId:'module',taskId:'notes:note',complete:true});
+   data.assignments.push({id:'new-year-quiz',title:'New Year quiz',courseId:'al',batchId:'module',lessonId:'video',kind:'form',published:true,releaseAt:0});
+  });
+  expect(html.match(/data-section="Week:2"/g)).toHaveLength(1);
+  const row=html.slice(html.indexOf('data-section="Week:2"')).split('</tr>')[0];
+  for(const title of ['New Year topic','New Year recording','New Year notes'])expect(row).toContain(title);
+  expect(row).toContain('Complete all materials: Week 2');expect(row).toContain('aria-checked="mixed"');expect(row).toContain('1 / 2');
+  expect(row.match(/New Year quiz/g)).toHaveLength(1);expect(row).not.toContain('Materials coming soon');
+ });
+ it('keeps weeks and categories separate even when their numbers match',()=>{
+  const html=render(false,'u',false,data=>{
+   data.lessons.push({id:'category',courseId:'al',batchId:'module',title:'Separate category',sectionType:'category',weekNumber:1,published:true,notes:'Category notes'});
+  });
+  expect(html).toContain('data-section="Week:1"');expect(html).toContain('data-section="Category:1"');
+  const row=html.slice(html.indexOf('data-section="Week:1"')).split('</tr>')[0];
+  expect(row).not.toContain('Separate category');
  });
 });
