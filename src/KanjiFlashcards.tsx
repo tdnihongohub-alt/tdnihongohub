@@ -31,7 +31,7 @@ export function FlashcardPractice({deck}:{deck:Row}){
  const [picked,setPicked]=useState<string|null|undefined>(),[until,setUntil]=useState(0),[clock,setClock]=useState(Date.now());
  const seconds=Number(deck.secondsPerCard)||0,card=order[index],finished=started&&index>=order.length;
  const [options,setOptions]=useState<string[]>([]);
- const vocabulary=deck.cardType==='vocabulary',meaningLabel=deck.meaningLabel||'Sinhala';
+ const vocabulary=deck.cardType==='vocabulary',meaningLabel=deck.meaningLabel||((deck.cards||[]).some((word:KanjiCard)=>word.meaningLanguage==='en')?'Meaning':'Sinhala');
  const round=card?vocabularyRound(order,card,mode,index):null;
  const correct=answers.filter(a=>a.correct).length;
  useEffect(()=>{

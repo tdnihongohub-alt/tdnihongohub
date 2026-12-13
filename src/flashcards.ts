@@ -6,7 +6,7 @@ export function validateCards(cards:KanjiCard[],draft=false){
  const ids=new Set<string>();
  return cards.map(c=>{
   if(!c.id||ids.has(c.id))throw Error('Each flashcard needs a unique ID.');ids.add(c.id);
-  const card={id:c.id,kanji:String(c.kanji||'').trim(),hiragana:String(c.hiragana||'').trim(),meaning:String(c.meaning||'').trim()};
+  const card={id:c.id,kanji:String(c.kanji||'').trim(),hiragana:String(c.hiragana||'').trim(),meaning:String(c.meaning||'').trim(),...(c.meaningLanguage==='en'?{meaningLanguage:'en'}:{})};
   if(!draft&&(!card.kanji||!card.hiragana||!card.meaning))throw Error('Each card needs kanji, a hiragana reading and a Sinhala meaning.');
   if(card.kanji.length>40||card.hiragana.length>100||card.meaning.length>200)throw Error('Keep kanji within 40 characters, readings within 100 and meanings within 200.');
   return card;
