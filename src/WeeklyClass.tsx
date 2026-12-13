@@ -1,3 +1,4 @@
+import { withGrammarSyllabus } from './jlpt-grammar';
 import { StudyPlanner } from './StudyPlanner';
 import { populatedModuleTabs } from './module-tabs';
 import { CopyFlashcardLink } from './CopyFlashcardLink';
@@ -71,7 +72,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const flat=delivery?.learningLayout==='flat';
  const weekly=!flat&&groups.length>0&&groups.every(g=>g.label==='Week');
  const requested=params.get('tab')||'weeks',requestedTab=requested==='homework'?'assignments':requested==='culture'?'weeks':requested;
- const populated=populatedModuleTabs(data,id,batchId,lessons,tasks,studentId);
+ const populated=populatedModuleTabs(data,id,batchId,lessons,tasks,studentId);if(withGrammarSyllabus([],id).length&&!populated.includes('syllabus'))populated.push('syllabus');
  const tab=teacher||populated.includes(requestedTab)?requestedTab:populated[0]||'weeks';
  const flatList=tab!=='weeks'||(!cultureModule&&flat);
  const shown=tasks.filter(task=>tab==='weeks'&&task.kind!=='assignment'||tab==='recordings'&&task.kind==='recording'||tab==='assignments'&&task.kind==='assignment'&&task.row.kind!=='form'||tab==='quizzes'&&task.kind==='assignment'&&task.row.kind==='form'||tab==='tutes'&&['material','notes'].includes(task.kind));
@@ -156,7 +157,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
    {!sorted.length&&!teacher&&<Empty title="No published activities yet"/>}
   </>}
   {tab==='study'&&<StudyPlanner teacher={teacher} batchId={batchId}/>}
-  {tab==='syllabus'&&<Syllabus lessons={lessons} teacher={teacher} batchId={batchId} onCreate={()=>{setNewSectionType('topic');setSectionAnchor(undefined);setLessonEdit(undefined);}} onEdit={l=>{setSectionAnchor(undefined);setLessonEdit(l);}} onQuiz={setWorkEdit} onFlashcards={(lesson,deckId)=>setFlashcardPlay({lesson,deckId})}/>}
+  {tab==='syllabus'&&<Syllabus courseId={id} lessons={lessons} teacher={teacher} batchId={batchId} onCreate={()=>{setNewSectionType('topic');setSectionAnchor(undefined);setLessonEdit(undefined);}} onEdit={l=>{setSectionAnchor(undefined);setLessonEdit(l);}} onQuiz={setWorkEdit} onFlashcards={(lesson,deckId)=>setFlashcardPlay({lesson,deckId})}/>}
   {tab==='flashcards'&&<section className="weekly-notice-panel"><h2>Lesson flashcard sets</h2><p>Each set has its own title, practice session and completion tick.</p>{lessons.filter(l=>teacher||tasks.some(t=>t.kind==='flashcards'&&t.lessonId===l.id)).map(l=><section className="lesson-flashcard-sets" key={l.id}><div className="weekly-section-heading"><h3>{l.title}</h3>{teacher&&<button className="button small" onClick={()=>setFlashcardEdit({lesson:l})}>Add flashcard set</button>}</div>{tasks.filter(t=>t.kind==='flashcards'&&t.lessonId===l.id).map(taskRow)}</section>)}{!teacher&&!tasks.some(t=>t.kind==='flashcards')&&<p className="muted">No published flashcards yet.</p>}</section>}
   {tab==='announcements'&&<section className="weekly-notice-panel"><h2>Announcements</h2>{teacher&&<button className="button" onClick={()=>setAnnouncementEdit(undefined)}>Add announcement</button>}{announcements.map(a=><article className="module-announcement" key={a.id}><h3>{a.title}</h3><p className="preserve-lines">{a.body}</p>{teacher&&<button className="text-link" onClick={()=>setAnnouncementEdit(a)}>Edit</button>}</article>)}</section>}
   {tab==='schedule'&&<section className="weekly-notice-panel"><h2>Class schedule</h2>{teacher&&batchId&&<Link className="button" to={'/teacher/schedule?new=1&batch='+batchId}>Schedule class</Link>}<label className="check-line"><input type="checkbox" checked={showPast} onChange={e=>setShowPast(e.target.checked)}/>Show past classes</label>{sessions.map(s=><div className="weekly-resource" key={s.id}><CalendarDays size={20}/><div><strong>{s.title||data.lessons.find(l=>l.id===s.lessonId)?.title||delivery?.name}</strong><small>{readable(s.date)} · {s.time} · {s.duration} minutes · Sri Lanka time</small></div>{s.status==='cancelled'?<Badge>Cancelled</Badge>:<OutLink className="button" url={s.zoomUrl}>Join class</OutLink>}{teacher&&<Link to={'/teacher/schedule?edit='+s.id}>Edit</Link>}</div>)}</section>}
