@@ -1,0 +1,4469 @@
+[
+  {
+    "id": "TB-G12-C24-Ufront-P1",
+    "title": "G12 · Source information and contents · Part 1",
+    "grade": 12,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "printedPages": [
+      -13,
+      -10
+    ],
+    "tags": [],
+    "confidence": 66,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C24-Ufront-P5",
+    "title": "G12 · Source information and contents · Part 2",
+    "grade": 12,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "printedPages": [
+      -9,
+      -6
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Culture"
+    ],
+    "confidence": 91,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C24-Ufront-P9",
+    "title": "G12 · Source information and contents · Part 3",
+    "grade": 12,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "printedPages": [
+      -5,
+      -2
+    ],
+    "tags": [
+      "Writing",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C24-Ufront-P13",
+    "title": "G12 · Source information and contents · Part 4",
+    "grade": 12,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      13,
+      14
+    ],
+    "printedPages": [
+      -1,
+      0
+    ],
+    "tags": [],
+    "confidence": 31,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-Uintro-P15",
+    "title": "G12 · あなたと私 · Introduction",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "intro",
+    "pages": [
+      15
+    ],
+    "printedPages": [
+      1,
+      1
+    ],
+    "tags": [],
+    "confidence": 92,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-U1-P16",
+    "title": "G12 · 教室の言葉",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "1",
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "printedPages": [
+      2,
+      4
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-U2-P19",
+    "title": "G12 · 私はサチニです",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "2",
+    "pages": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "printedPages": [
+      5,
+      8
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-U3-P23",
+    "title": "G12 · 水泳が好きです",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "3",
+    "pages": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "printedPages": [
+      9,
+      12
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-U4-P27",
+    "title": "G12 · 何才ですか",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "4",
+    "pages": [
+      27,
+      28,
+      29
+    ],
+    "printedPages": [
+      13,
+      15
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C1-U5-P30",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 1,
+    "chapterTitle": "Chapter 1 · あなたと私",
+    "unit": "5",
+    "pages": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "printedPages": [
+      16,
+      19
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-Uintro-P34",
+    "title": "G12 · 教室の中で · Introduction",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "intro",
+    "pages": [
+      34
+    ],
+    "printedPages": [
+      20,
+      20
+    ],
+    "tags": [],
+    "confidence": 94,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-U1-P35",
+    "title": "G12 · それは何ですか",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "1",
+    "pages": [
+      35,
+      36,
+      37,
+      38
+    ],
+    "printedPages": [
+      21,
+      24
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-U2-P39",
+    "title": "G12 · ぼうしはどこですか",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "2",
+    "pages": [
+      39,
+      40,
+      41,
+      42
+    ],
+    "printedPages": [
+      25,
+      28
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Kaiwa",
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-U3-P43",
+    "title": "G12 · あのかばんは誰のですか",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "3",
+    "pages": [
+      43,
+      44,
+      45,
+      46
+    ],
+    "printedPages": [
+      29,
+      32
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-U4-P47",
+    "title": "G12 · 辞書はどこにありますか",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "4",
+    "pages": [
+      47,
+      48,
+      49,
+      50
+    ],
+    "printedPages": [
+      33,
+      36
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C2-U5-P51",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 2,
+    "chapterTitle": "Chapter 2 · 教室の中で",
+    "unit": "5",
+    "pages": [
+      51,
+      52,
+      53
+    ],
+    "printedPages": [
+      37,
+      39
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Model texts",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-Uintro-P54",
+    "title": "G12 · 毎日の生活 · Introduction",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "intro",
+    "pages": [
+      54
+    ],
+    "printedPages": [
+      40,
+      40
+    ],
+    "tags": [],
+    "confidence": 93,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U1-P55",
+    "title": "G12 · 今、何時ですか",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "1",
+    "pages": [
+      55,
+      56,
+      57,
+      58
+    ],
+    "printedPages": [
+      41,
+      44
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U2-P59",
+    "title": "G12 · 食べます、行きます",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "2",
+    "pages": [
+      59,
+      60,
+      61,
+      62
+    ],
+    "printedPages": [
+      45,
+      48
+    ],
+    "tags": [
+      "Writing",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Kaiwa"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U3-P63",
+    "title": "G12 · 7時間ぐらい寝ます · Part 1",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "3",
+    "pages": [
+      63,
+      64,
+      65,
+      66
+    ],
+    "printedPages": [
+      49,
+      52
+    ],
+    "tags": [
+      "Kaiwa",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U3-P67",
+    "title": "G12 · 7時間ぐらい寝ます · Part 2",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "3",
+    "pages": [
+      67,
+      68
+    ],
+    "printedPages": [
+      53,
+      54
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Model texts",
+      "Writing"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U4-P69",
+    "title": "G12 · 8時から2時まで勉強します",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "4",
+    "pages": [
+      69,
+      70,
+      71,
+      72
+    ],
+    "printedPages": [
+      55,
+      58
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing",
+      "Culture"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U5-P73",
+    "title": "G12 · あまり好きじゃありません",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "5",
+    "pages": [
+      73,
+      74,
+      75,
+      76
+    ],
+    "printedPages": [
+      59,
+      62
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Writing",
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C3-U6-P77",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 3,
+    "chapterTitle": "Chapter 3 · 毎日の生活",
+    "unit": "6",
+    "pages": [
+      77,
+      78
+    ],
+    "printedPages": [
+      63,
+      64
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Writing",
+      "Kaiwa"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-Uintro-P79",
+    "title": "G12 · お出かけ · Introduction",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "intro",
+    "pages": [
+      79
+    ],
+    "printedPages": [
+      65,
+      65
+    ],
+    "tags": [],
+    "confidence": 93,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U1-P80",
+    "title": "G12 · みかんを3つください · Part 1",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "1",
+    "pages": [
+      80,
+      81,
+      82,
+      83
+    ],
+    "printedPages": [
+      66,
+      69
+    ],
+    "tags": [
+      "Kaiwa",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U1-P84",
+    "title": "G12 · みかんを3つください · Part 2",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "1",
+    "pages": [
+      84,
+      85
+    ],
+    "printedPages": [
+      70,
+      71
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Kaiwa"
+    ],
+    "confidence": 85,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U2-P86",
+    "title": "G12 · この赤いりんごは苦いです · Part 1",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "2",
+    "pages": [
+      86,
+      87,
+      88,
+      89
+    ],
+    "printedPages": [
+      72,
+      75
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U2-P90",
+    "title": "G12 · この赤いりんごは苦いです · Part 2",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "2",
+    "pages": [
+      90,
+      91
+    ],
+    "printedPages": [
+      76,
+      77
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U3-P92",
+    "title": "G12 · あれも、これも · Part 1",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "3",
+    "pages": [
+      92,
+      93,
+      94,
+      95
+    ],
+    "printedPages": [
+      78,
+      81
+    ],
+    "tags": [
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U3-P96",
+    "title": "G12 · あれも、これも · Part 2",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "3",
+    "pages": [
+      96
+    ],
+    "printedPages": [
+      82,
+      82
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U4-P97",
+    "title": "G12 · いくらですか",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "4",
+    "pages": [
+      97,
+      98,
+      99,
+      100
+    ],
+    "printedPages": [
+      83,
+      86
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C4-U5-P101",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 4,
+    "chapterTitle": "Chapter 4 · お出かけ",
+    "unit": "5",
+    "pages": [
+      101,
+      102,
+      103
+    ],
+    "printedPages": [
+      87,
+      89
+    ],
+    "tags": [
+      "Vocabulary",
+      "Culture",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-Uintro-P104",
+    "title": "G12 · お休みの日 · Introduction",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "intro",
+    "pages": [
+      104
+    ],
+    "printedPages": [
+      90,
+      90
+    ],
+    "tags": [],
+    "confidence": 87,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U1-P105",
+    "title": "G12 · 休みはいつですか · Part 1",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "1",
+    "pages": [
+      105,
+      106,
+      107,
+      108
+    ],
+    "printedPages": [
+      91,
+      94
+    ],
+    "tags": [
+      "Culture",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U1-P109",
+    "title": "G12 · 休みはいつですか · Part 2",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "1",
+    "pages": [
+      109
+    ],
+    "printedPages": [
+      95,
+      95
+    ],
+    "tags": [
+      "Practice & comprehension"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U2-P110",
+    "title": "G12 · 昨日キャンディーへ友達と行きました · Part 1",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "2",
+    "pages": [
+      110,
+      111,
+      112,
+      113
+    ],
+    "printedPages": [
+      96,
+      99
+    ],
+    "tags": [
+      "Kaiwa",
+      "Writing",
+      "Model texts",
+      "Culture",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U2-P114",
+    "title": "G12 · 昨日キャンディーへ友達と行きました · Part 2",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "2",
+    "pages": [
+      114
+    ],
+    "printedPages": [
+      100,
+      100
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension"
+    ],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U3-P115",
+    "title": "G12 · 楽しかったです",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "3",
+    "pages": [
+      115,
+      116,
+      117,
+      118
+    ],
+    "printedPages": [
+      101,
+      104
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U4-P119",
+    "title": "G12 · 一緒に買い物しませんか",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "4",
+    "pages": [
+      119,
+      120,
+      121,
+      122
+    ],
+    "printedPages": [
+      105,
+      108
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U5-P123",
+    "title": "G12 · ブラッシュアップ · Part 1",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "5",
+    "pages": [
+      123,
+      124,
+      125,
+      126
+    ],
+    "printedPages": [
+      109,
+      112
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C5-U5-P127",
+    "title": "G12 · ブラッシュアップ · Part 2",
+    "grade": 12,
+    "chapter": 5,
+    "chapterTitle": "Chapter 5 · お休みの日",
+    "unit": "5",
+    "pages": [
+      127
+    ],
+    "printedPages": [
+      113,
+      113
+    ],
+    "tags": [
+      "Writing"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-Uintro-P128",
+    "title": "G12 · 楽しい授業 · Introduction",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "intro",
+    "pages": [
+      128
+    ],
+    "printedPages": [
+      114,
+      114
+    ],
+    "tags": [],
+    "confidence": 92,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U1-P129",
+    "title": "G12 · て形",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "1",
+    "pages": [
+      129,
+      130,
+      131
+    ],
+    "printedPages": [
+      115,
+      117
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U2-P132",
+    "title": "G12 · お願いします",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "2",
+    "pages": [
+      132,
+      133,
+      134,
+      135
+    ],
+    "printedPages": [
+      118,
+      121
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing",
+      "Kaiwa"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U3-P136",
+    "title": "G12 · 大きく書きます",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "3",
+    "pages": [
+      136,
+      137,
+      138
+    ],
+    "printedPages": [
+      122,
+      124
+    ],
+    "tags": [
+      "Writing",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U4-P139",
+    "title": "G12 · 背も高くて",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "4",
+    "pages": [
+      139,
+      140,
+      141
+    ],
+    "printedPages": [
+      125,
+      127
+    ],
+    "tags": [
+      "Vocabulary",
+      "Writing",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U5-P142",
+    "title": "G12 · 会話・活動",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "5",
+    "pages": [
+      142,
+      143,
+      144
+    ],
+    "printedPages": [
+      128,
+      130
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Grammar",
+      "Writing",
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C6-U6-P145",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 6,
+    "chapterTitle": "Chapter 6 · 楽しい授業",
+    "unit": "6",
+    "pages": [
+      145,
+      146
+    ],
+    "printedPages": [
+      131,
+      132
+    ],
+    "tags": [
+      "Vocabulary",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 74,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-Uintro-P147",
+    "title": "G12 · 第7章 · Introduction",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "intro",
+    "pages": [
+      147
+    ],
+    "printedPages": [
+      133,
+      133
+    ],
+    "tags": [],
+    "confidence": 90,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-U1-P148",
+    "title": "G12 · 言えたことがあります",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "1",
+    "pages": [
+      148,
+      149,
+      150
+    ],
+    "printedPages": [
+      134,
+      136
+    ],
+    "tags": [
+      "Writing",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-U2-P151",
+    "title": "G12 · あつい経験",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "2",
+    "pages": [
+      151,
+      152,
+      153,
+      154
+    ],
+    "printedPages": [
+      137,
+      140
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-U3-P155",
+    "title": "G12 · 旅行・経験",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "3",
+    "pages": [
+      155,
+      156,
+      157,
+      158
+    ],
+    "printedPages": [
+      141,
+      144
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing",
+      "Culture"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-U4-P159",
+    "title": "G12 · 旅行の思い出",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "4",
+    "pages": [
+      159,
+      160,
+      161,
+      162
+    ],
+    "printedPages": [
+      145,
+      148
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C7-U5-P163",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 7,
+    "chapterTitle": "Chapter 7 · 第7章",
+    "unit": "5",
+    "pages": [
+      163,
+      164,
+      165,
+      166
+    ],
+    "printedPages": [
+      149,
+      152
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-Uintro-P167",
+    "title": "G12 · 第8章 · Introduction",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "intro",
+    "pages": [
+      167
+    ],
+    "printedPages": [
+      153,
+      153
+    ],
+    "tags": [],
+    "confidence": 94,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U1-P168",
+    "title": "G12 · 辞書形を楽しもう",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "1",
+    "pages": [
+      168,
+      169,
+      170
+    ],
+    "printedPages": [
+      154,
+      156
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing",
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U2-P171",
+    "title": "G12 · 趣味は何ですか",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "2",
+    "pages": [
+      171,
+      172,
+      173,
+      174
+    ],
+    "printedPages": [
+      157,
+      160
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing",
+      "Culture"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U3-P175",
+    "title": "G12 · 友達はあの人です",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "3",
+    "pages": [
+      175,
+      176,
+      177,
+      178
+    ],
+    "printedPages": [
+      161,
+      164
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Kaiwa",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U4-P179",
+    "title": "G12 · は・か・と・だけ・から · Part 1",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "4",
+    "pages": [
+      179,
+      180,
+      181,
+      182
+    ],
+    "printedPages": [
+      165,
+      168
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U4-P183",
+    "title": "G12 · は・か・と・だけ・から · Part 2",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "4",
+    "pages": [
+      183,
+      184,
+      185,
+      186
+    ],
+    "printedPages": [
+      169,
+      172
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U4-P187",
+    "title": "G12 · は・か・と・だけ・から · Part 3",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "4",
+    "pages": [
+      187,
+      188
+    ],
+    "printedPages": [
+      173,
+      174
+    ],
+    "tags": [
+      "Culture"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C8-U5-P189",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 8,
+    "chapterTitle": "Chapter 8 · 第8章",
+    "unit": "5",
+    "pages": [
+      189,
+      190
+    ],
+    "printedPages": [
+      175,
+      176
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Model texts",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 85,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-Uintro-P191",
+    "title": "G12 · 第9章 · Introduction",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "intro",
+    "pages": [
+      191
+    ],
+    "printedPages": [
+      177,
+      177
+    ],
+    "tags": [],
+    "confidence": 90,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U1-P192",
+    "title": "G12 · ない形クイズ",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "1",
+    "pages": [
+      192,
+      193,
+      194
+    ],
+    "printedPages": [
+      178,
+      180
+    ],
+    "tags": [
+      "Vocabulary",
+      "Writing",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U2-P195",
+    "title": "G12 · 夜遅くまでテレビを見ないでください",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "2",
+    "pages": [
+      195,
+      196,
+      197
+    ],
+    "printedPages": [
+      181,
+      183
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U3-P198",
+    "title": "G12 · お客さんは国が大きいです · Part 1",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "3",
+    "pages": [
+      198,
+      199,
+      200,
+      201
+    ],
+    "printedPages": [
+      184,
+      187
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U3-P202",
+    "title": "G12 · お客さんは国が大きいです · Part 2",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "3",
+    "pages": [
+      202,
+      203
+    ],
+    "printedPages": [
+      188,
+      189
+    ],
+    "tags": [
+      "Practice & comprehension"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U4-P204",
+    "title": "G12 · あしたは電車で来ない",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "4",
+    "pages": [
+      204,
+      205,
+      206,
+      207
+    ],
+    "printedPages": [
+      190,
+      193
+    ],
+    "tags": [
+      "Vocabulary",
+      "Grammar",
+      "Model texts",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C9-U5-P208",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 9,
+    "chapterTitle": "Chapter 9 · 第9章",
+    "unit": "5",
+    "pages": [
+      208,
+      209
+    ],
+    "printedPages": [
+      194,
+      195
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-Uintro-P210",
+    "title": "G12 · 第10章 · Introduction",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "intro",
+    "pages": [
+      210
+    ],
+    "printedPages": [
+      196,
+      196
+    ],
+    "tags": [],
+    "confidence": 93,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U1-P211",
+    "title": "G12 · 赤くて丸い物",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "1",
+    "pages": [
+      211,
+      212,
+      213,
+      214
+    ],
+    "printedPages": [
+      197,
+      200
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U2-P215",
+    "title": "G12 · どうするつもり？",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "2",
+    "pages": [
+      215,
+      216,
+      217
+    ],
+    "printedPages": [
+      201,
+      203
+    ],
+    "tags": [
+      "Vocabulary",
+      "Writing",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U3-P218",
+    "title": "G12 · 友達のこと、私のこと · Part 1",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "3",
+    "pages": [
+      218,
+      219,
+      220,
+      221
+    ],
+    "printedPages": [
+      204,
+      207
+    ],
+    "tags": [
+      "Grammar",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U3-P222",
+    "title": "G12 · 友達のこと、私のこと · Part 2",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "3",
+    "pages": [
+      222
+    ],
+    "printedPages": [
+      208,
+      208
+    ],
+    "tags": [],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U4-P223",
+    "title": "G12 · 私に手紙をください",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "4",
+    "pages": [
+      223,
+      224,
+      225,
+      226
+    ],
+    "printedPages": [
+      209,
+      212
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C10-U5-P227",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 10,
+    "chapterTitle": "Chapter 10 · 第10章",
+    "unit": "5",
+    "pages": [
+      227,
+      228,
+      229
+    ],
+    "printedPages": [
+      213,
+      215
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-Uintro-P230",
+    "title": "G12 · 高校生活 · Introduction",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "intro",
+    "pages": [
+      230
+    ],
+    "printedPages": [
+      216,
+      216
+    ],
+    "tags": [],
+    "confidence": 90,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U1-P231",
+    "title": "G12 · どんな順番？ · Part 1",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "1",
+    "pages": [
+      231,
+      232,
+      233,
+      234
+    ],
+    "printedPages": [
+      217,
+      220
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U1-P235",
+    "title": "G12 · どんな順番？ · Part 2",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "1",
+    "pages": [
+      235
+    ],
+    "printedPages": [
+      221,
+      221
+    ],
+    "tags": [],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U2-P236",
+    "title": "G12 · 何ですか · Part 1",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "2",
+    "pages": [
+      236,
+      237,
+      238,
+      239
+    ],
+    "printedPages": [
+      222,
+      225
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U2-P240",
+    "title": "G12 · 何ですか · Part 2",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "2",
+    "pages": [
+      240,
+      241
+    ],
+    "printedPages": [
+      226,
+      227
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U3-P242",
+    "title": "G12 · と思いますか",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "3",
+    "pages": [
+      242,
+      243,
+      244,
+      245
+    ],
+    "printedPages": [
+      228,
+      231
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Writing",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U4-P246",
+    "title": "G12 · 昔、今、未来",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "4",
+    "pages": [
+      246,
+      247,
+      248,
+      249
+    ],
+    "printedPages": [
+      232,
+      235
+    ],
+    "tags": [
+      "Vocabulary",
+      "Culture",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C11-U5-P250",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 11,
+    "chapterTitle": "Chapter 11 · 高校生活",
+    "unit": "5",
+    "pages": [
+      250,
+      251,
+      252
+    ],
+    "printedPages": [
+      236,
+      238
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Writing",
+      "Vocabulary"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-Uintro-P253",
+    "title": "G12 · スリランカと日本 · Introduction",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "intro",
+    "pages": [
+      253
+    ],
+    "printedPages": [
+      239,
+      239
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U1-P254",
+    "title": "G12 · いいことありますように",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "1",
+    "pages": [
+      254,
+      255,
+      256,
+      257
+    ],
+    "printedPages": [
+      240,
+      243
+    ],
+    "tags": [
+      "Culture",
+      "Model texts",
+      "Practice & comprehension",
+      "Writing",
+      "Vocabulary",
+      "Grammar"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U2-P258",
+    "title": "G12 · それはいつ？",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "2",
+    "pages": [
+      258,
+      259,
+      260,
+      261
+    ],
+    "printedPages": [
+      244,
+      247
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Vocabulary",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U3-P262",
+    "title": "G12 · 有名なところ · Part 1",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "3",
+    "pages": [
+      262,
+      263,
+      264,
+      265
+    ],
+    "printedPages": [
+      248,
+      251
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Writing",
+      "Model texts",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U3-P266",
+    "title": "G12 · 有名なところ · Part 2",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "3",
+    "pages": [
+      266
+    ],
+    "printedPages": [
+      252,
+      252
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U4-P267",
+    "title": "G12 · ゴミの出し方、集め方",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "4",
+    "pages": [
+      267,
+      268,
+      269,
+      270
+    ],
+    "printedPages": [
+      253,
+      256
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U5-P271",
+    "title": "G12 · 1つしかありません",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "5",
+    "pages": [
+      271,
+      272,
+      273,
+      274
+    ],
+    "printedPages": [
+      257,
+      260
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Writing",
+      "Vocabulary"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G12-C12-U6-P275",
+    "title": "G12 · ブラッシュアップ",
+    "grade": 12,
+    "chapter": 12,
+    "chapterTitle": "Chapter 12 · スリランカと日本",
+    "unit": "6",
+    "pages": [
+      275,
+      276,
+      277,
+      278
+    ],
+    "printedPages": [
+      261,
+      264
+    ],
+    "tags": [
+      "Kaiwa",
+      "Writing",
+      "Model texts",
+      "Practice & comprehension"
+    ],
+    "confidence": 63,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C24-Ufront-P1",
+    "title": "G13 · Source information and contents · Part 1",
+    "grade": 13,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "printedPages": [
+      -17,
+      -14
+    ],
+    "tags": [],
+    "confidence": 63,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C24-Ufront-P5",
+    "title": "G13 · Source information and contents · Part 2",
+    "grade": 13,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "printedPages": [
+      -13,
+      -10
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Culture"
+    ],
+    "confidence": 92,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C24-Ufront-P9",
+    "title": "G13 · Source information and contents · Part 3",
+    "grade": 13,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "printedPages": [
+      -9,
+      -6
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C24-Ufront-P13",
+    "title": "G13 · Source information and contents · Part 4",
+    "grade": 13,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "printedPages": [
+      -5,
+      -2
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Practice & comprehension",
+      "Writing",
+      "Grammar"
+    ],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C24-Ufront-P17",
+    "title": "G13 · Source information and contents · Part 5",
+    "grade": 13,
+    "chapter": 24,
+    "chapterTitle": "Source information",
+    "unit": "front",
+    "pages": [
+      17,
+      18
+    ],
+    "printedPages": [
+      -1,
+      0
+    ],
+    "tags": [
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 87,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-Uintro-P19",
+    "title": "G13 · 日本に住む · Introduction",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "intro",
+    "pages": [
+      19
+    ],
+    "printedPages": [
+      1,
+      1
+    ],
+    "tags": [],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U1-P20",
+    "title": "G13 · 悩み相談 · Part 1",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "1",
+    "pages": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "printedPages": [
+      2,
+      5
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U1-P24",
+    "title": "G13 · 悩み相談 · Part 2",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "1",
+    "pages": [
+      24,
+      25,
+      26
+    ],
+    "printedPages": [
+      6,
+      8
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U2-P27",
+    "title": "G13 · 入ってはいけません",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "2",
+    "pages": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "printedPages": [
+      9,
+      12
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U3-P31",
+    "title": "G13 · 山に登ってみたいです · Part 1",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "3",
+    "pages": [
+      31,
+      32,
+      33,
+      34
+    ],
+    "printedPages": [
+      13,
+      16
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U3-P35",
+    "title": "G13 · 山に登ってみたいです · Part 2",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "3",
+    "pages": [
+      35
+    ],
+    "printedPages": [
+      17,
+      17
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 64,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U4-P36",
+    "title": "G13 · あげもらい · Part 1",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "4",
+    "pages": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "printedPages": [
+      18,
+      21
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U4-P40",
+    "title": "G13 · あげもらい · Part 2",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "4",
+    "pages": [
+      40
+    ],
+    "printedPages": [
+      22,
+      22
+    ],
+    "tags": [
+      "Model texts",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U5-P41",
+    "title": "G13 · ブラッシュアップ · Part 1",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "5",
+    "pages": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "printedPages": [
+      23,
+      26
+    ],
+    "tags": [
+      "Culture",
+      "Practice & comprehension",
+      "Writing",
+      "Kaiwa",
+      "Model texts"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C13-U5-P45",
+    "title": "G13 · ブラッシュアップ · Part 2",
+    "grade": 13,
+    "chapter": 13,
+    "chapterTitle": "Chapter 13 · 日本に住む",
+    "unit": "5",
+    "pages": [
+      45
+    ],
+    "printedPages": [
+      27,
+      27
+    ],
+    "tags": [
+      "Model texts"
+    ],
+    "confidence": 69,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-Uintro-P46",
+    "title": "G13 · 学校のルール · Introduction",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "intro",
+    "pages": [
+      46
+    ],
+    "printedPages": [
+      28,
+      28
+    ],
+    "tags": [],
+    "confidence": 87,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U1-P47",
+    "title": "G13 · できますか · Part 1",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "1",
+    "pages": [
+      47,
+      48,
+      49,
+      50
+    ],
+    "printedPages": [
+      29,
+      32
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U1-P51",
+    "title": "G13 · できますか · Part 2",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "1",
+    "pages": [
+      51
+    ],
+    "printedPages": [
+      33,
+      33
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U2-P52",
+    "title": "G13 · 断るとき",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "2",
+    "pages": [
+      52,
+      53,
+      54,
+      55
+    ],
+    "printedPages": [
+      34,
+      37
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Kaiwa",
+      "Grammar"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U3-P56",
+    "title": "G13 · 必要ありません",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "3",
+    "pages": [
+      56,
+      57,
+      58,
+      59
+    ],
+    "printedPages": [
+      38,
+      41
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U4-P60",
+    "title": "G13 · ごめんなさい · Part 1",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "4",
+    "pages": [
+      60,
+      61,
+      62,
+      63
+    ],
+    "printedPages": [
+      42,
+      45
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U4-P64",
+    "title": "G13 · ごめんなさい · Part 2",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "4",
+    "pages": [
+      64,
+      65
+    ],
+    "printedPages": [
+      46,
+      47
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U5-P66",
+    "title": "G13 · ブラッシュアップ · Part 1",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "5",
+    "pages": [
+      66,
+      67,
+      68,
+      69
+    ],
+    "printedPages": [
+      48,
+      51
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 82,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C14-U5-P70",
+    "title": "G13 · ブラッシュアップ · Part 2",
+    "grade": 13,
+    "chapter": 14,
+    "chapterTitle": "Chapter 14 · 学校のルール",
+    "unit": "5",
+    "pages": [
+      70
+    ],
+    "printedPages": [
+      52,
+      52
+    ],
+    "tags": [],
+    "confidence": 52,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-Uintro-P71",
+    "title": "G13 · 私達の町 · Introduction",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "intro",
+    "pages": [
+      71
+    ],
+    "printedPages": [
+      53,
+      53
+    ],
+    "tags": [],
+    "confidence": 92,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U1-P72",
+    "title": "G13 · ポスター · Part 1",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "1",
+    "pages": [
+      72,
+      73,
+      74,
+      75
+    ],
+    "printedPages": [
+      54,
+      57
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U1-P76",
+    "title": "G13 · ポスター · Part 2",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "1",
+    "pages": [
+      76
+    ],
+    "printedPages": [
+      58,
+      58
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U2-P77",
+    "title": "G13 · ここはどうですか · Part 1",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "2",
+    "pages": [
+      77,
+      78,
+      79,
+      80
+    ],
+    "printedPages": [
+      59,
+      62
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing",
+      "Model texts"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U2-P81",
+    "title": "G13 · ここはどうですか · Part 2",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "2",
+    "pages": [
+      81
+    ],
+    "printedPages": [
+      63,
+      63
+    ],
+    "tags": [],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U3-P82",
+    "title": "G13 · 私が市長になったら · Part 1",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "3",
+    "pages": [
+      82,
+      83,
+      84,
+      85
+    ],
+    "printedPages": [
+      64,
+      67
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U3-P86",
+    "title": "G13 · 私が市長になったら · Part 2",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "3",
+    "pages": [
+      86,
+      87,
+      88,
+      89
+    ],
+    "printedPages": [
+      68,
+      71
+    ],
+    "tags": [
+      "Model texts"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U4-P90",
+    "title": "G13 · いろいろな比較の表現 · Part 1",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "4",
+    "pages": [
+      90,
+      91,
+      92,
+      93
+    ],
+    "printedPages": [
+      72,
+      75
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U4-P94",
+    "title": "G13 · いろいろな比較の表現 · Part 2",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "4",
+    "pages": [
+      94,
+      95,
+      96,
+      97
+    ],
+    "printedPages": [
+      76,
+      79
+    ],
+    "tags": [
+      "Practice & comprehension"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U4-P98",
+    "title": "G13 · いろいろな比較の表現 · Part 3",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "4",
+    "pages": [
+      98,
+      99
+    ],
+    "printedPages": [
+      80,
+      81
+    ],
+    "tags": [
+      "Model texts",
+      "Culture",
+      "Practice & comprehension"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C15-U5-P100",
+    "title": "G13 · ブラッシュアップ",
+    "grade": 13,
+    "chapter": 15,
+    "chapterTitle": "Chapter 15 · 私達の町",
+    "unit": "5",
+    "pages": [
+      100,
+      101
+    ],
+    "printedPages": [
+      82,
+      83
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-Uintro-P102",
+    "title": "G13 · 有名なもの・ひと・ところ · Introduction",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "intro",
+    "pages": [
+      102
+    ],
+    "printedPages": [
+      84,
+      84
+    ],
+    "tags": [],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U1-P103",
+    "title": "G13 · インタビュー · Part 1",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "1",
+    "pages": [
+      103,
+      104,
+      105,
+      106
+    ],
+    "printedPages": [
+      85,
+      88
+    ],
+    "tags": [
+      "Writing",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U1-P107",
+    "title": "G13 · インタビュー · Part 2",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "1",
+    "pages": [
+      107
+    ],
+    "printedPages": [
+      89,
+      89
+    ],
+    "tags": [],
+    "confidence": 0,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U2-P108",
+    "title": "G13 · 歴史 · Part 1",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "2",
+    "pages": [
+      108,
+      109,
+      110,
+      111
+    ],
+    "printedPages": [
+      90,
+      93
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Grammar",
+      "Writing",
+      "Culture"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U2-P112",
+    "title": "G13 · 歴史 · Part 2",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "2",
+    "pages": [
+      112
+    ],
+    "printedPages": [
+      94,
+      94
+    ],
+    "tags": [],
+    "confidence": 95,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U3-P113",
+    "title": "G13 · ぜひ来てください · Part 1",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "3",
+    "pages": [
+      113,
+      114,
+      115,
+      116
+    ],
+    "printedPages": [
+      95,
+      98
+    ],
+    "tags": [
+      "Vocabulary",
+      "Culture",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 74,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U3-P117",
+    "title": "G13 · ぜひ来てください · Part 2",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "3",
+    "pages": [
+      117,
+      118,
+      119
+    ],
+    "printedPages": [
+      99,
+      101
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 71,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U4-P120",
+    "title": "G13 · 他の人が言ったこと · Part 1",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "4",
+    "pages": [
+      120,
+      121,
+      122,
+      123
+    ],
+    "printedPages": [
+      102,
+      105
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Writing",
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Grammar"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U4-P124",
+    "title": "G13 · 他の人が言ったこと · Part 2",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "4",
+    "pages": [
+      124
+    ],
+    "printedPages": [
+      106,
+      106
+    ],
+    "tags": [],
+    "confidence": 85,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C16-U5-P125",
+    "title": "G13 · ブラッシュアップ",
+    "grade": 13,
+    "chapter": 16,
+    "chapterTitle": "Chapter 16 · 有名なもの・ひと・ところ",
+    "unit": "5",
+    "pages": [
+      125,
+      126,
+      127,
+      128
+    ],
+    "printedPages": [
+      107,
+      110
+    ],
+    "tags": [
+      "Vocabulary",
+      "Kaiwa",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-Uintro-P129",
+    "title": "G13 · 私の将来 · Introduction",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "intro",
+    "pages": [
+      129
+    ],
+    "printedPages": [
+      111,
+      111
+    ],
+    "tags": [],
+    "confidence": 87,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U1-P130",
+    "title": "G13 · 人気がある仕事 · Part 1",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "1",
+    "pages": [
+      130,
+      131,
+      132,
+      133
+    ],
+    "printedPages": [
+      112,
+      115
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U1-P134",
+    "title": "G13 · 人気がある仕事 · Part 2",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "1",
+    "pages": [
+      134
+    ],
+    "printedPages": [
+      116,
+      116
+    ],
+    "tags": [
+      "Practice & comprehension"
+    ],
+    "confidence": 85,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U2-P135",
+    "title": "G13 · 何のためですか · Part 1",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "2",
+    "pages": [
+      135,
+      136,
+      137,
+      138
+    ],
+    "printedPages": [
+      117,
+      120
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U2-P139",
+    "title": "G13 · 何のためですか · Part 2",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "2",
+    "pages": [
+      139
+    ],
+    "printedPages": [
+      121,
+      121
+    ],
+    "tags": [],
+    "confidence": 66,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U3-P140",
+    "title": "G13 · 高いかもしれません",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "3",
+    "pages": [
+      140,
+      141,
+      142
+    ],
+    "printedPages": [
+      122,
+      124
+    ],
+    "tags": [
+      "Model texts",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Grammar"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U4-P143",
+    "title": "G13 · 何になろうと思っていますか · Part 1",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "4",
+    "pages": [
+      143,
+      144,
+      145,
+      146
+    ],
+    "printedPages": [
+      125,
+      128
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Writing",
+      "Model texts",
+      "Grammar"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U4-P147",
+    "title": "G13 · 何になろうと思っていますか · Part 2",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "4",
+    "pages": [
+      147,
+      148
+    ],
+    "printedPages": [
+      129,
+      130
+    ],
+    "tags": [
+      "Model texts"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C17-U5-P149",
+    "title": "G13 · ブラッシュアップ",
+    "grade": 13,
+    "chapter": 17,
+    "chapterTitle": "Chapter 17 · 私の将来",
+    "unit": "5",
+    "pages": [
+      149,
+      150,
+      151,
+      152
+    ],
+    "printedPages": [
+      131,
+      134
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-Uintro-P153",
+    "title": "G13 · イベント · Introduction",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "intro",
+    "pages": [
+      153
+    ],
+    "printedPages": [
+      135,
+      135
+    ],
+    "tags": [],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U1-P154",
+    "title": "G13 · 桜が咲くと… · Part 1",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "1",
+    "pages": [
+      154,
+      155,
+      156,
+      157
+    ],
+    "printedPages": [
+      136,
+      139
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U1-P158",
+    "title": "G13 · 桜が咲くと… · Part 2",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "1",
+    "pages": [
+      158
+    ],
+    "printedPages": [
+      140,
+      140
+    ],
+    "tags": [
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U2-P159",
+    "title": "G13 · ジェスチャー · Part 1",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "2",
+    "pages": [
+      159,
+      160,
+      161,
+      162
+    ],
+    "printedPages": [
+      141,
+      144
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U2-P163",
+    "title": "G13 · ジェスチャー · Part 2",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "2",
+    "pages": [
+      163
+    ],
+    "printedPages": [
+      145,
+      145
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U3-P164",
+    "title": "G13 · 準備",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "3",
+    "pages": [
+      164,
+      165,
+      166,
+      167
+    ],
+    "printedPages": [
+      146,
+      149
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U4-P168",
+    "title": "G13 · 活動 · Part 1",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "4",
+    "pages": [
+      168,
+      169,
+      170,
+      171
+    ],
+    "printedPages": [
+      150,
+      153
+    ],
+    "tags": [
+      "Vocabulary",
+      "Writing",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension",
+      "Model texts",
+      "Culture"
+    ],
+    "confidence": 76,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U4-P172",
+    "title": "G13 · 活動 · Part 2",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "4",
+    "pages": [
+      172
+    ],
+    "printedPages": [
+      154,
+      154
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 71,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U5-P173",
+    "title": "G13 · ブラッシュアップ · Part 1",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "5",
+    "pages": [
+      173,
+      174,
+      175,
+      176
+    ],
+    "printedPages": [
+      155,
+      158
+    ],
+    "tags": [],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C18-U5-P177",
+    "title": "G13 · ブラッシュアップ · Part 2",
+    "grade": 13,
+    "chapter": 18,
+    "chapterTitle": "Chapter 18 · イベント",
+    "unit": "5",
+    "pages": [
+      177,
+      178,
+      179,
+      180
+    ],
+    "printedPages": [
+      159,
+      162
+    ],
+    "tags": [
+      "Model texts",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-Uintro-P181",
+    "title": "G13 · コミュニケーション · Introduction",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "intro",
+    "pages": [
+      181
+    ],
+    "printedPages": [
+      163,
+      163
+    ],
+    "tags": [],
+    "confidence": 86,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U1-P182",
+    "title": "G13 · 新聞を読んで · Part 1",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "1",
+    "pages": [
+      182,
+      183,
+      184,
+      185
+    ],
+    "printedPages": [
+      164,
+      167
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Model texts",
+      "Kaiwa",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 74,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U1-P186",
+    "title": "G13 · 新聞を読んで · Part 2",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "1",
+    "pages": [
+      186
+    ],
+    "printedPages": [
+      168,
+      168
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 83,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U2-P187",
+    "title": "G13 · 受身形を楽しむ",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "2",
+    "pages": [
+      187,
+      188,
+      189,
+      190
+    ],
+    "printedPages": [
+      169,
+      172
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Kaiwa",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U3-P191",
+    "title": "G13 · お礼のカード · Part 1",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "3",
+    "pages": [
+      191,
+      192,
+      193,
+      194
+    ],
+    "printedPages": [
+      173,
+      176
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Model texts",
+      "Culture",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 72,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U3-P195",
+    "title": "G13 · お礼のカード · Part 2",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "3",
+    "pages": [
+      195,
+      196,
+      197
+    ],
+    "printedPages": [
+      177,
+      179
+    ],
+    "tags": [
+      "Model texts",
+      "Practice & comprehension",
+      "Kaiwa"
+    ],
+    "confidence": 84,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U4-P198",
+    "title": "G13 · 手紙を出したのに · Part 1",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "4",
+    "pages": [
+      198,
+      199,
+      200,
+      201
+    ],
+    "printedPages": [
+      180,
+      183
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Kaiwa",
+      "Grammar",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U4-P202",
+    "title": "G13 · 手紙を出したのに · Part 2",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "4",
+    "pages": [
+      202
+    ],
+    "printedPages": [
+      184,
+      184
+    ],
+    "tags": [
+      "Kaiwa"
+    ],
+    "confidence": 81,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U5-P203",
+    "title": "G13 · ブラッシュアップ · Part 1",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "5",
+    "pages": [
+      203,
+      204,
+      205,
+      206
+    ],
+    "printedPages": [
+      185,
+      188
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Writing",
+      "Model texts",
+      "Kaiwa"
+    ],
+    "confidence": 71,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C19-U5-P207",
+    "title": "G13 · ブラッシュアップ · Part 2",
+    "grade": 13,
+    "chapter": 19,
+    "chapterTitle": "Chapter 19 · コミュニケーション",
+    "unit": "5",
+    "pages": [
+      207,
+      208,
+      209,
+      210
+    ],
+    "printedPages": [
+      189,
+      192
+    ],
+    "tags": [
+      "Writing"
+    ],
+    "confidence": 92,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-Uintro-P211",
+    "title": "G13 · 現在と未来 · Introduction",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "intro",
+    "pages": [
+      211
+    ],
+    "printedPages": [
+      193,
+      193
+    ],
+    "tags": [],
+    "confidence": 88,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U1-P212",
+    "title": "G13 · パソコン",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "1",
+    "pages": [
+      212,
+      213,
+      214,
+      215
+    ],
+    "printedPages": [
+      194,
+      197
+    ],
+    "tags": [
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 75,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U2-P216",
+    "title": "G13 · 日本の様子",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "2",
+    "pages": [
+      216,
+      217,
+      218,
+      219
+    ],
+    "printedPages": [
+      198,
+      201
+    ],
+    "tags": [
+      "Vocabulary",
+      "Culture",
+      "Model texts",
+      "Practice & comprehension",
+      "Grammar",
+      "Writing"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U3-P220",
+    "title": "G13 · 書きやすいペン",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "3",
+    "pages": [
+      220,
+      221,
+      222,
+      223
+    ],
+    "printedPages": [
+      202,
+      205
+    ],
+    "tags": [
+      "Writing",
+      "Model texts",
+      "Grammar",
+      "Practice & comprehension"
+    ],
+    "confidence": 74,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U4-P224",
+    "title": "G13 · コンピューターの教育",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "4",
+    "pages": [
+      224,
+      225,
+      226,
+      227
+    ],
+    "printedPages": [
+      206,
+      209
+    ],
+    "tags": [
+      "Vocabulary",
+      "Model texts",
+      "Grammar",
+      "Culture",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U5-P228",
+    "title": "G13 · ブラッシュアップ · Part 1",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "5",
+    "pages": [
+      228,
+      229,
+      230,
+      231
+    ],
+    "printedPages": [
+      210,
+      213
+    ],
+    "tags": [
+      "Vocabulary",
+      "Practice & comprehension",
+      "Kaiwa"
+    ],
+    "confidence": 86,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C20-U5-P232",
+    "title": "G13 · ブラッシュアップ · Part 2",
+    "grade": 13,
+    "chapter": 20,
+    "chapterTitle": "Chapter 20 · 現在と未来",
+    "unit": "5",
+    "pages": [
+      232,
+      233,
+      234,
+      235
+    ],
+    "printedPages": [
+      214,
+      217
+    ],
+    "tags": [
+      "Model texts",
+      "Writing"
+    ],
+    "confidence": 80,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C21-Uintro-P236",
+    "title": "G13 · 敬語編 · Introduction · Part 1",
+    "grade": 13,
+    "chapter": 21,
+    "chapterTitle": "敬語編",
+    "unit": "intro",
+    "pages": [
+      236,
+      237,
+      238,
+      239
+    ],
+    "printedPages": [
+      218,
+      221
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Grammar",
+      "Culture",
+      "Writing"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C21-Uintro-P240",
+    "title": "G13 · 敬語編 · Introduction · Part 2",
+    "grade": 13,
+    "chapter": 21,
+    "chapterTitle": "敬語編",
+    "unit": "intro",
+    "pages": [
+      240
+    ],
+    "printedPages": [
+      222,
+      222
+    ],
+    "tags": [
+      "Kaiwa",
+      "Practice & comprehension",
+      "Writing"
+    ],
+    "confidence": 86,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C22-Uintro-P241",
+    "title": "G13 · 複文編 · Introduction · Part 1",
+    "grade": 13,
+    "chapter": 22,
+    "chapterTitle": "複文編",
+    "unit": "intro",
+    "pages": [
+      241,
+      242,
+      243,
+      244
+    ],
+    "printedPages": [
+      223,
+      226
+    ],
+    "tags": [
+      "Practice & comprehension",
+      "Kaiwa"
+    ],
+    "confidence": 71,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C22-Uintro-P245",
+    "title": "G13 · 複文編 · Introduction · Part 2",
+    "grade": 13,
+    "chapter": 22,
+    "chapterTitle": "複文編",
+    "unit": "intro",
+    "pages": [
+      245,
+      246,
+      247,
+      248
+    ],
+    "printedPages": [
+      227,
+      230
+    ],
+    "tags": [
+      "Writing",
+      "Kaiwa",
+      "Practice & comprehension"
+    ],
+    "confidence": 78,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-Uintro-P249",
+    "title": "G13 · 文学編・日本の近代文学 · Introduction",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "intro",
+    "pages": [
+      249
+    ],
+    "printedPages": [
+      231,
+      231
+    ],
+    "tags": [
+      "Culture"
+    ],
+    "confidence": 77,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U1-P250",
+    "title": "G13 · 明治時代の文学 · Part 1",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "1",
+    "pages": [
+      250,
+      251,
+      252,
+      253
+    ],
+    "printedPages": [
+      232,
+      235
+    ],
+    "tags": [
+      "Culture",
+      "Practice & comprehension",
+      "Writing",
+      "Model texts"
+    ],
+    "confidence": 73,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U1-P254",
+    "title": "G13 · 明治時代の文学 · Part 2",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "1",
+    "pages": [
+      254
+    ],
+    "printedPages": [
+      236,
+      236
+    ],
+    "tags": [
+      "Culture",
+      "Practice & comprehension"
+    ],
+    "confidence": 79,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U2-P255",
+    "title": "G13 · 自然主義、そして森鷗外と夏目漱石",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "2",
+    "pages": [
+      255,
+      256,
+      257,
+      258
+    ],
+    "printedPages": [
+      237,
+      240
+    ],
+    "tags": [
+      "Culture",
+      "Writing",
+      "Practice & comprehension"
+    ],
+    "confidence": 71,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U3-P259",
+    "title": "G13 · 大正時代の文学",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "3",
+    "pages": [
+      259,
+      260,
+      261,
+      262
+    ],
+    "printedPages": [
+      241,
+      244
+    ],
+    "tags": [
+      "Culture",
+      "Kaiwa"
+    ],
+    "confidence": 69,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U4-P263",
+    "title": "G13 · 昭和戦前と戦後の文学状況",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "4",
+    "pages": [
+      263,
+      264,
+      265
+    ],
+    "printedPages": [
+      245,
+      247
+    ],
+    "tags": [
+      "Writing"
+    ],
+    "confidence": 70,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U5-P266",
+    "title": "G13 · 詩・短歌・俳句 · Part 1",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "5",
+    "pages": [
+      266,
+      267,
+      268,
+      269
+    ],
+    "printedPages": [
+      248,
+      251
+    ],
+    "tags": [
+      "Writing"
+    ],
+    "confidence": 70,
+    "needsReview": true
+  },
+  {
+    "id": "TB-G13-C23-U5-P270",
+    "title": "G13 · 詩・短歌・俳句 · Part 2",
+    "grade": 13,
+    "chapter": 23,
+    "chapterTitle": "文学編・日本の近代文学",
+    "unit": "5",
+    "pages": [
+      270
+    ],
+    "printedPages": [
+      252,
+      252
+    ],
+    "tags": [],
+    "confidence": 0,
+    "needsReview": true
+  }
+]
