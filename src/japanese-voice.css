@@ -1,0 +1,8 @@
+.japanese-voice-admin{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;margin-block:14px;border:1px solid var(--season-line,#d8cbe5);border-radius:14px;background:var(--season-soft,#f4eef9);color:var(--season-deep,#493855)}
+.japanese-voice-admin>label{display:grid;gap:7px;flex:1 1 250px;min-width:0;font-size:.85rem;font-weight:650}
+.japanese-voice-admin select{width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid var(--season-line,#d8cbe5);border-radius:9px;background:var(--paper,#fff);color:var(--ink,#493855);font:inherit}
+.japanese-voice-admin>small{flex-basis:100%;font-size:.75rem;line-height:1.7;font-weight:400}
+.interview-admin-answer{margin-top:22px;padding:20px;border:1px solid #ddcfe6;border-radius:17px;background:#fbf6fc}
+.interview-admin-answer>h3{margin:0 0 8px;font-size:1rem;color:#7b4284}.interview-admin-answer>.interview-answer-label{margin-top:14px}.interview-admin-answer .interview-controls label{display:flex;align-items:center;gap:8px}
+.interview-student-help{padding:13px 17px;border-left:3px solid var(--season-accent,#a64079);background:var(--season-wash,#fff8fc);font-size:.85rem;line-height:1.7;margin-top:18px}
+.workspace[data-theme=dark] :is(.japanese-voice-admin,.interview-admin-answer){background:var(--season-night-soft,#302335);color:#f0e3ee;border-color:var(--season-night-line,#61415c)}

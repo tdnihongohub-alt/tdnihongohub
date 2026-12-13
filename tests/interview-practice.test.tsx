@@ -25,8 +25,10 @@ describe('public interview practice',()=>{
   const html=renderToStaticMarkup(<AppContext.Provider value={{data,demo:false,identity:null} as any}><MemoryRouter><InterviewPractice/></MemoryRouter></AppContext.Provider>);
   expect(html).toContain('200 questions');
   expect(html).toContain('Listen');
-  expect(html).toContain('Speak answer');
-  expect(html).toContain('Interviewer reply');
+  expect(html).not.toContain('Speak answer');
+  expect(html).not.toContain('Interviewer reply');
+  expect(html).not.toContain('interview-answer"');
+  expect(html).not.toContain('Admin Japanese voice');
   expect(html).toContain(questions[0].ja);
  });
  it('includes every student visa question, answer pattern, and speaking challenge',()=>{
