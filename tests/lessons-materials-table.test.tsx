@@ -11,10 +11,10 @@ function render(teacher=false,uid='u',paidLocked=false,prepare?:(data:Data)=>voi
  data.taskProgress=[{id:'tick',uid:'u',batchId:'module',taskId:'notes:lesson',complete:true}];
  data.assignments=[{id:'q',courseId:'al',batchId:'module',lessonId:'lesson',kind:'form',title:'Related quiz',published:true,releaseAt:0},{id:'draft',courseId:'al',batchId:'module',lessonId:'lesson',kind:'form',title:'Teacher draft',published:false}];
  prepare?.(data);
- return renderToStaticMarkup(<AppContext.Provider value={{data,identity:{uid,teacher,verified:true},studentId:'s',notify:()=>{},batch:async()=>{}} as any}><MemoryRouter initialEntries={['/student/course/al?batch=module']}><Routes><Route path="/student/course/:id" element={<WeeklyClass teacher={teacher}/>}/></Routes></MemoryRouter></AppContext.Provider>);
+ return renderToStaticMarkup(<AppContext.Provider value={{data,identity:{uid,teacher,verified:true},studentId:'s',notify:()=>{},batch:async()=>{}} as any}><MemoryRouter initialEntries={['/student/course/al?batch=module&lessonView=table']}><Routes><Route path="/student/course/:id" element={<WeeklyClass teacher={teacher}/>}/></Routes></MemoryRouter></AppContext.Provider>);
 }
 describe('Lessons and materials table',()=>{
- it('opens as a table with individual resource ticks and related published quizzes',()=>{
+ it('opens the selected table view with individual resource ticks and related published quizzes',()=>{
   const html=render();expect(html).toContain('aria-label="Lessons and materials table"');expect(html).toContain('Complete all materials: First lesson');expect(html).toContain('Complete Notes · First lesson');expect(html).toContain('Complete Worksheet');expect(html).toContain('1 / 2');expect(html).toContain('Related quiz');expect(html).not.toContain('Teacher draft');expect(html).not.toContain('Another class secret');expect(html).not.toContain('Complete Related quiz');
   expect(html).toContain('>Grouped</button>');
  });
