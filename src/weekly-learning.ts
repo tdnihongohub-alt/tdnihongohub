@@ -1,3 +1,5 @@
+import { lessonMonth,monthTitle } from './lesson-months';
+import { lessonActivityIds } from './lesson-activities';
 import { cultureSyllabus } from './culture-syllabus';
 import { canOpenModule } from './course-enrollment';
 import { assignmentAppliesToBatch } from './assignment-audience';
@@ -18,17 +20,17 @@ export function moduleLessons(data:Data,courseId:string,batchId:string,studentId
 export const sectionTypes=['week','topic','category','lesson'] as const;
 export function sectionLabel(row:Row){const type=sectionTypes.includes(row.sectionType)?row.sectionType:'week';return type[0].toUpperCase()+type.slice(1);}
 export function weekGroups(lessons:Row[]){
- const groups=new Map<string,{key:string;label:string;number:number;title:string;lessons:Row[]}>();const reserved=new Set(lessons.map(l=>Number(l.weekNumber)).filter(n=>n>0));let next=1;
- lessons.forEach(lesson=>{while(reserved.has(next))next++;const number=Number(lesson.weekNumber)>0?Number(lesson.weekNumber):next++;const label=sectionLabel(lesson),key=label+':'+number;const group=groups.get(key)||{key,label,number,title:lesson.weekTitle||lesson.title,lessons:[] as Row[]};group.lessons.push(lesson);groups.set(key,group);});
- return [...groups.values()].sort((a,b)=>a.number-b.number);
+ const groups=new Map<string,{key:string;label:string;number:number;title:string;lessons:Row[];month?:string}>();const reserved=new Set(lessons.map(l=>Number(l.weekNumber)).filter(n=>n>0));let next=1;
+ lessons.forEach(lesson=>{while(reserved.has(next))next++;const number=Number(lesson.weekNumber)>0?Number(lesson.weekNumber):next++;const label=sectionLabel(lesson),month=lessonMonth(lesson),key=(month?month+'|':'')+label+':'+number;const group=groups.get(key)||{key,label,number,title:lesson.weekTitle||lesson.title,lessons:[] as Row[],...(month?{month}:{})};group.lessons.push(lesson);groups.set(key,group);});
+ return [...groups.values()].sort((a,b)=>(b.month||'').localeCompare(a.month||'')||a.number-b.number);
 }
 export function assignmentSection(data:Data,assignment:Row){
- const lesson=data.lessons.find(l=>l.id===assignment.lessonId||l.quizId===assignment.id);
+ const lesson=data.lessons.find(l=>l.id===assignment.lessonId||lessonActivityIds(l).includes(assignment.id));
  if(!lesson)return '';
- return `${sectionLabel(lesson)}${Number(lesson.weekNumber)>0?' '+lesson.weekNumber:''}: ${lesson.weekTitle||lesson.title}`;
+ return `${lessonMonth(lesson)?monthTitle(lessonMonth(lesson))+' · ':''}${sectionLabel(lesson)}${Number(lesson.weekNumber)>0?' '+lesson.weekNumber:''}: ${lesson.weekTitle||lesson.title}`;
 }
-export function nextWeekNumber(data:Data,courseId:string,batchId:string){const groups=weekGroups(moduleLessons(data,courseId,batchId,'',true));return Math.max(0,...groups.map(w=>w.number))+1;}
-export function weeklyWork(data:Data,lessons:Row[],courseId:string,batchId:string,studentId:string,teacher=false){const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.map(l=>l.quizId).filter(Boolean));return data.assignments.filter(a=>a.courseId===courseId&&assignmentAppliesToBatch(a,batchId)&&(ids.has(a.lessonId)||quizzes.has(a.id))&&(teacher||assignmentReleased(a)&&assignmentForStudent(a,data,studentId)));}
+export function nextWeekNumber(data:Data,courseId:string,batchId:string,month?:string){const groups=weekGroups(moduleLessons(data,courseId,batchId,'',true).filter(row=>month===undefined||lessonMonth(row)===month));return Math.max(0,...groups.map(w=>w.number))+1;}
+export function weeklyWork(data:Data,lessons:Row[],courseId:string,batchId:string,studentId:string,teacher=false){const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.flatMap(lessonActivityIds));return data.assignments.filter(a=>a.courseId===courseId&&assignmentAppliesToBatch(a,batchId)&&(ids.has(a.lessonId)||quizzes.has(a.id))&&(teacher||assignmentReleased(a)&&assignmentForStudent(a,data,studentId)));}
 export type NoticeKind='announcement'|'session'|'lesson'|'assignment'|'community';
 export function noticeVersion(row:Row,kind:NoticeKind){
  if(kind==='community')return String(row.updatedAt||'');

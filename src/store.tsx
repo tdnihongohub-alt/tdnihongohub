@@ -1,3 +1,4 @@
+import { detachedLessonActivity } from './lesson-activities';
 import { redoDraft } from './redo-submission';
 import { accessAfterModuleEnrollment } from './course-enrollment';
 import { noteVisible } from './lesson-note';
@@ -216,8 +217,8 @@ export function Provider({children}:{children:ReactNode}){
    if(!current||!sameSession(current,original))throw Error('This activity changed. Refresh and check it before deleting.');
    const blocker=assignmentDeletionBlocker(data,current);
    if(blocker)throw Error(blocker);
-   const detached=data.lessons.filter(l=>l.quizId===original.id).map(l=>l.id);
-   setData(previous=>({...previous,assignments:previous.assignments.filter(a=>a.id!==original.id),lessons:previous.lessons.map(l=>l.quizId===original.id?{...l,quizId:'',quizState:'coming_soon'}:l),audit:[...previous.audit,{id:uid(),action:'assignment_deleted',recordId:original.id,before:current,detachedLessons:detached,actor:identity.uid,at:new Date().toISOString()}]}));
+   const detached=data.lessons.filter(l=>Object.keys(detachedLessonActivity(l,original.id)).length).map(l=>l.id);
+   setData(previous=>({...previous,assignments:previous.assignments.filter(a=>a.id!==original.id),lessons:previous.lessons.map(l=>({...l,...detachedLessonActivity(l,original.id)})),audit:[...previous.audit,{id:uid(),action:'assignment_deleted',recordId:original.id,before:current,detachedLessons:detached,actor:identity.uid,at:new Date().toISOString()}]}));
   }else{await repo.deleteAssignment(original,identity.uid);await refresh();}
  };
  const approve=async(id:string)=>{if(demo){const c=data.paymentClaims.find(c=>c.id===id);if(!c)throw Error('Missing claim.');if(c.status==='confirmed'||data.payments.some(p=>p.id===id))throw Error('Already confirmed.');await batch([{table:'paymentClaims',row:{...c,status:'confirmed',reviewedAt:new Date().toISOString()}},{table:'payments',row:{id,studentId:c.studentId,batchId:c.batchId,month:c.month,amount:c.amount,paidOn:c.paidOn,method:'Bank Transfer',reference:c.reference,claimId:id,status:'confirmed'}},{table:'audit',row:{id:uid(),action:'payment_confirmed',recordId:id,at:new Date().toISOString()}}]);}else{await repo.approveClaim(id,identity!.uid);await refresh();}};

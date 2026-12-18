@@ -1,3 +1,4 @@
+import { lessonActivityIds } from './lesson-activities';
 import { lessonFlashcardSets } from './flashcards';
 import type { Data,Row } from './domain';
 import { assignmentForStudent,assignmentAppliesToBatch,assignmentBatchScoped } from './assignment-audience';
@@ -18,7 +19,7 @@ export function learningTasks(data:Data,courseId:string,batchId:string,studentId
   for(const t of [...(l.resourceUrl?[{id:'main',title:'Worksheet · '+l.title,url:l.resourceUrl}]:[]),...(l.tutes||[])])tasks.push({...base,id:'material:'+l.id+':'+t.id,kind:'material',title:t.title,url:t.url});
  }
  for(const a of data.assignments.filter(a=>a.courseId===courseId&&(batchId?assignmentBatchScoped(a)&&assignmentAppliesToBatch(a,batchId):!assignmentBatchScoped(a))&&(teacher||assignmentReleased(a,now)&&assignmentForStudent(a,data,studentId)))){
-  tasks.push({id:'assignment:'+a.id,kind:'assignment',title:a.title,lessonId:a.lessonId||lessons.find(l=>l.quizId===a.id)?.id||'',recordId:a.id,courseId,batchId,row:a});
+  tasks.push({id:'assignment:'+a.id,kind:'assignment',title:a.title,lessonId:a.lessonId||lessons.find(l=>lessonActivityIds(l).includes(a.id))?.id||'',recordId:a.id,courseId,batchId,row:a});
  }
  return tasks;
 }

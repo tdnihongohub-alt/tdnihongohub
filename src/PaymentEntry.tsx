@@ -1,3 +1,4 @@
+import { SearchableNativeSelect } from './SearchableSelect';
 import { useState } from 'react';
 import { useApp } from './store';
 import { Modal } from './ModalWindow';
@@ -27,7 +28,7 @@ export function PaymentEntry({onClose}:{onClose:()=>void}){
  return <Modal title="Add payment" onClose={onClose}><form onSubmit={event=>void submit(event)}>
   <fieldset className="payment-entry-fields" disabled={busy}><div className="form-body">
    <div className="form-grid">
-    <label className="form-field"><span>Student *</span><select required value={studentId} onChange={e=>{setStudentId(e.target.value);setAmounts({});setError('');}}><option value="">Choose a student</option>{data.students.filter(s=>s.active!==false&&!s.deleted).sort((a,b)=>String(a.fullName).localeCompare(String(b.fullName))).map(s=><option key={s.id} value={s.id}>{s.fullName}</option>)}</select></label>
+    <label className="form-field"><span>Student *</span><SearchableNativeSelect label="Student" required value={studentId} onChange={e=>{setStudentId(e.target.value);setAmounts({});setError('');}}><option value="">Choose a student</option>{data.students.filter(s=>s.active!==false&&!s.deleted).sort((a,b)=>String(a.fullName).localeCompare(String(b.fullName))).map(s=><option key={s.id} value={s.id}>{s.fullName}</option>)}</SearchableNativeSelect></label>
     <label className="form-field"><span>Billing month *</span><input required type="month" value={month} onChange={e=>{setMonth(e.target.value);setAmounts({});setError('');}}/></label>
    </div>
    <section className="payment-allocation-section" aria-label="Enrolled paid modules"><h3>Enrolled paid modules</h3><p className="muted">Select one or more modules and enter how much of this payment belongs to each.</p>

@@ -1,3 +1,4 @@
+import { registrationDayFromProfile } from './student-lifecycle';
 import { courseEnrollmentRow } from './course-enrollment';
 import { manualEnrollmentChange } from './student-access-policy';
 import { withBatchAccess } from './batch-access';
@@ -21,7 +22,7 @@ export function registrationApproval(data: Data, accountId: string, selectedStud
   if (student?.linkedAccountId && student.linkedAccountId !== accountId) throw Error('This student record is already linked to another account.');
   const changes: {table: Table; row: Row}[] = [];
   if (!student) {
-    student = {id: studentId, fullName: profile.displayName, phone: profile.phone, email: profile.email || '', age: profile.age,city:profile.city||'',school:profile.school||'',candidateType:profile.candidateType||'', registeredOn: today(), active: true};
+    student = {id: studentId, fullName: profile.displayName, phone: profile.phone, email: profile.email || '', age: profile.age,city:profile.city||'',school:profile.school||'',candidateType:profile.candidateType||'', registeredOn: registrationDayFromProfile(profile), active: true};
   }
   changes.push({table:'students',row:{...student,linkedAccountId:accountId}});
   if(wholeCourse){
@@ -46,8 +47,8 @@ export function studentDeletion(data: Data, studentId: string): {table: Table; r
   const student = data.students.find(s => s.id === studentId);
   if (!student) throw Error('Student record could not be found.');
   return withBatchAccess(data,[
-    {table:'students',row:{...student,active:false,deleted:true}},
-    ...data.enrollments.filter(e => e.studentId === studentId).map(e => ({table:'enrollments' as const,row:{...e,status:'suspended',autoPaymentSuspended:false,suspensionReason:'teacher'}})),
-    ...data.courseAccess.filter(a => a.studentId === studentId).map(a => ({table:'courseAccess' as const,row:{...a,active:false,autoPaymentBlocked:false}})),
+    {table:'students',row:{...student,active:false,deleted:true,deletedOn:student.deletedOn||today(),deletedAt:student.deletedAt||new Date().toISOString()}},
+    ...data.enrollments.filter(e => e.studentId === studentId).map(e => ({table:'enrollments' as const,row:{...e,statusBeforeDeletion:e.statusBeforeDeletion||e.status,endedOn:e.endedOn||today(),status:'suspended',autoPaymentSuspended:false,suspensionReason:'teacher'}})),
+    ...data.courseAccess.filter(a => a.studentId === studentId).map(a => ({table:'courseAccess' as const,row:{...a,activeBeforeDeletion:a.activeBeforeDeletion??a.active,endedOn:a.endedOn||today(),active:false,autoPaymentBlocked:false}})),
   ]);
 }

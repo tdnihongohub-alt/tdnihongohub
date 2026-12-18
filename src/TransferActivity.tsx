@@ -42,7 +42,7 @@ export function TransferActivity({row,table,onClose,sourceBatchId,syllabusRows}:
     const copy:Row={...row,courseId:course,...assignmentAudienceFields(values.batchId?[values.batchId]:[],!values.batchId),published:false,publicShare:false,createdAt:new Date().toISOString()};
     delete copy.practiceSeriesId;delete copy.practiceDate;delete copy.expectedQuestionCount;
     if(table==='assignments')copy.lessonId='';
-    else{copy.quizId='';copy.quizState='coming_soon';copy.visibility='members';}
+    else{copy.quizIds=[];copy.homeworkIds=[];copy.quizId='';copy.quizState='coming_soon';copy.visibility='members';}
     await moveActivity(table,row,copy);notify('Draft moved to the selected course and module.');onClose();
    }}/>
   </>}

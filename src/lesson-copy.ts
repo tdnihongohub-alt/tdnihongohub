@@ -1,3 +1,4 @@
+import { lessonActivityIds } from './lesson-activities';
 import { syllabusDependencyLessons } from './syllabus-resources';
 import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import { assignmentAudienceFields } from './assignment-audience';
@@ -14,7 +15,7 @@ export function lessonCopyPlan(source: Row, data: Data, note: Row | Row[] | null
  for(const row of sources)if(row.hasManagedNotes&&!notes.some(n=>n.id===row.id))throw Error('Saved notes could not be loaded. Try again before copying this topic.');
  if(!allowDuplicate&&rootSources.some(root=>lessonCopyConflicts(root,data,destinations).length))throw Error('This topic already exists in a selected destination. Confirm before making another copy.');
  const linked = topicAssignments(data, sources, sourceBatchId);
- for(const row of sources)for(const id of [...(row.syllabusQuizIds||[]),...(row.syllabusQuizId?[row.syllabusQuizId]:[])])if(!linked.some(quiz=>quiz.id===id))throw Error('A linked syllabus quiz could not be loaded. Refresh before copying.');
+ for(const row of sources)for(const id of [...lessonActivityIds(row),...(row.syllabusQuizIds||[]),...(row.syllabusQuizId?[row.syllabusQuizId]:[])])if(!linked.some(quiz=>quiz.id===id))throw Error('A linked syllabus quiz could not be loaded. Refresh before copying.');
  const changes: { table: Table; row: Row }[] = [];
  for (const { courseId, batchId } of destinations) {
   const lessonIds=new Map(sources.map(row=>[row.id,makeLessonId()]));

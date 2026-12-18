@@ -1,3 +1,4 @@
+import { lessonActivityIds } from './lesson-activities';
 import { syllabusQuizIds } from './syllabus-resources';
 import { copyFlashcards,remapSyllabusLinks } from './flashcards';
 import type { Data,Row,Table } from './domain';
@@ -5,7 +6,7 @@ import { uid } from './domain';
 import { assignmentAppliesToBatch,assignmentAudienceFields } from './assignment-audience';
 import { isRecordingRemoved } from './recording-removal';
 export function topicAssignments(data:Data,lessons:Row[],sourceBatchId:string){
- const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.flatMap(syllabusQuizIds));
+ const ids=new Set(lessons.map(l=>l.id)),quizzes=new Set(lessons.flatMap(l=>[...syllabusQuizIds(l),...lessonActivityIds(l)]));
  return data.assignments.filter(a=>a.courseId===lessons[0]?.courseId&&assignmentAppliesToBatch(a,sourceBatchId)&&(ids.has(a.lessonId)||quizzes.has(a.id)));
 }
 export function topicDuplicateConflict(data:Data,lessons:Row[],destinationId:string,number:number){
@@ -15,7 +16,7 @@ export function topicDuplicateConflict(data:Data,lessons:Row[],destinationId:str
  const normalise=(value:unknown)=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
  const section=normalise(lessons[0].sectionType||'week');
  const title=normalise(lessons[0].weekTitle||lessons[0].title);
- const existing=data.lessons.filter(l=>l.courseId===destination.courseId&&l.batchId===destinationId&&normalise(l.sectionType||'week')===section);
+ const existing=data.lessons.filter(l=>l.courseId===destination.courseId&&l.batchId===destinationId&&(l.lessonMonth||'')===(lessons[0].lessonMonth||'')&&normalise(l.sectionType||'week')===section);
  const same=existing.filter(l=>sourceIds.has(l.copiedFrom)||!!title&&normalise(l.weekTitle||l.title)===title);
  const occupied=existing.filter(l=>Number(l.weekNumber)===number&&!same.some(match=>match.id===l.id));
  return {same,occupied};
@@ -54,13 +55,13 @@ export function duplicateTopicPlan(data:Data,lessons:Row[],notes:Row[],sourceBat
   changes.push({table:'lessons',row});
  }
  for(const original of assignments){
-  const sourceLesson=lessonIds.get(original.lessonId)||lessonIds.get(lessons.find(l=>l.quizId===original.id)?.id||'')||lessonIds.get(lessons[0].id)!;
+  const sourceLesson=lessonIds.get(original.lessonId)||lessonIds.get(lessons.find(l=>lessonActivityIds(l).includes(original.id))?.id||'')||lessonIds.get(lessons[0].id)!;
   const row:Row={...original,id:assignmentIds.get(original.id)!,courseId:destination.courseId,...scope,lessonId:sourceLesson,published:false,publicShare:false,releaseAt:0,deadlineAt:0,dueDate:'',createdAt,copiedFrom:original.id};
   delete row.practiceSeriesId;delete row.practiceDate;delete row.expectedQuestionCount;
   changes.push({table:'assignments',row});
  }
  if(changes.length>190)throw Error('This topic is too large for one duplication. Copy smaller sections.');
- if(destination.learningLayout!=='grouped')changes.push({table:'batches',row:{...destination,learningLayout:'grouped'}});
+ if(!['grouped','monthly'].includes(destination.learningLayout))changes.push({table:'batches',row:{...destination,learningLayout:'grouped'}});
  return changes;
 }
 

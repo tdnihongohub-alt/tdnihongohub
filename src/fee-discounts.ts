@@ -1,3 +1,4 @@
+import { registrationDay,deletionDay } from './student-lifecycle';
 import { key, uid } from './domain';
 import type { Data, Row, Table } from './domain';
 
@@ -19,7 +20,7 @@ export function validateClassDiscount(data:Data,studentId:string,discount:ClassD
 export function billableEnrollments(data:Data,month:string){
  return data.enrollments.filter(e=>{
   const student=data.students.find(s=>s.id===e.studentId),batch=data.batches.find(b=>b.id===e.batchId);
-  return e.status==='active'&&student?.active&&!student.deleted&&batch&&batch.active!==false&&month>=(e.billingStartMonth||e.joinedOn||month).slice(0,7)&&(!batch.endDate||month<=batch.endDate.slice(0,7));
+  return e.status==='active'&&student?.active&&!student.deleted&&batch&&batch.active!==false&&month>=((e.billingStartMonth||e.joinedOn||month).slice(0,7))&&month>=(registrationDay(student)||month).slice(0,7)&&(!e.endedOn||month<e.endedOn.slice(0,7))&&(!deletionDay(student)||month<deletionDay(student).slice(0,7))&&(!batch.endDate||month<=batch.endDate.slice(0,7));
  });
 }
 export function discountedFeeQuote(data:Data,studentId:string,batchId:string,month:string):Record<string,any>{

@@ -1,3 +1,4 @@
+import { lessonActivityIds } from './lesson-activities';
 import type { Data,Row,Table } from './domain';
 export type KanjiCard={id:string;kanji:string;hiragana:string;meaning:string;meaningLanguage?:string};
 export const numberCards:KanjiCard[]=[['一','いち','එක'],['二','に','දෙක'],['三','さん','තුන'],['四','よん','හතර'],['五','ご','පහ'],['六','ろく','හය'],['七','なな','හත'],['八','はち','අට'],['九','きゅう','නවය'],['十','じゅう','දහය']].map(([kanji,hiragana,meaning],i)=>({id:'number-'+i,kanji,hiragana,meaning}));
@@ -61,6 +62,8 @@ export function copyFlashcards(data:Data,original:Row,copy:Row):{table:Table;row
  return sources.map((source,index)=>({table:'flashcardDecks',row:{...structuredClone(source),id:source.id===original.id?copy.id:copy.id+'__deck_'+index,lessonId:copy.id,courseId:copy.courseId,batchId:copy.batchId||'',published:false,publicShare:false,copiedFrom:source.id}}));
 }
 export function remapSyllabusLinks(row:Row,lessons:Map<string,string>,quizzes:Map<string,string>){
+ for(const field of ['quizIds','homeworkIds'])if(row[field])row[field]=row[field].map((id:string)=>quizzes.get(id)).filter(Boolean);
+ if(row.quizIds?.length){row.quizId=row.quizIds[0];row.quizState='linked';}
  for(const field of ['syllabusNoteId','syllabusVideoId'])if(row[field])row[field]=lessons.get(row[field])||'';
  if(row.syllabusQuizId)row.syllabusQuizId=quizzes.get(row.syllabusQuizId)||'';
  if(row.syllabusQuizIds)row.syllabusQuizIds=row.syllabusQuizIds.map((id:string)=>quizzes.get(id)).filter(Boolean);

@@ -1,3 +1,4 @@
+import { detachedLessonActivity } from './lesson-activities';
 import { readHostedLearning } from './hosted-learning';
 import { redoDraft } from './redo-submission';
 import { accessAfterModuleEnrollment, canOpenModule } from './course-enrollment';
@@ -214,10 +215,18 @@ export async function deleteAssignment(original:Row,actor:string){
   if(blocker)throw Error(blocker);
   const timers=await getDocs(query(collection(db!,'quizTimers'),where('assignmentId','==',original.id),limit(1)));
   if(!timers.empty)throw Error('A student has started this timed quiz. Keep it as a draft to preserve the attempt.');
-  const linked=await readRows('lessons',where('quizId','==',original.id));
+  const references=await Promise.all([
+   readRows('lessons',where('quizId','==',original.id)),
+   readRows('lessons',where('quizIds','array-contains',original.id)),
+   readRows('lessons',where('homeworkIds','array-contains',original.id)),
+   readRows('lessons',where('syllabusQuizId','==',original.id)),
+   readRows('lessons',where('syllabusQuizIds','array-contains',original.id)),
+  ]);
+  const linked=[...new Map(references.flat().map(row=>[row.id,row])).values()];
+  if(linked.length>450)throw Error('This activity is linked to too many lessons. Remove its links before deleting.');
   const lessons=await Promise.all(linked.map(row=>tx.get(doc(db!,'lessons',row.id))));
-  const detached=lessons.filter(row=>row.exists()&&row.data()!.quizId===original.id);
-  for(const lesson of detached)tx.update(lesson.ref,{quizId:'',quizState:'coming_soon'});
+  const detached=lessons.filter(row=>row.exists()&&Object.keys(detachedLessonActivity({...row.data(),id:row.id} as Row,original.id)).length);
+  for(const lesson of detached)tx.update(lesson.ref,detachedLessonActivity({...lesson.data(),id:lesson.id} as Row,original.id));
   tx.set(doc(db!,'audit',uid()),clean({action:'assignment_deleted',recordId:original.id,before:current,detachedLessons:detached.map(row=>row.id),actor,at:new Date().toISOString()}));
   tx.delete(ref);
   tx.set(doc(db!,'settings','learningRevision'),learningRevision());

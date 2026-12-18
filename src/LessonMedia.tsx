@@ -7,7 +7,7 @@ import { useApp } from './store';
 import { Badge, OutLink } from './ui';
 import { key, youtubeId } from './domain';
 import type { Row } from './domain';
-import { lessonQuiz, recordingThumbnail } from './lesson-content';
+import { lessonQuiz, lessonHomework, lessonQuizzes, recordingThumbnail } from './lesson-content';
 import { assignmentForStudent } from './assignment-audience';
 import { courseName } from './domain';
 import './lesson-content.css';
@@ -19,9 +19,9 @@ export function LessonQuizCollection(){
  return <section className="lesson-quiz-collection"><h2>Quizzes for your recordings</h2>{lessons.length?<div className="lesson-quiz-grid">{lessons.map(lesson=><div key={lesson.id}><strong>{courseName(data,lesson.courseId)} · {lesson.title}</strong><LessonQuizCard lesson={lesson}/></div>)}</div>:<div className="lesson-activity-card"><BrainCircuit size={24}/><div><h3>Your lesson quizzes</h3><p>Your teacher will publish quizzes alongside your class recordings.</p><ComingSoon/></div></div>}</section>;
 }
 export function LessonQuizCard({lesson}:{lesson:Row}){
- const {data,studentId}=useApp();const quiz=lessonQuiz(data,lesson,studentId);
- if(!quiz)return null;
- return <section className="lesson-activity-card"><div className="lesson-activity-icon"><BrainCircuit size={23}/></div><div><span className="eyebrow">AFTER THE RECORDING</span><h3>{quiz?.title||'Lesson quiz'}</h3><p>{quiz?'Practise what you learned with an activity inside your learning space.':'Your teacher is preparing an activity for this lesson.'}</p>{quiz?<Link className="button primary small" to={`/student/assignments?assignment=${quiz.id}`}>Start lesson quiz →</Link>:<ComingSoon/>}{quiz&&<small>{quiz.autoGrade?'Automatically checked':'Teacher-reviewed'} · {quiz.formQuestions.length} questions</small>}</div></section>;
+ const {data,studentId}=useApp();const quizzes=[...lessonQuizzes(data,lesson,studentId),...lessonHomework(data,lesson,studentId)];
+ if(!quizzes.length)return null;
+ return <>{quizzes.map(quiz=><section key={quiz.id} className="lesson-activity-card"><div className="lesson-activity-icon"><BrainCircuit size={23}/></div><div><span className="eyebrow">AFTER THE RECORDING</span><h3>{quiz?.title||'Lesson quiz'}</h3><p>{quiz?'Practise what you learned with an activity inside your learning space.':'Your teacher is preparing an activity for this lesson.'}</p>{quiz?<Link className="button primary small" to={`/student/assignments?assignment=${quiz.id}`}>{quiz.kind==='form'?'Start lesson quiz →':'Open homework →'}</Link>:<ComingSoon/>}{quiz&&<small>{quiz.kind==='form'?(quiz.autoGrade?'Automatically checked':'Teacher-reviewed')+' · '+quiz.formQuestions.length+' questions':'Homework · Submit your work to your teacher'}</small>}</div></section>)}</>;
 }
 export function LessonMedia({lesson,preview=false,batchId=lesson.batchId||'',mediaOnly=false}:{lesson:Row;preview?:boolean;batchId?:string;mediaOnly?:boolean}){
  const {data,identity,save,notify}=useApp();const [playing,setPlaying]=useState(false),[addingNote,setAddingNote]=useState(false);const videoId=youtubeId(lesson.recordingUrl||'');const specific=data.taskProgress.find(p=>p.taskId==='recording:'+lesson.id&&p.batchId===batchId&&p.uid===identity?.uid);const complete=specific?specific.complete:data.progress.some(p=>p.lessonId===lesson.id&&p.uid===identity?.uid&&p.complete);

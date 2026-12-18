@@ -1,6 +1,7 @@
+import { lessonQuizIds } from './lesson-activities';
 import type { Data,Row } from './domain';
 import { youtubeId } from './domain';
-export const syllabusQuizIds=(row:Row):string[]=>[...new Set([row.quizId,row.syllabusQuizId,...(row.syllabusQuizIds||[])].filter(Boolean))];
+export const syllabusQuizIds=(row:Row):string[]=>[...new Set([...lessonQuizIds(row),row.syllabusQuizId,...(row.syllabusQuizIds||[])].filter(Boolean))];
 export function validateSyllabusResources(row:Row){
  if(row.syllabusRecordings!==undefined){
   if(!Array.isArray(row.syllabusRecordings)||row.syllabusRecordings.length>20)throw Error('Add up to 20 additional recordings per topic.');

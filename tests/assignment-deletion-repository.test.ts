@@ -5,10 +5,10 @@ vi.mock('../src/firebase', () => ({ db: {}, publicDb: null }));
 vi.mock('@firebase/firestore', () => ({
  doc: (_db: unknown, table: string, id: string) => ({ path: `${table}/${id}`, id }),
  collection: (_db: unknown, table: string) => ({ table }),
- where: (field: string, _op: string, value: unknown) => ({ field, value }),
+ where: (field: string, op: string, value: unknown) => ({ field, op, value }),
  limit: (count: number) => ({ count }),
  query: (source: any, ...filters: any[]) => ({ ...source, filters }),
- getDocs: async (q: any) => ({ docs: [...mock.records.entries()].filter(([path, row]) => path.startsWith(q.table + '/') && q.filters.every((f: any) => !f.field || row[f.field] === f.value)).map(([path, value]) => ({ id: path.split('/').pop(), data: () => value })), empty: ![...mock.records.entries()].some(([path, row]) => path.startsWith(q.table + '/') && q.filters.every((f: any) => !f.field || row[f.field] === f.value)) }),
+ getDocs: async (q: any) => ({ docs: [...mock.records.entries()].filter(([path, row]) => path.startsWith(q.table + '/') && q.filters.every((f: any) => !f.field || (f.op === 'array-contains' ? row[f.field]?.includes(f.value) : row[f.field] === f.value))).map(([path, value]) => ({ id: path.split('/').pop(), data: () => value })), empty: ![...mock.records.entries()].some(([path, row]) => path.startsWith(q.table + '/') && q.filters.every((f: any) => !f.field || (f.op === 'array-contains' ? row[f.field]?.includes(f.value) : row[f.field] === f.value))) }),
  runTransaction: async (_db: unknown, run: (tx: any) => Promise<void>) => run({ get: async (ref: any) => { const value = mock.records.get(ref.path); return { id: ref.id, ref, exists: () => !!value, data: () => value }; }, set: mock.set, update: mock.update, delete: mock.remove }),
  getDoc: vi.fn(), setDoc: vi.fn(), deleteDoc: vi.fn(), writeBatch: vi.fn(), onSnapshot: vi.fn()
 }));
@@ -24,6 +24,13 @@ describe('audited assignment deletion', () => {
   expect(mock.update).toHaveBeenCalledWith({ path: 'lessons/week-1', id: 'week-1' }, { quizId: '', quizState: 'coming_soon' });
   expect(mock.set.mock.calls.find(call => call[0].path.startsWith('audit/'))?.[1]).toMatchObject({ action: 'assignment_deleted', before: assignment, detachedLessons: ['week-1'], actor: 'teacher' });
   expect([...mock.set.mock.calls, ...mock.update.mock.calls, ...mock.remove.mock.calls].some(call => /^(submissions|submissionVersions|taskProgress|quizTimers)\//.test(call[0].path))).toBe(false);
+ });
+ it('detaches just the deleted activity from multi-quiz and homework links', async () => {
+  mock.records.set('lessons/multiple', {title:'Multiple',quizId:'other',quizIds:['other','quiz-1'],homeworkIds:['hw'],syllabusQuizIds:['quiz-1','other']});
+  mock.records.set('lessons/homework', {title:'Homework',homeworkIds:['quiz-1','hw']});
+  await deleteAssignment(assignment,'teacher');
+  expect(mock.update).toHaveBeenCalledWith({path:'lessons/multiple',id:'multiple'},{quizId:'other',quizState:'linked',quizIds:['other'],syllabusQuizIds:['other']});
+  expect(mock.update).toHaveBeenCalledWith({path:'lessons/homework',id:'homework'},{homeworkIds:['hw']});
  });
  it('refuses deletion after a student starts a response', async () => {
   mock.records.set('submissions/student_quiz-1', { assignmentId: assignment.id, status: 'draft' });

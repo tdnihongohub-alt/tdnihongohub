@@ -1,3 +1,4 @@
+import { personalWeekDates } from './personal-week-dates';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from './store';
@@ -8,18 +9,17 @@ import { taskDone } from './learning-tasks';
 import { cleanTaskDates,dayLabels,planMonday,spreadLearningTasks,weeklyTaskPlanId } from './daily-learning-plan';
 import './learning-experience.css';
 
-export function DailyLearningPlan({tasks,teacher,courseId,batchId,title,onClose,onMark,onOpen}:{tasks:LearningTask[];teacher:boolean;courseId:string;batchId:string;title?:string;onClose:()=>void;onMark?:(tasks:LearningTask[],complete:boolean)=>void;onOpen?:(task:LearningTask)=>void}){
+export function DailyLearningPlan({tasks,teacher,courseId,batchId,title,onClose,onMark,onOpen,initialWeek}:{tasks:LearningTask[];teacher:boolean;courseId:string;batchId:string;title?:string;initialWeek?:string;onClose:()=>void;onMark?:(tasks:LearningTask[],complete:boolean)=>void;onOpen?:(task:LearningTask)=>void}){
  const {data,identity,studentId,save,notify}=useApp();
- const [week,setWeek]=useState(planMonday(today())),[days,setDays]=useState([0,1,2,3,4]);
- const initialWeek=planMonday(today());
+ const [week,setWeek]=useState(planMonday(initialWeek||today())),[days,setDays]=useState([0,1,2,3,4]);
+ const startingWeek=planMonday(initialWeek||today());
  const getSaved=(start:string)=>{
   const template=data.studyPlans.find(p=>p.id===weeklyTaskPlanId(courseId,batchId,start));
   const own=data.personalSchedules.find(p=>p.uid===identity?.uid&&p.courseId===courseId&&p.batchId===batchId&&p.week===start);
   let cached:any;try{cached=JSON.parse(localStorage.getItem('td-personal-days-'+key(identity?.uid||'',courseId,batchId,start))||'null');}catch{}
-  const local=cached?.taskDates||cached;const newer=Date.parse(cached?.updatedAt||'1970-01-01')>Date.parse(own?.updatedAt||'1970-01-01');
-  return teacher?template?.taskDates||{}:newer?local:own?.taskDates||local||template?.taskDates||{};
+  return teacher?template?.taskDates||{}:personalWeekDates(own,template,cached,start);
  };
- const [dates,setDates]=useState<Record<string,string>>(()=>cleanTaskDates(tasks,getSaved(initialWeek),initialWeek));
+ const [dates,setDates]=useState<Record<string,string>>(()=>cleanTaskDates(tasks,getSaved(startingWeek),startingWeek));
  const [busy,setBusy]=useState(false),[error,setError]=useState('');
  const visible=tasks.filter(t=>teacher?t.row.published:t.row.published!==false);
  const availableDays=Array.from({length:7},(_,index)=>addDays(week,index));

@@ -1,3 +1,4 @@
+import { lessonActivityIds } from './lesson-activities';
 import { isPublicLearning } from './public-learning-access';
 import { readFreeLearningScope } from './public-learning-scope';
 import { readPublicLearningRecord } from './public-learning-reader';
@@ -58,14 +59,18 @@ function PublicQuiz({quiz}:{quiz:Row}){
 function PublicWrittenActivity({activity}:{activity:Row}){return <div className="shared-quiz-body"><p className="preserve-lines">{activity.instructions}</p>{(activity.passage||activity.passageImages?.length>0)&&<aside className="shared-passage"><h2>Reading passage</h2><p className="preserve-lines">{activity.passage}</p><InlineImages images={activity.passageImages}/></aside>}<PublicFileLink url={activity.worksheetUrl}>Open worksheet</PublicFileLink><p className="form-note">Read and practise at your own pace.</p></div>;}
 
 function PublicLesson({lesson,note}:{lesson:Row;note:Row|null}){
- const video=youtubeId(lesson.recordingUrl||''),{data,demo}=useApp(),[quiz,setQuiz]=useState<Row|null>(null);
+ const video=youtubeId(lesson.recordingUrl||''),{data,demo}=useApp(),[quizzes,setQuizzes]=useState<Row[]>([]);
  const [related,setRelated]=useState<Row[]>([]);
  useEffect(()=>{let active=true;setRelated([]);if(!demo)void readFreeLearningScope(data,lesson.courseId,lesson.batchId||'',true).then(result=>{if(active)setRelated(result.assignments);});return()=>{active=false;};},[lesson.id,demo,data.courses,data.batches]);
- useEffect(()=>{let active=true;setQuiz(null);if(!lesson.quizId)return;
-  async function load(){try{let row:Row|null=null;if(demo)row=data.assignments.find(a=>a.id===lesson.quizId)||null;else {const result=await loadSharedCopy('quiz',lesson.quizId,async()=>readPublicLearningRecord('quiz',lesson.quizId));row=result.copy?.record||null;}if(active&&publicQuizReady(row))setQuiz(row);}catch{/* Draft or unreleased quiz is not shown. */}}
-  void load();return()=>{active=false;};
- },[lesson.id,lesson.quizId,demo]);
- const linked=[...new Map([...[...data.assignments,...related].filter(a=>a.courseId===lesson.courseId&&assignmentReleased(a)&&isPublicLearning(data,a)&&(a.lessonId===lesson.id||a.id===lesson.quizId)),...(quiz?[quiz]:[])].map(a=>[a.id,a])).values()];
+ const activityIds=lessonActivityIds(lesson),activityKey=activityIds.join('|');
+ useEffect(()=>{let active=true;setQuizzes([]);
+  void Promise.all(activityIds.map(async id=>{try{
+   const row=demo?data.assignments.find(a=>a.id===id):(await loadSharedCopy('quiz',id,()=>readPublicLearningRecord('quiz',id))).copy?.record;
+   return publicQuizReady(row)&&row?.courseId===lesson.courseId?row:null;
+  }catch{return null;}})).then(rows=>{if(active)setQuizzes(rows.filter((r):r is Row=>!!r));});
+  return()=>{active=false;};
+ },[lesson.id,activityKey,demo]);
+ const linked=[...new Map([...[...data.assignments,...related].filter(a=>a.courseId===lesson.courseId&&assignmentReleased(a)&&isPublicLearning(data,a)&&(a.lessonId===lesson.id||activityIds.includes(a.id))),...quizzes].map(a=>[a.id,a])).values()];
  return <div className="shared-lesson-body">{video&&<div className="shared-video"><iframe title={lesson.recordingTitle||lesson.title} src={`https://www.youtube-nocookie.com/embed/${video}`} loading="lazy" allowFullScreen/></div>}{lesson.recordingDescription&&<p className="preserve-lines">{lesson.recordingDescription}</p>}
   {lesson.notes&&<section><h2>Lesson notes</h2><NoteContent note={{id:lesson.id,body:lesson.notes}}/></section>}
   {note?.body&&<section><h2>Teacher notes</h2><NoteContent note={note}/></section>}
