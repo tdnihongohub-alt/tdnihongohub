@@ -1,0 +1,1 @@
+.site-update-notice{position:fixed;right:18px;bottom:18px;z-index:10000;width:min(360px,calc(100vw - 36px));padding:18px;border:1px solid var(--line,#e6cddd);border-radius:16px;background:var(--paper,#fff);color:var(--ink,#382c3a);box-shadow:0 8px 32px #291a3024;font-size:14px}.site-update-notice p{font-size:13px;line-height:1.6;margin:8px 0 14px}

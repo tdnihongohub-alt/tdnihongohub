@@ -1,3 +1,4 @@
+import { AssignModuleStudent } from './AssignModuleStudent';
 import { FestiveCorner } from './FestiveDecorations';
 import { learningTasks, taskDone } from './learning-tasks';
 import { modulePerformance } from './module-performance';
@@ -7,15 +8,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FolderOpen, LockKeyhole, Search } from 'lucide-react';
 import { useApp } from './store';
-import { Form, Modal, Empty } from './ui';
+import { Empty } from './ui';
 import { canOpenModule, paidModule } from './course-enrollment';
 import { openFreeCourse } from './free-squads';
 import { noticeRead, teachingModules } from './weekly-learning';
-import { key, monthNow, today } from './domain';
+import { today } from './domain';
 import './weekly-learning.css';
 
 export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; courseId?: string }) {
- const { data, identity, studentId, enroll, notify } = useApp();
+ const { data, identity, studentId } = useApp();
  const [search, setSearch] = useState('');
  const [sort, setSort] = useState('title');
  const [accessFilter, setAccessFilter] = useState('all');
@@ -27,7 +28,6 @@ export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; 
   .filter(m => !courseId || accessFilter === 'all' || (accessFilter === 'paid') === paidModule(data, data.batches.find(b => b.id === m.batchId)!))
   .sort((a, b) => sort === 'title' ? a.title.localeCompare(b.title, undefined, { numeric: true }) : b.title.localeCompare(a.title, undefined, { numeric: true }));
  const assigningModule = data.batches.find(b => b.id === assignModuleId);
- const eligibleForModule = data.students.filter(s => s.active && !s.deleted && assigningModule && !canOpenModule(data, s.id, assigningModule));
 
  return <>
   <div className="module-tools"><label><Search size={17}/><input aria-label="Search courses or modules" placeholder="Search courses or modules" value={search} onChange={e => setSearch(e.target.value)}/></label><label>Sort<select aria-label="Sort modules" value={sort} onChange={e => setSort(e.target.value)}><option value="title">Title A–Z</option><option value="reverse">Title Z–A</option></select></label><span>{modules.length} {courseId ? modules.length === 1 ? 'module' : 'modules' : modules.length === 1 ? 'course' : 'courses'}</span></div>
@@ -50,9 +50,7 @@ export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; 
    </div>;
   })}</div>
   {!modules.length && <Empty title="No class folders found">{teacher ? 'Create courses and modules to organize your teaching.' : 'Your approved classes will appear here. Each class has its own lessons and materials.'}</Empty>}
-  {teacher && assigningModule && <Modal title={`Assign paid module · ${assigningModule.name}`} onClose={() => setAssignModuleId('')}>
-   {eligibleForModule.length ? <Form key={assignModuleId} fields={[{name:'studentId',label:'Student',type:'select',required:true,options:[{value:'',label:'Choose a student'},...eligibleForModule.map(s=>({value:s.id,label:`${s.fullName} · ${s.id}`}))]}]} extra={<p className="form-note">Only this paid module will unlock. The student does not need to accept again. Existing attendance and payment records stay connected.</p>} onCancel={()=>setAssignModuleId('')} onSave={async values=>{const previous=data.enrollments.find(e=>e.studentId===values.studentId&&e.batchId===assignModuleId);await enroll({...previous,id:key(values.studentId,assignModuleId),studentId:values.studentId,batchId:assignModuleId,courseId:assigningModule.courseId,status:'active',joinedOn:previous?.joinedOn||today(),billingStartMonth:previous?.billingStartMonth||monthNow()});setAssignModuleId('');notify('Paid module assigned to student.');}} submit="Assign paid module"/>:<div className="pad"><p>All active students already have access, or there are no active student records.</p><button className="button" onClick={()=>setAssignModuleId('')}>Close</button></div>}
-  </Modal>}
+  {teacher && assigningModule && <AssignModuleStudent module={assigningModule} onClose={()=>setAssignModuleId('')}/>}
  </>;
 }
 

@@ -76,6 +76,17 @@ describe('anonymous shared content offline',()=>{
 });
 
 describe('offline application shell',()=>{
+ it('fetches fresh public pages online and applies an update only after the page requests it',async()=>{
+  let source='';(sharedOfflinePlugin().generateBundle as Function).call({emitFile:(asset:{source:string})=>{source=asset.source;}},{},{'assets/app.js':{}});
+  const handlers:Record<string,Function>={},live={ok:true},fetch=vi.fn().mockResolvedValue(live),skipWaiting=vi.fn().mockResolvedValue(undefined);
+  const caches={open:async()=>({addAll:async()=>{}}),match:vi.fn().mockResolvedValue('old shell')};
+  const self={location:{origin:'https://tdnihongohub.com'},skipWaiting,addEventListener:(name:string,handler:Function)=>{handlers[name]=handler;}};
+  runInContext(source,createContext({self,caches,fetch,URL}));
+  let install:Promise<unknown>;handlers.install({waitUntil:(promise:Promise<unknown>)=>{install=promise;}});await install!;expect(skipWaiting).not.toHaveBeenCalled();
+  const request={url:self.location.origin+'/courses',method:'GET',mode:'navigate'};let result:Promise<unknown>;
+  handlers.fetch({request,respondWith:(promise:Promise<unknown>)=>{result=promise;}});expect(await result!).toBe(live);expect(fetch).toHaveBeenCalledWith(request,{cache:'no-store'});expect(caches.match).not.toHaveBeenCalled();
+  let update:Promise<unknown>;handlers.message({data:{type:'APPLY_SITE_UPDATE'},waitUntil:(promise:Promise<unknown>)=>{update=promise;}});await update!;expect(skipWaiting).toHaveBeenCalledOnce();
+ });
  it('preloads built JS/CSS and routes only public navigations; never caches Firebase, sign-in or workspace responses',async()=>{
   const plugin=sharedOfflinePlugin(),emitFile=vi.fn();
   (plugin.generateBundle as Function).call({emitFile},{},{'assets/app-a.js':{},'assets/app-a.css':{},'private.json':{}});
