@@ -1,5 +1,6 @@
 import { key, uid, validate } from './domain';
 import type { Data, Row, Table } from './domain';
+import { paymentModules } from './payment-modules';
 
 export function monthlyFeeChanges(data:Data,values:Record<string,any>,original?:Row):{table:Table;row:Row}[]{
  let row:Row;
@@ -22,7 +23,7 @@ export function paymentCorrectionChanges(data:Data,input:Row,original?:Row):{tab
  const allocationChanged=!original||['studentId','batchId','month'].some(k=>row[k]!==original[k]);
  const allocatedFee=data.feeMonths.some(f=>f.studentId===row.studentId&&f.batchId===row.batchId&&f.month===row.month);
  // Existing historical allocations can be corrected without reactivating a student.
- if(!original&&!data.enrollments.some(e=>e.studentId===row.studentId&&e.batchId===row.batchId))throw Error('Student is not enrolled in this batch.');
+ if((!original||row.studentId!==original.studentId||row.batchId!==original.batchId)&&!paymentModules(data,row.studentId).some(module=>module.id===row.batchId))throw Error('Choose one of this student’s enrolled paid modules.');
  if(allocationChanged&&!allocatedFee)throw Error('Prepare or add this monthly fee first.');
  const payment={...row,status:'confirmed'};
  return [{table:'payments',row:payment},{table:'audit',row:{id:uid(),action:original?'payment_edited':'payment_recorded',recordId:row.id,before:original||null,after:payment,at:new Date().toISOString()}}];
