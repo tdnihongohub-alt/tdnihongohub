@@ -17,7 +17,7 @@ describe('weekly class folders',()=>{
  it('marks paid modules and keeps them locked after a free course membership',()=>{
   const teacherCards=render(<ModuleCards teacher courseId="al"/>,true);
   expect(teacherCards).toContain('Paid module · teacher assigned');
-  expect(teacherCards).toContain('Assign student to module');
+  expect(teacherCards).not.toContain('Assign student to module');
   const studentCards=render(<ModuleCards courseId="al"/>);
   expect(studentCards).toContain('Paid module · teacher assigned');
   expect(studentCards).not.toContain('Assign student to module');

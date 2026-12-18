@@ -1,4 +1,3 @@
-import { AssignModuleStudent } from './AssignModuleStudent';
 import { FestiveCorner } from './FestiveDecorations';
 import { learningTasks, taskDone } from './learning-tasks';
 import { modulePerformance } from './module-performance';
@@ -20,14 +19,12 @@ export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; 
  const [search, setSearch] = useState('');
  const [sort, setSort] = useState('title');
  const [accessFilter, setAccessFilter] = useState('all');
- const [assignModuleId, setAssignModuleId] = useState('');
  const available = teachingModules(data, studentId, identity?.uid || '', teacher, courseId);
  const previews = courseId && !teacher ? teachingModules(data, studentId, identity?.uid || '', true, courseId) : available;
  const modules = (courseId ? previews : data.courses.filter(c => c.active !== false && (teacher || available.some(m => m.courseId === c.id)) && (teacher || !openFreeCourse(c) || data.savedCourses.some(s => s.uid === identity?.uid && s.courseId === c.id) || data.courseAccess.some(a => a.studentId === studentId && a.courseId === c.id && a.active) || data.enrollments.some(e => e.studentId === studentId && e.courseId === c.id && e.status === 'active'))).map(c => ({ id: 'course:' + c.id, courseId: c.id, batchId: '', title: c.title, category: c.category, active: true })))
   .filter(m => `${m.title} ${m.category}`.toLowerCase().includes(search.toLowerCase()))
   .filter(m => !courseId || accessFilter === 'all' || (accessFilter === 'paid') === paidModule(data, data.batches.find(b => b.id === m.batchId)!))
   .sort((a, b) => sort === 'title' ? a.title.localeCompare(b.title, undefined, { numeric: true }) : b.title.localeCompare(a.title, undefined, { numeric: true }));
- const assigningModule = data.batches.find(b => b.id === assignModuleId);
 
  return <>
   <div className="module-tools"><label><Search size={17}/><input aria-label="Search courses or modules" placeholder="Search courses or modules" value={search} onChange={e => setSearch(e.target.value)}/></label><label>Sort<select aria-label="Sort modules" value={sort} onChange={e => setSort(e.target.value)}><option value="title">Title A–Z</option><option value="reverse">Title Z–A</option></select></label><span>{modules.length} {courseId ? modules.length === 1 ? 'module' : 'modules' : modules.length === 1 ? 'course' : 'courses'}</span></div>
@@ -46,11 +43,9 @@ export function ModuleCards({ teacher = false, courseId }: { teacher?: boolean; 
      <div className="module-cover"><FestiveCorner/><span>{m.category} · {courseId ? 'MODULE' : 'COURSE'}</span><FolderOpen size={23}/><h2>{m.title}</h2></div>
      <div className="module-card-body"><strong>{m.title}</strong>{m.batchId && <small>{course?.title}</small>}{paid && <span className="module-paid-label"><LockKeyhole size={14}/> Paid {courseId ? 'module' : 'course'} · teacher assigned</span>}{!paid&&courseId&&<span className="module-free-label">Free for course followers</span>}{accessible?<span className="module-card-detail">{tasks.length} activities{teacher ? '' : ` · ${done} complete`}{!teacher && notices.length > 0 && <b className="module-count">{notices.length} new</b>}</span>:<span className="module-card-detail">{paid?'Lessons and activities unlock after your teacher assigns you.':'Save this free course to open lessons and activities.'}</span>}{!teacher && accessible && module && <><ModuleStatusCard record={performance}/><progress className="performance-card-progress" aria-label={`${m.title} badge progress`} value={performance?.percent||0} max={100}/></>}<span className="module-card-open">{accessible ? courseId ? 'Open module' : 'Open course' : paid?'View paid option':'Follow free course'}<ArrowUpRight size={16}/></span></div>
     </Link>
-    {teacher && paid && module && <button type="button" className="module-assign-button" onClick={() => setAssignModuleId(module.id)}>Assign student to module</button>}
    </div>;
   })}</div>
   {!modules.length && <Empty title="No class folders found">{teacher ? 'Create courses and modules to organize your teaching.' : 'Your approved classes will appear here. Each class has its own lessons and materials.'}</Empty>}
-  {teacher && assigningModule && <AssignModuleStudent module={assigningModule} onClose={()=>setAssignModuleId('')}/>}
  </>;
 }
 
