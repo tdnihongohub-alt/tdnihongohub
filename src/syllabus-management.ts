@@ -1,18 +1,21 @@
 import type { Row } from './domain';
+import { withAlGrammarSyllabus } from './al-grammar-plan';
 import { withGrammarSyllabus } from './jlpt-grammar';
 export const syllabusScope=(courseId:string,batchId='')=>courseId+(batchId?'__'+batchId:'');
 export const syllabusConfigId=(courseId:string,batchId='')=>'syllabus-config-'+syllabusScope(courseId,batchId);
 export function syllabusConfig(settings:Row[],courseId:string,batchId=''):Row{const id=syllabusConfigId(courseId,batchId),live=settings.find(row=>row.id===id);let cached:Row|null=null;try{const value=JSON.parse(localStorage.getItem('td-'+id)||'null');if(value?.id===id)cached=value;}catch{}return (cached&&(!live||Date.parse(cached.updatedAt||'')>Date.parse(live.updatedAt||'1970-01-01'))?cached:live)||{id,name:'Syllabus',hiddenIds:[],useBuiltIn:true};}
-export function visibleSyllabus(lessons:Row[],courseId:string,config:Row){
+export function visibleSyllabus(lessons:Row[],courseId:string,config:Row,module?:Row){
  const hidden=new Set(Array.isArray(config.hiddenIds)?config.hiddenIds:[]);
- return (config.useBuiltIn===false?lessons:withGrammarSyllabus(lessons,courseId)).filter(row=>row.inSyllabus===true&&!hidden.has(row.id));
+ const base=config.useBuiltIn===false?lessons:withGrammarSyllabus(lessons,courseId);
+ const rows=config.useAlPlan!==false&&module?.courseId===courseId?withAlGrammarSyllabus(base,module):base;
+ return rows.filter(row=>row.inSyllabus===true&&!hidden.has(row.id));
 }
-export function syllabusSnapshot(config:Row){return {...(config.columns?{columns:config.columns}:{}),...(config.cells?{cells:config.cells}:{}),...(config.statuses?{statuses:config.statuses}:{}),name:String(config.name||'Syllabus').slice(0,100),hiddenIds:Array.isArray(config.hiddenIds)?config.hiddenIds.filter(id=>typeof id==='string'):[],useBuiltIn:config.useBuiltIn!==false};}
+export function syllabusSnapshot(config:Row){return {...(typeof config.useAlPlan==='boolean'?{useAlPlan:config.useAlPlan}:{}),...(config.columns?{columns:config.columns}:{}),...(config.cells?{cells:config.cells}:{}),...(config.statuses?{statuses:config.statuses}:{}),name:String(config.name||'Syllabus').slice(0,100),hiddenIds:Array.isArray(config.hiddenIds)?config.hiddenIds.filter(id=>typeof id==='string'):[],useBuiltIn:config.useBuiltIn!==false};}
 export function changedSyllabus(config:Row,removedIds:string[],name?:string,clear=false,visibleBefore?:string[]):Row{
  const hiddenIds=[...new Set([...syllabusSnapshot(config).hiddenIds,...removedIds])];
  if(hiddenIds.length>10000)throw Error('This syllabus has reached its archive limit. Export a backup before continuing.');
  const title=String(name??config.name??'Syllabus').trim();if(!title||title.length>100)throw Error('Enter a syllabus name up to 100 characters.');
- return {...config,id:config.id,name:title,hiddenIds,useBuiltIn:clear?false:config.useBuiltIn!==false,previous:{...syllabusSnapshot(config),...(visibleBefore||clear?{visibleIds:visibleBefore||removedIds}:{})},updatedAt:new Date().toISOString()};
+ return {...config,id:config.id,name:title,hiddenIds,useBuiltIn:clear?false:config.useBuiltIn!==false,...(clear?{useAlPlan:false}:{}),previous:{...syllabusSnapshot(config),...(visibleBefore||clear?{visibleIds:visibleBefore||removedIds}:{})},updatedAt:new Date().toISOString()};
 }
 export function restoreSyllabus(config:Row,currentRows:Row[]):Row{
  if(!config.previous)throw Error('There is no earlier syllabus to restore.');

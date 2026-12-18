@@ -84,7 +84,7 @@ export function WeeklyClass({teacher=false}:{teacher?:boolean}){
  const flat=delivery?.learningLayout==='flat';
  const weekly=!flat&&groups.length>0&&groups.every(g=>g.label==='Week');
  const requested=params.get('tab')||'weeks',requestedTab=requested==='homework'?'assignments':requested==='culture'?'weeks':requested;
- const visibleTopics=visibleSyllabus(lessons,id,syllabusConfig(data.settings,id,batchId)).filter(row=>teacher||row.published);const populated=populatedModuleTabs(data,id,batchId,lessons,tasks,studentId).filter(value=>value!=='syllabus'||visibleTopics.length>0);if(visibleTopics.length&&!populated.includes('syllabus'))populated.push('syllabus');if(tasks.length)populated.push('study');
+ const visibleTopics=visibleSyllabus(lessons,id,syllabusConfig(data.settings,id,batchId),delivery).filter(row=>teacher||row.published);const populated=populatedModuleTabs(data,id,batchId,lessons,tasks,studentId).filter(value=>value!=='syllabus'||visibleTopics.length>0);if(visibleTopics.length&&!populated.includes('syllabus'))populated.push('syllabus');if(tasks.length)populated.push('study');
  const tab=teacher||populated.includes(requestedTab)?requestedTab:populated[0]||'weeks';
  const tableView=tab==='weeks'&&params.get('lessonView')==='table';
  const flatList=tab!=='weeks'||(!cultureModule&&flat);

@@ -4,6 +4,10 @@ export type SyllabusColumn={id:string;label:string;visible:boolean};
 export const defaultSyllabusColumns:SyllabusColumn[]=[{id:'number',label:'#',visible:true},{id:'topic',label:'Topic / pattern',visible:true},{id:'reading',label:'Hiragana',visible:true},{id:'meaning',label:'Meaning',visible:true},{id:'custom-textbook',label:'Textbook syllabus',visible:true},{id:'custom-class',label:'Class syllabus',visible:true},{id:'custom-order',label:'Teaching order',visible:true},{id:'status',label:'Class coverage',visible:true},{id:'lesson',label:'Lesson',visible:true}];
 export const teachingStatuses={todo:'Yet to do',progress:'In progress',done:'Covered in class'};
 export function syllabusColumns(config:Row):SyllabusColumn[]{return Array.isArray(config.columns)?config.columns:defaultSyllabusColumns;}
+export function syllabusCell(row:Row,column:string,config:Row):string{
+ const cells=config.cells?.[row.id];
+ return String(cells&&Object.hasOwn(cells,column)?cells[column]??'':row.syllabusCells?.[column]??'');
+}
 export function checkedSyllabusColumns(columns:SyllabusColumn[]){
  if(!columns.length||columns.length>24)throw Error('Choose between 1 and 24 columns.');
  if(new Set(columns.map(c=>c.id)).size!==columns.length||new Set(columns.map(c=>c.label.trim().toLocaleLowerCase())).size!==columns.length)throw Error('Give each column a different name.');

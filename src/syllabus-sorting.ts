@@ -1,4 +1,5 @@
 import type { Row } from './domain';
+import { syllabusCell } from './syllabus-columns';
 import type { SyllabusColumn } from './syllabus-columns';
 
 export type SyllabusSort={column:string;direction:'asc'|'desc';thenColumn:string;thenDirection:'asc'|'desc'};
@@ -23,7 +24,7 @@ function cellValue(row:Row,column:string,config:Row,positions:Map<string,number>
  if(column==='reading')return String(row.syllabusReading||'').normalize('NFKC').trim();
  if(column==='meaning')return String(row.syllabusMeaning||row.syllabusMeaningEnglish||'').normalize('NFKC').trim();
  if(column==='status')return statusOrder[config.statuses?.[row.id]]??0;
- return String(config.cells?.[row.id]?.[column]??'').normalize('NFKC').trim();
+ return syllabusCell(row,column,config).normalize('NFKC').trim();
 }
 function compareCells(a:string|number,b:string|number,direction:'asc'|'desc'){
  // Unfilled cells stay at the bottom in both directions.
