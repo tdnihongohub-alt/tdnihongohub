@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { describe,it,expect } from 'vitest';
+import { describe,it,expect,vi,beforeEach,afterEach } from 'vitest';
 import { emptyData,addDays,today } from '../src/domain';
 import { lessonContentPlan,lessonQuizzes,lessonHomework } from '../src/lesson-content';
 import { weekGroups,nextWeekNumber } from '../src/weekly-learning';
@@ -16,6 +16,9 @@ import { planMonday,weeklyTaskPlanId } from '../src/daily-learning-plan';
 import { PersonalDayWork } from '../src/PersonalDayWork';
 import { AppContext } from '../src/store';
 import { LessonActivityPicker } from '../src/LessonActivityPicker';
+
+beforeEach(()=>{vi.useFakeTimers();vi.setSystemTime(new Date('2026-12-18T08:00:00Z'));});
+afterEach(()=>vi.useRealTimers());
 
 function fixture(){
  const data=emptyData();data.courses=[{id:'al',title:'AL Squad',access:'free',active:true,published:true}];
