@@ -77,7 +77,7 @@ export async function loadData(identity:Identity|null,onAccess?:(data:Data)=>voi
  }
  const tasks=(['communityLinks','settings'] as const).map(table=>load(table,()=>readPublicRows(table,()=>{incomplete=true;})));
  if(identity?.verified){
-  for(const table of ['studyProgress','taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
+  for(const table of ['personalSchedules','studyProgress','taskProgress','savedCourses','accessRequests','progress','contentReads','levelAttempts','quizAttempts'] as const)tasks.push(load(table,()=>readRows(table,where('uid','==',identity.uid))));
   if(studentId){
    for(const table of ['submissionVersions','submissions','attendance','feeMonths','paymentClaims','payments'] as const)tasks.push(load(table,()=>readRows(table,where('studentId','==',studentId))));
    tasks.push(load('studentAlerts',()=>readRows('studentAlerts',where('studentId','==',studentId),where('audience','==','student'))));
@@ -153,6 +153,12 @@ async function accessBatchSave(changes:RecordChange[]){
 export async function save(table:Table,row:Row){if(affectsBatchAccess([{table,row}]))return accessBatchSave([{table,row}]);if(!db)throw Error('Firebase is not configured.');const {id,...values}=row;if(learningTables.has(table)||table==='settings'&&row.id==='studentAccessPolicy'){const change=writeBatch(db);change.set(doc(db,table,id),clean(values));change.set(doc(db,'settings','learningRevision'),learningRevision());await change.commit();}else await setDoc(doc(db,table,id),clean(values));}
 export async function remove(table:Table,id:string){if(!db)throw Error('Firebase is not configured.');if(table==='payments'||table==='feeMonths'){await runTransaction(db,async tx=>{const ref=doc(db!,table,id);const current=await tx.get(ref);if(!current.exists())throw Error('This financial record has already been deleted.');tx.set(doc(db!,'audit',uid()),{action:table==='payments'?'payment_deleted':'monthly_fee_deleted',recordId:id,before:current.data(),at:new Date().toISOString()});tx.delete(ref);tx.set(doc(db!,'settings','learningRevision'),learningRevision());});}else if(learningTables.has(table)){const change=writeBatch(db);change.delete(doc(db,table,id));change.set(doc(db,'settings','learningRevision'),learningRevision());await change.commit();}else await deleteDoc(doc(db,table,id));}
 export async function batchSave(changes:{table:Table;row:Row}[]){if(affectsBatchAccess(changes))return accessBatchSave(changes);if(!db)throw Error('Firebase is not configured.');for(let offset=0;offset<changes.length;offset+=200){const batch=writeBatch(db);for(const {table,row} of changes.slice(offset,offset+200)){const {id,...values}=row;batch.set(doc(db,table,id),clean(values));}if(changes.slice(offset,offset+200).some(c=>learningTables.has(c.table)||c.table==='settings'&&c.row.id==='studentAccessPolicy'))batch.set(doc(db,'settings','learningRevision'),learningRevision());await batch.commit();}}
+/** Private rank snapshots do not change class content or trigger a whole-library reload. */
+export async function saveRankSnapshots(rows:Row[]){
+ if(!db)throw Error('Firebase is not configured.');
+ if(rows.some(row=>row.kind!=='performance'||row.audience!=='student'||!row.studentId))throw Error('Only private module places can be synchronized here.');
+ for(let offset=0;offset<rows.length;offset+=200){const change=writeBatch(db);for(const {id,...values} of rows.slice(offset,offset+200))change.set(doc(db,'studentAlerts',id),clean(values));await change.commit();}
+}
 export async function removeRecording(original:Row,batchId:string,actor:string){
  if(!db)throw Error('Firebase is not configured.');
  await runTransaction(db,async tx=>{

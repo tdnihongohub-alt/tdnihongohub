@@ -15,7 +15,7 @@ function render(teacher=false,uid='u',paidLocked=false,prepare?:(data:Data)=>voi
 }
 describe('Lessons and materials table',()=>{
  it('opens the selected table view with individual resource ticks and related published quizzes',()=>{
-  const html=render();expect(html).toContain('aria-label="Lessons and materials table"');expect(html).toContain('Complete all materials: First lesson');expect(html).toContain('Complete Notes · First lesson');expect(html).toContain('Complete Worksheet');expect(html).toContain('1 / 2');expect(html).toContain('Related quiz');expect(html).not.toContain('Teacher draft');expect(html).not.toContain('Another class secret');expect(html).not.toContain('Complete Related quiz');
+  const html=render();expect(html).toContain('aria-label="Lessons and materials table"');expect(html).toContain('Complete all materials: First lesson');expect(html).toContain('Complete Notes · First lesson');expect(html).toContain('Complete Worksheet');expect(html).toContain('1 / 2');expect(html).toContain('Related quiz');expect(html).not.toContain('Teacher draft');expect(html).not.toContain('Another class secret');expect(html).toContain('Complete Related quiz');
   expect(html).toContain('>Grouped</button>');
  });
  it('keeps completion personal and gives teachers selection boxes instead',()=>{
@@ -39,7 +39,7 @@ describe('Lessons and materials table',()=>{
   const row=html.slice(html.indexOf('data-section="Week:2"')).split('</tr>')[0];
   for(const title of ['New Year topic','New Year recording','New Year notes'])expect(row).toContain(title);
   expect(row).toContain('Complete all materials: Week 2');expect(row).toContain('aria-checked="mixed"');expect(row).toContain('1 / 2');
-  expect(row.match(/New Year quiz/g)).toHaveLength(1);expect(row).not.toContain('Materials coming soon');
+  expect(row.match(/>New Year quiz</g)).toHaveLength(1);expect(row).not.toContain('Materials coming soon');
  });
  it('keeps weeks and categories separate even when their numbers match',()=>{
   const html=render(false,'u',false,data=>{

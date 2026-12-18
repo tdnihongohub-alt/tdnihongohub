@@ -35,6 +35,17 @@ jobs:
           service_account: ${{ vars.STUDENT_ACCESS_SERVICE_ACCOUNT }}
           token_format: access_token
           create_credentials_file: false
+      - name: Refresh private daily module places
+        env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          FIREBASE_PROJECT_ID: td-nihongo-hub
+          APPLY_RANKS: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          if [ "$APPLY_RANKS" = "true" ]; then
+            node scripts/run-performance-ranks.cjs --apply
+          else
+            node scripts/run-performance-ranks.cjs
+          fi
       - name: Check the enabled teacher policy
         env:
           GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}

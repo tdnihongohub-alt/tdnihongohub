@@ -66,19 +66,19 @@ describe('weekly class folders',()=>{
   expect(groups).toHaveLength(2);expect(groups.map(g=>g.label)).toEqual(['Week','Topic']);
   const html=render(<WeeklyClass/>,false,undefined,data=>{data.lessons[0].sectionType='topic';data.progress=[{id:'done',uid:'u',lessonId:data.lessons[0].id,complete:true}];});
   expect(html).toContain('Topic 1: Particles');expect(html).toContain('Complete all tasks in Topic');
-  expect(html).toContain('Your learning progress');expect(html).not.toContain('Week 1: Particles');
+  expect(html).toContain('View my progress');expect(html).not.toContain('Week 1: Particles');
  });
  it('groups multiple recordings into a week and includes shared materials without another batch',()=>{const data=fixture();data.lessons.push({...data.lessons[0],id:'l2'},{id:'shared',courseId:'al',batchId:'',title:'Shared',published:true});const lessons=moduleLessons(data,'al','a','s');expect(lessons.map(l=>l.id)).not.toContain('hidden');expect(lessons.map(l=>l.id)).toContain('shared');expect(weekGroups(lessons)[0].lessons).toHaveLength(2);});
- it('renders weekly resources, notifications and a personal progress tick',()=>{const html=render(<WeeklyClass/>);for(const label of ['2027 A/L Theory','Weekly lessons','Tutes','Announcements','Class schedule','Grammar tute','Complete all tasks in Week'])expect(html).toContain(label);expect(html).toContain('aria-label="Learning progress"');expect(html).not.toContain('Other batch secret');expect(html).not.toContain('One lesson at a time');});
+ it('renders weekly resources, notifications and a personal progress tick',()=>{const html=render(<WeeklyClass/>);for(const label of ['2027 A/L Theory','Weekly lessons','Tutes','Announcements','Class schedule','Grammar tute','Complete all tasks in Week'])expect(html).toContain(label);expect(html).toContain('View my progress');expect(html).not.toContain('Other batch secret');expect(html).not.toContain('One lesson at a time');});
  it('shows a separate module badge and progress from the student’s learning record',()=>{
   const html=render(<WeeklyClass/>,false,undefined,data=>{data.studentLinks=[{id:'u',studentId:'s'}];data.attendance=[{id:'absent',studentId:'s',batchId:'a',date:'2026-12-01',status:'Absent'}];});
-  expect(html).toContain('YOUR MODULE JOURNEY');
+  expect(html).toContain('View my progress');
   expect(html).toContain('aria-label="Badge I: Repeat &amp; retry"');
-  expect(html).toContain('aria-label="Module badge progress"');
+  expect(html).not.toContain('module-performance-breakdown');
   expect(html).toContain('Attendance');
   expect(render(<WeeklyClass/>,false,'/student/course/al?batch=c')).not.toContain('YOUR MODULE JOURNEY');
  });
- it('protects a guessed batch URL and preserves previously saved completion',()=>{const locked=render(<WeeklyClass/>,false,'/student/course/al?batch=c');expect(locked).toContain('PAID MODULE · TEACHER ASSIGNED');expect(locked).not.toContain('Other batch secret');const html=render(<WeeklyClass/>,false,undefined,data=>{data.progress=[{id:'u_l1',uid:'u',lessonId:'l1',courseId:'al',complete:true}];});expect(html).toContain('value="2" max="2"');expect(html).toContain('checked=""');});
+ it('protects a guessed batch URL and preserves previously saved completion',()=>{const locked=render(<WeeklyClass/>,false,'/student/course/al?batch=c');expect(locked).toContain('PAID MODULE · TEACHER ASSIGNED');expect(locked).not.toContain('Other batch secret');const html=render(<WeeklyClass/>,false,undefined,data=>{data.progress=[{id:'u_l1',uid:'u',lessonId:'l1',courseId:'al',complete:true}];});expect(html).toContain('2 / 2 tasks complete');expect(html).toContain('checked=""');});
  it('keeps existing lesson links inside the correct enrolled batch',()=>{const html=render(<WeeklyClass/>,false,'/student/course/al?lesson=second-batch',data=>{data.lessons.push({id:'second-batch',title:'Reading practice',courseId:'al',batchId:'b',weekNumber:2,published:true,notes:'Read the passage'});});expect(html).toContain('2028 A/L Theory</h1>');expect(html).toContain('Week 2: Reading practice');expect(html).not.toContain('Week 1: Particles');const locked=render(<WeeklyClass/>,false,'/student/course/al?lesson=hidden');expect(locked).toContain('PAID MODULE · TEACHER ASSIGNED');expect(locked).not.toContain('Other batch secret');});
  it('provides teacher week tools and class-scoped scheduling',()=>{const html=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a&tab=schedule');expect(html).toContain('Add week');expect(html).toContain('/teacher/schedule?new=1&amp;batch=a');expect(html).not.toContain('I have completed Week');});
  it('shows bulk lesson selection only to teachers',()=>{const teacher=render(<WeeklyClass teacher/>,true,'/teacher/modules/al?batch=a');expect(teacher).toContain('Select lesson: Particles');expect(teacher).toContain('Copy selected');expect(teacher).toContain('Transfer drafts');expect(teacher).toContain('Delete selected');expect(render(<WeeklyClass/>)).not.toContain('Delete selected');});
@@ -108,7 +108,7 @@ describe('weekly class folders',()=>{
   const prepare=(data:ReturnType<typeof fixture>)=>{data.assignments=[{id:'ready',courseId:'al',batchId:'a',lessonId:'l1',title:'Particles quiz',kind:'form',published:true,releaseAt:0},{id:'draft',courseId:'al',batchId:'a',lessonId:'l1',title:'Draft quiz',kind:'form',published:false},{id:'unlinked',courseId:'al',batchId:'a',title:'Standalone quiz',kind:'form',published:true,releaseAt:0}];};
   const lessons=render(<WeeklyClass/>,false,'/student/course/al?batch=a',prepare);
   expect(lessons).toContain('Related quizzes');expect(lessons).toContain('Particles quiz');expect(lessons).toContain('Week 1: Particles');
-  expect(lessons).not.toContain('Draft quiz');expect(lessons).not.toContain('aria-label="Complete Particles quiz"');
+  expect(lessons).not.toContain('Draft quiz');expect(lessons).toContain('aria-label="Complete Particles quiz"');
   const quizzes=render(<WeeklyClass/>,false,'/student/course/al?batch=a&tab=quizzes',prepare);
   expect(quizzes).toContain('Quiz · Week 1: Particles');expect(quizzes).toContain('Standalone quiz');
  });

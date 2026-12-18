@@ -26,7 +26,7 @@ export function StudyPlanner({teacher=false,batchId:fixedBatch}:{teacher?:boolea
  const [selectedId,setSelectedId]=useState(params.get('plan')||''),[week,setWeek]=useState(studyMonday(today()));
  const [editing,setEditing]=useState<StudyPlan|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const modules=activeModules(data).filter(module=>teacher||canOpenModule(data,studentId,module));
- const plans=(data.studyPlans||[]).filter(plan=>modules.some(module=>module.id===plan.batchId)&&(teacher||plan.published)&&(!fixedBatch||plan.batchId===fixedBatch)) as StudyPlan[];
+ const plans=(data.studyPlans||[]).filter(plan=>plan.kind!=='weekly-tasks'&&modules.some(module=>module.id===plan.batchId)&&(teacher||plan.published)&&(!fixedBatch||plan.batchId===fixedBatch)) as StudyPlan[];
  const filtered=plans.filter(plan=>(!courseFilter||plan.courseId===courseFilter)&&(!moduleFilter||plan.batchId===moduleFilter));
  const plan=filtered.find(row=>row.id===selectedId)||filtered[0];
  const days=plan?studyWeek(plan,week):[],summary=plan?studySummary(plan):null;
@@ -109,7 +109,7 @@ function StudyPlanEditor({plan,onClose,onSaved}:{plan:StudyPlan;onClose:()=>void
 
 export function DailyStudyPreview(){
  const {data,studentId}=useApp();
- const plans=(data.studyPlans||[]).filter(plan=>plan.published&&plan.startDate<=today()&&plan.examDate>=today()&&data.batches.some(module=>module.id===plan.batchId&&canOpenModule(data,studentId,module)));
+ const plans=(data.studyPlans||[]).filter(plan=>plan.kind!=='weekly-tasks'&&plan.published&&plan.startDate<=today()&&plan.examDate>=today()&&data.batches.some(module=>module.id===plan.batchId&&canOpenModule(data,studentId,module)));
  if(!plans.length)return null;
  return <section className="daily-study-preview"><div><span className="eyebrow">YOUR DAILY STUDY GOALS</span><h2>Today is another step closer.</h2><p>{plans.length} active exam {plans.length===1?'plan':'plans'} · your timetable and completion ticks are ready.</p></div><Link className="button primary" to="/student/study"><CalendarDays size={17}/>Open today’s work</Link></section>;
 }

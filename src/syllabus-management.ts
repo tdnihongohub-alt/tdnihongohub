@@ -7,12 +7,12 @@ export function visibleSyllabus(lessons:Row[],courseId:string,config:Row){
  const hidden=new Set(Array.isArray(config.hiddenIds)?config.hiddenIds:[]);
  return (config.useBuiltIn===false?lessons:withGrammarSyllabus(lessons,courseId)).filter(row=>row.inSyllabus===true&&!hidden.has(row.id));
 }
-export function syllabusSnapshot(config:Row){return {name:String(config.name||'Syllabus').slice(0,100),hiddenIds:Array.isArray(config.hiddenIds)?config.hiddenIds.filter(id=>typeof id==='string'):[],useBuiltIn:config.useBuiltIn!==false};}
+export function syllabusSnapshot(config:Row){return {...(config.columns?{columns:config.columns}:{}),...(config.cells?{cells:config.cells}:{}),...(config.statuses?{statuses:config.statuses}:{}),name:String(config.name||'Syllabus').slice(0,100),hiddenIds:Array.isArray(config.hiddenIds)?config.hiddenIds.filter(id=>typeof id==='string'):[],useBuiltIn:config.useBuiltIn!==false};}
 export function changedSyllabus(config:Row,removedIds:string[],name?:string,clear=false,visibleBefore?:string[]):Row{
  const hiddenIds=[...new Set([...syllabusSnapshot(config).hiddenIds,...removedIds])];
  if(hiddenIds.length>10000)throw Error('This syllabus has reached its archive limit. Export a backup before continuing.');
  const title=String(name??config.name??'Syllabus').trim();if(!title||title.length>100)throw Error('Enter a syllabus name up to 100 characters.');
- return {id:config.id,name:title,hiddenIds,useBuiltIn:clear?false:config.useBuiltIn!==false,previous:{...syllabusSnapshot(config),...(visibleBefore||clear?{visibleIds:visibleBefore||removedIds}:{})},updatedAt:new Date().toISOString()};
+ return {...config,id:config.id,name:title,hiddenIds,useBuiltIn:clear?false:config.useBuiltIn!==false,previous:{...syllabusSnapshot(config),...(visibleBefore||clear?{visibleIds:visibleBefore||removedIds}:{})},updatedAt:new Date().toISOString()};
 }
 export function restoreSyllabus(config:Row,currentRows:Row[]):Row{
  if(!config.previous)throw Error('There is no earlier syllabus to restore.');
